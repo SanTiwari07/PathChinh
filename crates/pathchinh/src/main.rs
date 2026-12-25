@@ -1,14 +1,17 @@
 //! `pathchinh`: analyse trajectories, build the offline review and run the hub.
 
+mod review;
+
 use anyhow::{bail, Context, Result};
 use clap::{Args, Parser, Subcommand};
+use pathchinh_core::bundle::{bundle, canonical, Label, Paths};
 use pathchinh_core::detect::{analyse, Analysis, Scale};
 use pathchinh_core::inject::{plant, Hazard};
 use pathchinh_core::screen::Decision;
 use pathchinh_core::trajectory::{Bounds, Recording};
 use pathchinh_core::{slow, synth, table, Kind};
-use std::collections::BTreeSet;
-use std::path::PathBuf;
+use std::collections::{BTreeMap, BTreeSet};
+use std::path::{Path, PathBuf};
 
 #[derive(Parser)]
 #[command(name = "pathchinh", version, about = "Find road sections where riders keep moving sideways")]
@@ -21,10 +24,25 @@ struct Cli {
 enum Command {
     /// Screen a trajectory CSV (track ID, type, x, y, time) and save the result tables
     Analyse(AnalyseArgs),
+    /// Build the offline review page from saved runs
+    Build(BuildArgs),
     /// Repeat the synthetic checks with known answers
     Bench,
     /// Plant a known hazard into real tracks and count how often it is found
     Plant(PlantArgs),
+}
+
+#[derive(Args)]
+struct BuildArgs {
+    /// HTML file to write
+    #[arg(long, default_value = "PathChinh.html")]
+    out: PathBuf,
+    /// Saved review.json files. Default: the reference runs and the full sites in results/
+    #[arg(long)]
+    run: Vec<PathBuf>,
+    /// Repository folder
+    #[arg(long, default_value = ".")]
+    root: PathBuf,
 }
 
 #[derive(Args)]
@@ -56,14 +74,23 @@ struct AnalyseArgs {
     /// Use the experimental detector that also sees slow shifts
     #[arg(long)]
     slow: bool,
-    /// New folder for observations.csv, excluded.csv, zones.csv and audit.json
+    /// New folder for the result tables and review.json
     #[arg(long)]
     out: PathBuf,
+    /// Short name used in links
+    #[arg(long, default_value = "site")]
+    id: String,
+    #[arg(long, default_value = "My road")]
+    title: String,
+    /// Who recorded the data, and under what licence
+    #[arg(long, default_value = "User-supplied trajectories")]
+    credit: String,
 }
 
 fn main() -> Result<()> {
     match Cli::parse().command {
         Command::Analyse(args) => run_analyse(args),
+        Command::Build(args) => run_build(args),
         Command::Bench => run_bench(),
         Command::Plant(args) => run_plant(args),
     }
@@ -78,7 +105,8 @@ fn run_analyse(args: AnalyseArgs) -> Result<()> {
     let recording = Recording::open(&args.file).context("Could not read the trajectory file")?;
     let points = recording.select(bounds)?;
     let scale = Scale::Metres { width: bounds.width(), length: bounds.length(), threshold: args.threshold };
-    let analysis = if args.slow { slow::analyse(&points, scale)? } else { analyse(&points, scale)? };
+    let detect = if args.slow { slow::analyse } else { analyse };
+    let analysis = detect(&points, scale)?;
     table::write_all(&args.out, None, &analysis)?;
 
     let in_view: BTreeSet<i64> = points.iter().filter(|p| p.kind == Kind::Motorcycle).map(|p| p.track).collect();
@@ -97,6 +125,22 @@ fn run_analyse(args: AnalyseArgs) -> Result<()> {
         "retained_points": points.len(),
     });
     std::fs::write(args.out.join("audit.json"), serde_json::to_string_pretty(&audit)? + "\n")?;
+    let mut sensitivity = BTreeMap::new();
+    for cm in [45, 60, 75] {
+        let threshold = cm as f64 / 100.0;
+        let scale = Scale::Metres { width: bounds.width(), length: bounds.length(), threshold };
+        sensitivity.insert(cm, detect(&points, scale)?.zones);
+    }
+    let label = Label {
+        id: args.id,
+        title: args.title,
+        source: "Observed tracks · unlabelled".into(),
+        credit: args.credit,
+        mode: format!("{:.2} m", args.threshold),
+        method: if args.slow { "matched-v2x" } else { "matched-v1" }.into(),
+    };
+    let run = bundle(&label, &points, &analysis, audit, &sensitivity, Paths::ShiftedOnly);
+    std::fs::write(args.out.join("review.json"), canonical(&run) + "\n")?;
     println!("{} motorcycles in view over {:.0} s", in_view.len(), recording.duration());
     print_zones(&analysis);
     Ok(())
@@ -173,4 +217,46 @@ fn run_plant(args: PlantArgs) -> Result<()> {
     std::fs::write(&args.out, &csv)?;
     print!("{csv}");
     Ok(())
+}
+
+/// The full-length sites, in the order they appear on the page.
+const SITES: [&str; 3] = ["DEL_4", "NDA_1", "NDA_2"];
+
+fn run_build(args: BuildArgs) -> Result<()> {
+    let (runs, evidence) = if args.run.is_empty() {
+        let results = args.root.join("results");
+        let mut runs = Vec::new();
+        for site in SITES {
+            runs.push(review::load_run(&results.join(site).join("60cm/review.json"))?);
+        }
+        runs.extend(review::reference_runs(&args.root)?);
+        (runs, planted_summary(&results)?)
+    } else {
+        (args.run.iter().map(|p| review::load_run(p)).collect::<Result<_>>()?, serde_json::Value::Null)
+    };
+    std::fs::write(&args.out, review::page(runs, evidence)?)?;
+    println!("Created {}", args.out.display());
+    Ok(())
+}
+
+/// Totals per method and share of riders, from the planted-hazard files.
+fn planted_summary(results: &Path) -> Result<serde_json::Value> {
+    let mut totals: BTreeMap<(String, u32), [u32; 4]> = BTreeMap::new();
+    for site in SITES {
+        let text = std::fs::read_to_string(results.join(site).join("planted.csv"))?;
+        for line in text.lines().skip(1) {
+            let cells: Vec<&str> = line.split(',').collect();
+            let sum = totals.entry((cells[0].into(), cells[1].parse()?)).or_default();
+            for (total, cell) in sum.iter_mut().zip(&cells[3..]) {
+                *total += cell.parse::<u32>()?;
+            }
+        }
+    }
+    let rows: Vec<_> = totals
+        .iter()
+        .map(|((method, share), [runs, found, next, elsewhere])| {
+            serde_json::json!({"method": method, "share": share, "runs": runs, "found": found, "next": next, "elsewhere": elsewhere})
+        })
+        .collect();
+    Ok(serde_json::json!({ "planted": rows }))
 }
