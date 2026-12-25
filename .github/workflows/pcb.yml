@@ -1,0 +1,21 @@
+name: pcb
+on:
+  push:
+    paths: ["hardware/rider-node/pcb/**", ".github/workflows/pcb.yml"]
+  pull_request:
+    paths: ["hardware/rider-node/pcb/**"]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    container:
+      image: kicad/kicad:10.0
+      options: --user root
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use KiCad's stock libraries
+        run: |
+          mkdir -p ~/.config/kicad/10.0
+          cp /usr/share/kicad/template/*-lib-table ~/.config/kicad/10.0/
+      - run: sh hardware/rider-node/pcb/tools/check.sh
