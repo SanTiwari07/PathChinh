@@ -4,8 +4,10 @@
 //! The numbers match the frozen Python reference in `reference/`. See `tests/parity.rs`.
 
 pub mod detect;
+pub mod inject;
 pub mod num;
 pub mod screen;
+pub mod slow;
 pub mod synth;
 pub mod table;
 pub mod trajectory;
