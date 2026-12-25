@@ -21,7 +21,7 @@ use std::time::{SystemTime, UNIX_EPOCH};
 #[derive(clap::Args)]
 pub struct ServeArgs {
     /// Road file: title, section length and GPS line
-    #[arg(long, default_value = "examples/demo-road.json")]
+    #[arg(long, default_value = "demo/demo-road.json")]
     road: PathBuf,
     /// Folder for received rides and decisions
     #[arg(long, default_value = "hub-data")]
@@ -132,7 +132,7 @@ fn hex(bytes: &[u8]) -> String {
 }
 
 /// Built from web/src by web/build.mjs.
-const PAGE: &str = include_str!("../../../ui/hub.html");
+const PAGE: &str = include_str!("../../../web/built/hub.html");
 
 async fn page() -> Html<&'static str> {
     Html(PAGE)

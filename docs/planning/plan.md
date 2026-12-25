@@ -24,10 +24,10 @@ Both use the same 60 cm rule and the same matched-rider screen.
 
 | # | Package | Output |
 |---|---|---|
-| A | Freeze the Python reference | `reference/` |
+| A | Freeze the Python reference | `tests/reference/` |
 | B | Rust core with exact parity | `crates/pathchinh-core` |
 | C | Rust CLI and hub server | `crates/pathchinh` |
-| D | Review interface (PC-01 to PC-04) | `ui/`, `PathChinh.html` |
+| D | Review interface (PC-01 to PC-04) | `web/`, `demo/PathChinh.html` |
 | E | Full NDA_1, NDA_2 and DEL_4 runs | `results/` |
 | F | Rider node: firmware, simulation, PCB, tests | `hardware/rider-node` |
 | G | README, docs, idea, deck, video script | `docs/`, `submission/` |

@@ -233,7 +233,7 @@ function Hub() {
             <p id="status" className={"message" + (message.bad ? "" : " good")} role="status" hidden={!message.text}>{message.text}</p>
             {data.riders === 0 && (
               <div className="note">
-                No rides yet. Choose <b>Add ride files</b> and select everything in the <b>examples/rides</b> folder, or let a rider node send its rides.
+                No rides yet. Choose <b>Add ride files</b> and select everything in the <b>demo/sample-rides</b> folder, or let a rider node send its rides.
               </div>
             )}
             <Sections sections={data.sections} chosen={chosen} pick={(n) => { setPicked(n); setMessage({ text: "", bad: false }); }} />

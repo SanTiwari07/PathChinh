@@ -12,16 +12,16 @@ jobs:
           node-version: 22
       - name: The committed pages match web/src
         working-directory: web
-        run: npm ci && npm run build && git diff --exit-code -- ../ui ../PathChinh.html
+        run: npm ci && npm run build && git diff --exit-code -- built ../demo/PathChinh.html
       - run: cargo test --workspace
       - run: cargo build --release
       - run: ./target/release/pathchinh bench
-      - run: ./target/release/pathchinh rides examples/rides
+      - run: ./target/release/pathchinh rides demo/sample-rides
       - name: Rider node estimator
         working-directory: hardware/rider-node/host-tests
         run: g++ -std=c++17 -O2 -Wall -Wextra -o /tmp/test_swerve test_swerve.cpp && /tmp/test_swerve
       - name: Rust and Node build the same page
-        run: ./target/release/pathchinh build --out /tmp/page.html && cmp /tmp/page.html PathChinh.html
+        run: ./target/release/pathchinh build --out /tmp/page.html && cmp /tmp/page.html demo/PathChinh.html
       - run: node tests/note.test.mjs
       - run: node tests/server.mjs
       - run: pip install playwright

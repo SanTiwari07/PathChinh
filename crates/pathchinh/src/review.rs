@@ -9,7 +9,7 @@ use std::collections::BTreeMap;
 use std::path::Path;
 
 /// Built from web/src by web/build.mjs. It has one slot for the analysis.
-const PAGE: &str = include_str!("../../../ui/review.html");
+const PAGE: &str = include_str!("../../../web/built/review.html");
 
 pub const EXCERPT_CREDIT: &str = "Yawar Ali, K. Ramachandra Rao, Ashish Bhaskar and Niladri Chatterjee. \
 Microscopic Vehicle Trajectories from Heterogeneous and Area-Based Traffic. \
@@ -26,7 +26,7 @@ fn same_text(folder: &Path, name: &str, actual: &str) -> Result<()> {
 
 /// The three frozen reference runs. Each is recomputed and must match its saved tables.
 pub fn reference_runs(root: &Path) -> Result<Vec<Value>> {
-    let base = root.join("reference");
+    let base = root.join("tests/reference");
     let mut runs = Vec::new();
     for (id, folder, title) in [
         ("quiet", "checks/quiet", "Quiet road"),

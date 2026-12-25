@@ -2,12 +2,12 @@
 
 **Demo video:** [watch on Google Drive](https://drive.google.com/file/d/1Q6tqXu3xvljrSMaBh_DOL3H36gjYQQhk/view?usp=sharing), 1 min 55 s.
 
-A React app. It becomes two files that need nothing else: `ui/review.html` and `ui/hub.html`. Both are committed, so the Rust program builds without Node.
+A React app. It becomes two files that need nothing else: `built/review.html` and `built/hub.html`. Both are committed, so the Rust program builds without Node.
 
 | Command | What it does |
 |---|---|
 | `npm install` | Once, before the first build |
-| `npm run build` | Builds both pages and puts the new interface into `PathChinh.html` |
+| `npm run build` | Builds both pages and puts the new interface into `demo/PathChinh.html` |
 | `npm start` | Starts the Rust hub and serves both pages at http://localhost:3000. Needs `cargo build --release` first |
 | `npm run dev` | The same, and rebuilds when a file in `src/` changes |
 

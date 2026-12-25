@@ -17,10 +17,10 @@ flowchart LR
 |---|---|---|
 | Screen, detectors, ride matching, simulator | Rust | `crates/pathchinh-core` |
 | Command line tool and hub server | Rust | `crates/pathchinh` |
-| Review page and engineer page | React, bundled by esbuild into two single files | `web/src`, built into `ui/` |
+| Review page and engineer page | React, bundled by esbuild into two single files | `web/src`, built into `web/built/` |
 | Local web server that joins the pages and the hub | Node.js, no packages | `web/server.mjs` |
 | Rider node | C++ | `hardware/rider-node` |
-| First version of the analysis, kept unchanged as the answer key | Python | `reference/` |
+| First version of the analysis, kept unchanged as the answer key | Python | `tests/reference/` |
 
 ## Checks that keep it honest
 

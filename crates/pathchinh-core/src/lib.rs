@@ -1,7 +1,7 @@
 //! PathChinh core.
 //!
 //! Finds road sections where riders who otherwise hold their line keep moving sideways.
-//! The numbers match the frozen Python reference in `reference/`. See `tests/parity.rs`.
+//! The numbers match the frozen Python reference in `tests/reference/`. See `tests/parity.rs`.
 
 pub mod bundle;
 pub mod detect;

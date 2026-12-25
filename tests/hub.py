@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EXE = next(p for p in (ROOT / "target/release/pathchinh.exe", ROOT / "target/release/pathchinh") if p.exists())
 SHOTS = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 URL, KEY = "http://127.0.0.1:8099", "test-engineer-key"
-RIDES = sorted((ROOT / "examples/rides").glob("*.csv"))
+RIDES = sorted((ROOT / "demo/sample-rides").glob("*.csv"))
 passed = 0
 
 

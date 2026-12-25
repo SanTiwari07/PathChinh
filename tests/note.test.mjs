@@ -4,8 +4,8 @@ import { readFileSync } from "node:fs";
 import { validateNote } from "../web/src/note.js";
 
 const read = (path) => readFileSync(new URL("../" + path, import.meta.url), "utf8");
-const { runs } = JSON.parse(read("PathChinh.html").match(/id="data">(.+?)<\/script>/s)[1]);
-const note = JSON.parse(read("examples/quiet-note.json"));
+const { runs } = JSON.parse(read("demo/PathChinh.html").match(/id="data">(.+?)<\/script>/s)[1]);
+const note = JSON.parse(read("demo/quiet-note.json"));
 const verify = (changed, run = "quiet", zone = 3) => validateNote(changed, runs[run], runs[run].zones[zone - 1]);
 
 verify(note);

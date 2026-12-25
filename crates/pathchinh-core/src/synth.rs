@@ -1,4 +1,4 @@
-//! Invented riders with known answers. Reproduces `reference/benchmark.py`, including Python's
+//! Invented riders with known answers. Reproduces `tests/reference/benchmark.py`, including Python's
 //! random number generator, so both languages run the same 120 trials.
 
 use crate::detect::{analyse, Analysis, Scale, ZONES};

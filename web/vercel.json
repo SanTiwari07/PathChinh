@@ -2,6 +2,6 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "",
-  "buildCommand": "mkdir -p public && cp ../PathChinh.html public/index.html",
+  "buildCommand": "mkdir -p public && cp ../demo/PathChinh.html public/index.html",
   "outputDirectory": "public"
 }

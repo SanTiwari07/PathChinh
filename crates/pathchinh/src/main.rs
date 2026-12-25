@@ -36,7 +36,7 @@ enum Command {
     /// Screen a folder of ride files without starting the hub
     Rides {
         folder: PathBuf,
-        #[arg(long, default_value = "examples/demo-road.json")]
+        #[arg(long, default_value = "demo/demo-road.json")]
         road: PathBuf,
     },
 }
@@ -44,7 +44,7 @@ enum Command {
 #[derive(Args)]
 struct BuildArgs {
     /// HTML file to write
-    #[arg(long, default_value = "PathChinh.html")]
+    #[arg(long, default_value = "demo/PathChinh.html")]
     out: PathBuf,
     /// Saved review.json files. Default: the reference runs and the full sites in results/
     #[arg(long)]

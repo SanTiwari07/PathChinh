@@ -1,5 +1,5 @@
 // One address for everything:
-//   /       the review page, PathChinh.html
+//   /       the review page, demo/PathChinh.html
 //   /hub    the engineer page
 //   /api/   passed on to the Rust hub, which this file starts
 // Run: npm start            (or npm run dev, which rebuilds when a file in web/src changes)
@@ -17,7 +17,7 @@ const KEY = process.env.PATHCHINH_KEY || randomBytes(16).toString("hex");
 const DATA = process.env.HUB_DATA || "hub-data";
 const dev = process.argv.includes("--dev");
 
-const program = ["target/release/pathchinh.exe", "target/release/pathchinh", "pathchinh.exe"].map((p) => root + p).find(existsSync);
+const program = ["target/release/pathchinh.exe", "target/release/pathchinh", "demo/pathchinh.exe"].map((p) => root + p).find(existsSync);
 if (!program) {
   console.error("The Rust program is not built yet. Run this in the main folder first:\n  cargo build --release");
   process.exit(1);
@@ -39,7 +39,7 @@ for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, () => process.exi
 const LOCAL = new Set([`127.0.0.1:${PORT}`, `localhost:${PORT}`]);
 
 async function review() {
-  const html = await readFile(root + "PathChinh.html", "utf8");
+  const html = await readFile(root + "demo/PathChinh.html", "utf8");
   return html.replace("<body>", `<body data-hub="/hub#${KEY}">`);
 }
 
@@ -61,7 +61,7 @@ const server = createServer(async (req, res) => {
     req.pipe(onward);
     return;
   }
-  const page = { "/": review, "/hub": () => readFile(root + "ui/hub.html", "utf8") }[path];
+  const page = { "/": review, "/hub": () => readFile(root + "web/built/hub.html", "utf8") }[path];
   if (!page || !["GET", "HEAD"].includes(req.method)) {
     res.writeHead(404, { "content-type": "text/plain" }).end("Not found");
     return;

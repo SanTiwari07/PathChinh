@@ -259,7 +259,7 @@ mod tests {
     use crate::screen::Decision;
 
     fn road() -> Road {
-        Road::parse(include_str!("../../../examples/demo-road.json")).unwrap()
+        Road::parse(include_str!("../../../demo/demo-road.json")).unwrap()
     }
 
     /// One fix a second at `speed`, starting `from` metres along.
@@ -326,7 +326,7 @@ mod tests {
     #[test]
     fn sample_rides_flag_only_the_hazard_section() {
         let road = road();
-        let folder = concat!(env!("CARGO_MANIFEST_DIR"), "/../../examples/rides");
+        let folder = concat!(env!("CARGO_MANIFEST_DIR"), "/../../demo/sample-rides");
         let mut all = vec![];
         for entry in std::fs::read_dir(folder).unwrap() {
             let ride = Ride::parse(&std::fs::read_to_string(entry.unwrap().path()).unwrap()).unwrap();

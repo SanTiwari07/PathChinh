@@ -7,7 +7,7 @@ use pathchinh_core::{synth, table, Point};
 use std::path::{Path, PathBuf};
 
 fn reference(path: &str) -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../reference").join(path)
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/reference").join(path)
 }
 
 fn text(path: &str) -> String {

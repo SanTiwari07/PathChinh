@@ -1,7 +1,7 @@
 // Bundles the React app into two self-contained pages:
-//   ui/review.html  the review page, with a slot where the Rust program puts the analysis
-//   ui/hub.html     the engineer page, built into the Rust program
-// It then puts the new interface into PathChinh.html, keeping the analysis already in it.
+//   web/built/review.html  the review page, with a slot where the Rust program puts the analysis
+//   web/built/hub.html     the engineer page, built into the Rust program
+// It then puts the new interface into demo/PathChinh.html, keeping the analysis already in it.
 import { build } from "esbuild";
 import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -49,15 +49,15 @@ export async function buildAll() {
   const [review, hub] = await Promise.all([bundle("review"), bundle("hub")]);
   const template = page({ title: "PathChinh", connect: "'none'", data: true, ...review });
   if (template.split(SLOT).length !== 2) throw new Error("The review page must have exactly one data slot");
-  await writeFile(new URL("ui/review.html", root), template);
-  await writeFile(new URL("ui/hub.html", root), page({ title: "PathChinh hub", connect: "'self'", data: false, ...hub }));
+  await writeFile(new URL("web/built/review.html", root), template);
+  await writeFile(new URL("web/built/hub.html", root), page({ title: "PathChinh hub", connect: "'self'", data: false, ...hub }));
 
-  const finished = new URL("PathChinh.html", root);
+  const finished = new URL("demo/PathChinh.html", root);
   const analysis = (await readFile(finished, "utf8")).match(/id="data">(.+?)<\/script>/s)[1];
   await writeFile(finished, template.replace(SLOT, () => analysis));
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   await buildAll();
-  console.log("Built ui/review.html, ui/hub.html and PathChinh.html");
+  console.log("Built web/built/review.html, web/built/hub.html and demo/PathChinh.html");
 }

@@ -5,7 +5,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGE = (ROOT / 'PathChinh.html').as_uri()
+PAGE = (ROOT / 'demo/PathChinh.html').as_uri()
 SHOTS = os.environ.get('SHOTS')
 passed = 0
 
@@ -121,7 +121,7 @@ def main():
         page.set_input_files('#load', saved)
         until('document.querySelector("#msg").textContent === "Note opened."')
         check([page.input_value('#reason'), page.input_value('#follow'), page.input_value('#action')] == [nasty, 'Visit on foot', note['action']], 'PC-03: a saved note reopens unchanged')
-        page.set_input_files('#load', ROOT / 'examples/quiet-note.json')
+        page.set_input_files('#load', ROOT / 'demo/quiet-note.json')
         until('document.querySelector("#reason").value.startsWith("Training")')
         check(True, 'the shipped example note opens')
         page.fill('#reason', 'My draft')

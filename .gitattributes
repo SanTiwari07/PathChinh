@@ -1,6 +1,6 @@
 * text=auto eol=lf
 # Reference fixtures are compared byte for byte.
-reference/** -text
+tests/reference/** -text
 *.png binary
 *.webp binary
 *.woff2 binary
@@ -8,8 +8,8 @@ reference/** -text
 *.pdf binary
 *.pptx binary
 *.zip binary
+*.bat text eol=crlf
 # Built from web/, so GitHub does not count them as hand-written HTML.
-PathChinh.html linguist-generated
-ui/*.html linguist-generated
-reference/**/*.html linguist-generated
-reference/*.html linguist-generated
+demo/PathChinh.html linguist-generated
+web/built/*.html linguist-generated
+tests/reference/**/*.html linguist-generated

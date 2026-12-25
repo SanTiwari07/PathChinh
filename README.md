@@ -42,6 +42,21 @@
 
 <br>
 
+## Repository layout
+
+| Folder | Contents |
+|---|---|
+| [`demo/`](demo) | The app in one file, 24 sample rides, and a starter for the engineer page |
+| [`crates/`](crates) | Analysis tool and hub, in Rust |
+| [`web/`](web) | Review page and engineer page, in React |
+| [`hardware/`](hardware/rider-node) | Rider node: firmware, circuit, PCB files, parts list, simulation and photos |
+| [`tests/`](tests) | Browser and system tests, and the Python version used as the answer key |
+| [`results/`](results) | Output of every test on real traffic, and the predictions we wrote first |
+| [`docs/`](docs) | Method, results, impact, pilot plan, architecture and sources |
+| [`submission/`](submission) | Idea document and pitch deck |
+
+<br>
+
 <img src="docs/images/sections/1.svg" alt="Section 1 of 8" width="100%">
 
 ## 1. Theme and problem
@@ -192,7 +207,7 @@ There are two ways in and one test. Camera tracks and rider nodes both answer th
 | Review page and engineer page | React, esbuild | [`web/src`](web/src) |
 | Local web server | Node.js, no packages | [`web/server.mjs`](web/server.mjs) |
 | Rider node firmware | C++, Arduino core for ESP32 | [`hardware/rider-node/firmware`](hardware/rider-node/firmware/pathchinh_node) |
-| First version, kept as the answer key | Python | [`reference/`](reference) |
+| First version, kept as the answer key | Python | [`tests/reference/`](tests/reference) |
 
 More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
@@ -256,7 +271,7 @@ A small box for the bike. The motion sensor gives the turn rate 50 times a secon
 
 ### A. Open the app
 
-Open **[path-chinh.vercel.app](https://path-chinh.vercel.app/)**. To use it without internet, download [`PathChinh.html`](PathChinh.html) and open it in any modern browser.
+Open **[path-chinh.vercel.app](https://path-chinh.vercel.app/)**. To use it without internet, download [`demo/PathChinh.html`](demo/PathChinh.html) and open it in any modern browser.
 
 ### B. Run the firmware online
 
@@ -286,18 +301,18 @@ npm start
 
 1. Open `http://localhost:3000` for the review page.
 2. Open the **Engineer page** link printed in the terminal.
-3. Choose **Add ride files** and select everything in [`examples/rides`](examples/rides).
+3. Choose **Add ride files** and select everything in [`demo/sample-rides`](demo/sample-rides).
 4. One section stands out, 400 to 500 m. Click it and record a visit.
 5. The confirmed hazard is now listed for riders at `http://localhost:3000/api/cautions`.
 
-Without Node.js, run `./target/release/pathchinh serve` from the main folder to start the hub alone. The submission ZIP includes a ready-made Windows program, so Rust is not needed there.
+Without Node.js, run `./target/release/pathchinh serve` from the main folder to start the hub alone. On Windows, the submission ZIP also has a ready-made program: double-click `demo/start-engineer-page.bat`.
 
 ### D. Use your own tracks
 
 Any tracker that writes ID, vehicle type, x, y and time will do. After building as in option C, run this from the main folder. It uses the real 120-second sample in this repository:
 
 ```bash
-./target/release/pathchinh analyse reference/data/NDA_1_first120s.csv --bounds -20 120 44 58 --out my-road
+./target/release/pathchinh analyse tests/reference/data/NDA_1_first120s.csv --bounds -20 120 44 58 --out my-road
 ./target/release/pathchinh build --run my-road/review.json --out my-road.html
 ```
 
@@ -343,10 +358,10 @@ GitHub runs all of these on every push. [See the latest runs](https://github.com
 | [DEL_4](https://doi.org/10.5281/zenodo.17948345), Delhi | 67 min, 1,184 motorcycles | CC BY 4.0 | Real traffic test |
 | [NDA_1](https://doi.org/10.5281/zenodo.19699810), Noida | 41 min, 736 motorcycles | CC BY 4.0 | Real traffic test |
 | [NDA_2](https://doi.org/10.5281/zenodo.19699810), Noida | 41 min, 626 motorcycles | CC BY 4.0 | Real traffic test |
-| [`examples/rides`](examples/rides) | 24 rides | Ours, simulated | Demo of the hub |
+| [`demo/sample-rides`](demo/sample-rides) | 24 rides | Ours, simulated | Demo of the hub |
 | Practice roads A and B | 100 and 20 riders | Ours, simulated | Demo and tests |
 
-DEL_4, NDA_1 and NDA_2 are by Yawar Ali, K. Ramachandra Rao, Ashish Bhaskar and Niladri Chatterjee. The full recordings are not copied here; download them from the links. This repository holds only a [120-second sample](reference/data) of NDA_1 and [our results](results/README.md).
+DEL_4, NDA_1 and NDA_2 are by Yawar Ali, K. Ramachandra Rao, Ashish Bhaskar and Niladri Chatterjee. The full recordings are not copied here; download them from the links. This repository holds only a [120-second sample](tests/reference/data) of NDA_1 and [our results](results/README.md).
 
 **Trained models:** none. PathChinh uses statistics, so there is nothing to train or label for a new city.
 

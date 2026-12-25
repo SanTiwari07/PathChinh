@@ -3,12 +3,12 @@
 | Criterion | Weight | Where a judge finds it |
 |---|---:|---|
 | Road safety impact | 25% | `submission/`, `docs/IMPACT.md` |
-| Proof of concept | 20% | `PathChinh.html`, `crates/`, `hardware/rider-node/` |
+| Proof of concept | 20% | `demo/PathChinh.html`, `crates/`, `hardware/rider-node/` |
 | Novelty and innovation | 10% | README, deck slide 1 |
 | Technical soundness | 10% | `docs/METHOD.md`, parity tests |
 | Problem and evidence | 10% | `submission/idea`, `results/` |
 | Feasibility and pilot | 10% | `docs/PILOT.md` |
-| Demo video | 10% | `planner/demo-video.md` |
+| Demo video | 10% | `docs/planning/demo-video.md` |
 | Scalability and cost | 5% | `docs/PILOT.md`, hardware parts list |
 
 ## Rules that disqualify or cost marks
