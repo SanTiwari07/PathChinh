@@ -26,8 +26,20 @@ def rows(path):
         return list(csv.DictReader(stream))
 
 
+def near(a, b):
+    # cos() may differ in the last bit between C libraries. Nothing larger is accepted.
+    if a == b:
+        return True
+    try:
+        return abs(float(a) - float(b)) <= 1e-12
+    except ValueError:
+        return False
+
+
 def same(actual, expected):
-    check(rows(actual) == rows(expected), 'CSV mismatch against ' + str(expected.relative_to(ROOT)))
+    a, b = rows(actual), rows(expected)
+    ok = len(a) == len(b) and all(x.keys() == y.keys() and all(near(x[k], y[k]) for k in x) for x, y in zip(a, b))
+    check(ok, 'CSV mismatch against ' + str(expected.relative_to(ROOT)))
 
 
 def verify(tmp):
