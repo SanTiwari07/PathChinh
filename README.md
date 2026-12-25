@@ -491,7 +491,7 @@ The next section is often flagged too, because riders are still returning to the
 |---|---|---|
 | **Demo video** | [Google Drive](https://drive.google.com/file/d/1Q6tqXu3xvljrSMaBh_DOL3H36gjYQQhk/view?usp=sharing) · [YouTube copy](https://youtu.be/xvmOzI2lL3U) | 1 min 55 s. We hide a hazard in real Delhi traffic. Try to find it before PathChinh does |
 | **Pitch deck** | [PDF](submission/PathChinh-pitch-deck.pdf) · [PowerPoint](submission/PathChinh-pitch-deck.pptx) | The idea, evidence, pilot and cost |
-| **Idea document** | [PDF](submission/PathChinh-idea-document.pdf) · [slides](submission/PathChinh-idea-submission.pptx) | The written submission, covering all eight points |
+| **Idea document** | [PDF](submission/PathChinh-idea-document.pdf) · [slides](submission/PathChinh-idea-submission.pptx) | The written submission: 22 pages with diagrams, covering all eight points |
 | **Live demo** | [path-chinh.vercel.app](https://path-chinh.vercel.app/) | The review page, nothing to install |
 | **Firmware demo** | [Wokwi project](https://wokwi.com/projects/484359004953500673) | The rider node on a simulated ESP32 |
 

@@ -4,7 +4,7 @@ Deadline: **26 December 2026, 11:59 pm IST.**
 
 | Item | File | Status |
 |---|---|---|
-| Idea document, required | [`PathChinh-idea-document.pdf`](PathChinh-idea-document.pdf). Same points as [slides](PathChinh-idea-submission.pptx) | Ready. Upload to Google Drive |
+| Idea document, required | [`PathChinh-idea-document.pdf`](PathChinh-idea-document.pdf). 22 pages with diagrams. Same points as [slides](PathChinh-idea-submission.pptx) | Ready. Upload to Google Drive |
 | Pitch deck | [`PathChinh-pitch-deck.pdf`](PathChinh-pitch-deck.pdf), [PowerPoint](PathChinh-pitch-deck.pptx) | Ready. Upload to Google Drive |
 | Proof of concept ZIP | Run `python submission/make_zip.py`, then take `dist/PathChinh-PoC.zip`. It sorts the repository into clear folders | Upload to Google Drive |
 | Demo video, 2 minutes at most | [On Google Drive](https://drive.google.com/file/d/1Q6tqXu3xvljrSMaBh_DOL3H36gjYQQhk/view?usp=sharing). [What it shows](../docs/planning/demo-video.md). The file is kept out of the repository | Uploaded, opens without signing in |
