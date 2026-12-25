@@ -1,0 +1,20 @@
+{
+  "source_rows": 14747,
+  "vehicle_ids": 143,
+  "ignored_rows_by_class": {
+    "Pedestrian": 220
+  },
+  "median_step_s": 0.09917500000000246,
+  "measured_hz": 10.0832,
+  "motorcycle_ids": 51,
+  "bounds": [
+    -20.0,
+    120.0,
+    44.0,
+    58.0
+  ],
+  "automatic_bounds": false,
+  "source": "Noida NDA_1 \u2022 120-second excerpt derived from Ali et al., CC BY 4.0 \u2022 No hazard labels",
+  "shift_threshold_m": 0.6,
+  "retained_points": 7818
+}

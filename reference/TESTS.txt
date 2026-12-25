@@ -1,0 +1,40 @@
+test_bad_class (test_core.TestCore.test_bad_class) ... ok
+test_clock (test_core.TestCore.test_clock) ... ok
+test_drift (test_core.TestCore.test_drift) ... ok
+test_duplicate (test_core.TestCore.test_duplicate) ... ok
+test_flags (test_core.TestCore.test_flags) ... ok
+test_gap (test_core.TestCore.test_gap) ... ok
+test_nan (test_core.TestCore.test_nan) ... ok
+test_no_traffic (test_core.TestCore.test_no_traffic) ... ok
+test_projection (test_core.TestCore.test_projection) ... ok
+test_report (test_core.TestCore.test_report) ... ok
+test_reverse (test_core.TestCore.test_reverse) ... ok
+test_short (test_core.TestCore.test_short) ... ok
+test_count_does_not_set_rate (test_locations.LocationTests.test_count_does_not_set_rate) ... ok
+test_del_style_fixture (test_locations.LocationTests.test_del_style_fixture) ... ok
+test_duplicate_ids (test_locations.LocationTests.test_duplicate_ids) ... ok
+test_high_volume (test_locations.LocationTests.test_high_volume) ... ok
+test_nearby_invariance (test_locations.LocationTests.test_nearby_invariance) ... ok
+test_noida_input (test_locations.LocationTests.test_noida_input) ... ok
+test_original_failures (test_locations.LocationTests.test_original_failures) ... ok
+test_probability (test_locations.LocationTests.test_probability) ... ok
+test_repeated_everywhere (test_locations.LocationTests.test_repeated_everywhere) ... ok
+test_sparse (test_locations.LocationTests.test_sparse) ... ok
+test_too_few (test_locations.LocationTests.test_too_few) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.867s
+
+OK
+SYNTHETIC TEST | 1414 samples | 32 track-zone observations | 5 shifts | 0 candidate zones
+{
+  "tp": 2,
+  "fp": 1,
+  "tn": 1,
+  "fn": 0,
+  "uncertain": 1,
+  "missing": 1,
+  "precision": 0.6667,
+  "recall_within_tracked_rows": 1.0
+}
+These metrics cover human-labelled track-zone rows only. Audit entirely missed riders separately.

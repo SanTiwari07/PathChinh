@@ -1,0 +1,35 @@
+{
+  "cases": [
+    [
+      "busy_uniform",
+      [
+        2,
+        3,
+        4,
+        5
+      ],
+      []
+    ],
+    [
+      "quiet_cluster",
+      [],
+      [
+        3
+      ]
+    ]
+  ],
+  "planted_hits_of_60": 60,
+  "extra_zones_planted": 0,
+  "no_hazard_total_flagged_zones": 2,
+  "no_hazard_trials_flagged_of_60": 2,
+  "old_no_hazard_trials_flagged_of_60": 60,
+  "duration_hits_of_40": {
+    "0.4": 40,
+    "0.8": 40,
+    "1": 40,
+    "1.25": 40,
+    "1.5": 0,
+    "1.75": 0,
+    "2": 0
+  }
+}

@@ -1,0 +1,6 @@
+zone,observed_tracks,eligible_tracks,all_shifts,nearby_shifts,shift_only,per_100,baseline_per_100,excess_pp,p_adjusted,repeat_location,review_priority
+1,0,0,0,0,0,,,,,insufficient coverage,
+2,100,100,5,5,0,5.0,9.333,-4.333,1.0,no signal,
+3,100,100,7,7,0,7.0,8.667,-1.667,1.0,no signal,
+4,100,100,8,8,0,8.0,8.333,-0.333,1.0,no signal,
+5,100,100,13,13,0,13.0,6.667,6.333,0.242105,no signal,
