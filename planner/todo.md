@@ -40,5 +40,5 @@
 - [x] README with the eight required sections
 - [x] Idea document
 - [x] Pitch deck
-- [ ] Clean ZIP
+- [x] Clean ZIP
 - [ ] **Sanskar:** demo video, Drive links, Unstop form
