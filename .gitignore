@@ -1,0 +1,17 @@
+# build output
+/target/
+/dist/
+__pycache__/
+*.pyc
+.venv/
+/hardware/rider-node/build/
+*.exe
+
+# private or large inputs: never commit
+/_originals/
+/data-raw/
+/hub-data/
+credentials.h
+.env
+*.mp4
+*.mov

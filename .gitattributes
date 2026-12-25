@@ -1,0 +1,8 @@
+* text=auto eol=lf
+# Reference fixtures are compared byte for byte.
+reference/** -text
+*.png binary
+*.jpg binary
+*.pdf binary
+*.pptx binary
+*.zip binary
