@@ -54,7 +54,7 @@ Most people count swerves, and Road A has more: 33 against 20. But they are spre
 
 ## Meet the rider node
 
-![The ESP32, motion sensor and GPS drop into their sockets on the PathChinh board, then the board turns around once](docs/images/prototype.gif)
+<img src="docs/images/prototype.gif" alt="The ESP32, motion sensor and GPS drop into their sockets on the PathChinh board, then the board turns around once" width="100%">
 
 A small board for the bike. It feels a sideways move of 60 cm or more, notes where it happened, and sends the ride when parked. If an engineer has confirmed a hazard ahead, it beeps.
 
@@ -72,7 +72,7 @@ A small board for the bike. It feels a sideways move of 60 cm or more, notes whe
 
 **Theme 02: Protecting Two-Wheeler Riders and Pedestrians.** Road Safety Innovation Challenge and Hackathon 2027.
 
-<img src="web/images/bengaluru-pothole.webp" alt="A broken road with a large pothole in Munnekollala, Bengaluru" width="640">
+<img src="web/images/bengaluru-pothole.webp" alt="A broken road with a large pothole in Munnekollala, Bengaluru" width="100%">
 
 *Munnekollala, Bengaluru, 2021. Photo: [Gangaasoonu](https://commons.wikimedia.org/wiki/File:Roads_deformed_T_munnekollala_Bengaluru.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cropped.*
 
@@ -98,15 +98,13 @@ Pothole detectors wait for a wheel to **hit** something. PathChinh looks for the
 
 ## 3. How it works
 
-```mermaid
-flowchart LR
-  A[Riders move<br>60 cm or more] --> B[Compare each rider<br>with themselves]
-  B --> C{15+ riders,<br>5+ extra per 100,<br>under 5% luck?}
-  C -- no --> D[Say nothing]
-  C -- yes --> E[Engineer visits]
-  E -- hazard --> F[Beep for riders<br>until it is repaired]
-  E -- nothing there --> D
-```
+![1, a rider moves aside by 60 cm or more. 2, each rider is compared with themselves. 3, an engineer looks. 4, riders hear a beep at confirmed hazards until they are repaired](docs/images/how-it-works.png)
+
+A place is flagged only when **all three** are true:
+
+- 15 or more riders can be compared there
+- at least 5 more riders per 100 move aside there than those same riders do elsewhere
+- the chance of that being luck is 5% or less, after correcting for the number of sections
 
 One swerve means nothing. This real rider in Delhi moved 86 cm with nobody close by, but only 30 of the 1,049 riders compared in that zone moved aside. That is about as often as the same riders did elsewhere on the road, so PathChinh flags nothing.
 
