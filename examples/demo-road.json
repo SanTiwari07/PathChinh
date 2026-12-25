@@ -1,0 +1,6 @@
+{
+  "title": "Demo road (simulated)",
+  "simulated": true,
+  "section_metres": 100,
+  "path": [[0.0, 0.0], [0.0, 0.0071946]]
+}

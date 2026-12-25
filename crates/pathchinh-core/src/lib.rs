@@ -7,6 +7,7 @@ pub mod bundle;
 pub mod detect;
 pub mod inject;
 pub mod num;
+pub mod ride;
 pub mod screen;
 pub mod slow;
 pub mod synth;
