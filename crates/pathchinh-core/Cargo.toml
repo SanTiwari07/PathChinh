@@ -12,4 +12,3 @@ serde.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true
 csv = "1"
-sha2 = "0.10"
