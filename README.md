@@ -9,6 +9,17 @@
 <p align="center">
   <a href="https://github.com/SanTiwari07/PathChinh/actions/workflows/checks.yml"><img src="https://github.com/SanTiwari07/PathChinh/actions/workflows/checks.yml/badge.svg" alt="Software checks"></a>
   <a href="https://github.com/SanTiwari07/PathChinh/actions/workflows/pcb.yml"><img src="https://github.com/SanTiwari07/PathChinh/actions/workflows/pcb.yml/badge.svg" alt="Circuit board checks"></a>
+  <a href="https://youtu.be/xvmOzI2lL3U"><img src="https://img.shields.io/badge/Demo_video-1_min_55_s-c4302b?logo=youtube&logoColor=white" alt="Watch the demo video on YouTube"></a>
+  <a href="https://wokwi.com/projects/484359004953500673"><img src="https://img.shields.io/badge/Firmware-Run_on_Wokwi-0b5d43?logo=arduino&logoColor=white" alt="Run the firmware on Wokwi"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Licence-MIT-0b5d43" alt="MIT licence"></a>
+</p>
+
+<p align="center">
+  <a href="crates/pathchinh/"><img src="https://img.shields.io/badge/Rust-1.82+-23282a?logo=rust&logoColor=white" alt="Rust 1.82 or newer"></a>
+  <a href="web/"><img src="https://img.shields.io/badge/React-19-23282a?logo=react&logoColor=ffc629" alt="React 19"></a>
+  <a href="web/"><img src="https://img.shields.io/badge/Node.js-20+-23282a?logo=nodedotjs&logoColor=ffc629" alt="Node.js 20 or newer"></a>
+  <a href="hardware/rider-node/"><img src="https://img.shields.io/badge/ESP32-rider_node-23282a?logo=espressif&logoColor=ffc629" alt="ESP32 rider node"></a>
+  <a href="hardware/rider-node/pcb/"><img src="https://img.shields.io/badge/KiCad-10-23282a?logo=kicad&logoColor=ffc629" alt="KiCad 10"></a>
 </p>
 
 <p align="center">
@@ -47,6 +58,8 @@ Most people count swerves, and Road A has more: 33 against 20. But they are spre
 *Both roads are simulated and come with the app. Download [`PathChinh.html`](PathChinh.html), open it, and follow any rider yourself. No install, no internet.*
 
 ## Watch it work
+
+**[▶ Watch the demo video](https://youtu.be/xvmOzI2lL3U)** (1 min 55 s). We hide a hazard in real Delhi traffic. See if you can find it before PathChinh does.
 
 ![The engineer page: 24 rides arrive, one section stands out, an engineer records a pothole, and the section is confirmed](docs/images/demo-hub.gif)
 
@@ -223,7 +236,7 @@ Without the circuit board, delivery or labour. [Price sources](hardware/rider-no
 ## 7. Demo and pitch
 
 - Idea document and pitch deck: [`submission/`](submission/)
-- Demo video: to be added
+- Demo video, 1 min 55 s: [youtu.be/xvmOzI2lL3U](https://youtu.be/xvmOzI2lL3U)
 - [Impact](docs/IMPACT.md) and [pilot plan](docs/PILOT.md)
 
 ## 8. Team
