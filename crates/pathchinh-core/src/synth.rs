@@ -4,7 +4,7 @@
 use crate::detect::{analyse, Analysis, Scale, ZONES};
 use crate::screen::{rank, Decision};
 use crate::{Kind, Point, Result, Status};
-use std::collections::HashMap;
+use std::collections::{hash_map::Entry, HashMap};
 use std::f64::consts::PI;
 
 /// CPython's `random.Random(seed)` (MT19937).
@@ -181,11 +181,11 @@ pub fn trials() -> Result<Vec<Trial>> {
                 }
                 let (jitter, side) = (rng.choice(&JITTER), rng.choice(&[-1.0, 1.0]));
                 let key = (zone, (jitter * 100.0) as i64, side as i64);
-                if !templates.contains_key(&key) {
+                if let Entry::Vacant(slot) = templates.entry(key) {
                     let zone = (zone > 0).then_some(zone);
                     let rider = Rider { id: 0, zone, near: true, duration: 0.6, jitter, side };
                     let seen = analyse(&rider.points(), Scale::Fraction)?.observations;
-                    templates.insert(key, seen.iter().map(|o| (o.zone, o.status)).collect());
+                    slot.insert(seen.iter().map(|o| (o.zone, o.status)).collect());
                 }
                 rows.extend(templates[&key].iter().map(|(z, s)| (id, *z, *s)));
             }

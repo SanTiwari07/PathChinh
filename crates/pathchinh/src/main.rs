@@ -137,11 +137,11 @@ fn run_plant(args: PlantArgs) -> Result<()> {
     let bounds = Bounds { entry: b[0], exit: b[1], low: b[2], high: b[3] };
     let points = Recording::open(&args.file)?.select(bounds)?;
     let scale = Scale::Metres { width: bounds.width(), length: bounds.length(), threshold: 0.60 };
-    let mut csv = String::from("method,share_percent,zone,runs,found,other_zones_flagged\n");
+    let mut csv = String::from("method,share_percent,zone,runs,found,next_zone_flagged,elsewhere_flagged\n");
     for (name, detect) in [("matched-v1", analyse as fn(&_, _) -> _), ("matched-v2x", slow::analyse)] {
         for share in [5, 10, 15, 20, 30] {
             for zone in 1..=5 {
-                let runs: Vec<(bool, usize)> = std::thread::scope(|scope| {
+                let runs: Vec<(bool, bool, usize)> = std::thread::scope(|scope| {
                     let jobs: Vec<_> = (0..args.repeats)
                         .map(|seed| {
                             let points = &points;
@@ -154,16 +154,19 @@ fn run_plant(args: PlantArgs) -> Result<()> {
                                 };
                                 let zones = detect(&plant(points, hazard), scale)?.zones;
                                 let flagged = |z: usize| zones[z - 1].decision == Decision::Inspect;
-                                let others = (1..=5).filter(|z| *z != zone && flagged(*z)).count();
-                                pathchinh_core::Result::Ok((flagged(zone), others))
+                                // Riders often finish returning to their line in the next zone.
+                                let next = zone < 5 && flagged(zone + 1);
+                                let elsewhere = (1..=5).filter(|z| *z != zone && *z != zone + 1 && flagged(*z)).count();
+                                pathchinh_core::Result::Ok((flagged(zone), next, elsewhere))
                             })
                         })
                         .collect();
                     jobs.into_iter().map(|j| j.join().expect("worker")).collect::<pathchinh_core::Result<Vec<_>>>()
                 })?;
                 let found = runs.iter().filter(|r| r.0).count();
-                let others: usize = runs.iter().map(|r| r.1).sum();
-                csv += &format!("{name},{share},{zone},{},{found},{others}\n", args.repeats);
+                let next = runs.iter().filter(|r| r.1).count();
+                let elsewhere: usize = runs.iter().map(|r| r.2).sum();
+                csv += &format!("{name},{share},{zone},{},{found},{next},{elsewhere}\n", args.repeats);
             }
         }
     }
