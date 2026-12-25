@@ -14,5 +14,5 @@ Deadline: **26 December 2026, 11:59 pm IST.**
 - [ ] Write who built what in the root `README.md`, section 8. The rules ask for it.
 - [ ] Add the video link to the root `README.md`, section 7, then make the ZIP again.
 - [ ] Set both Drive links to "Anyone with the link" and open them in a private window.
-- [ ] Paste the Wokwi files into the project and save, so the link shows our node.
+- [x] Paste the Wokwi files into the project and save, so the link shows our node.
 - [ ] Keep the video under 2 minutes.

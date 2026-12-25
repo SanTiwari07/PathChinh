@@ -59,9 +59,9 @@ Press **BOOT** (or SW1 on the PCB) or send `b`. The node pretends to ride at 8 m
 ### Wokwi
 
 1. Open the [PathChinh Wokwi project](https://wokwi.com/projects/484359004953500673).
-2. Paste in [`simulation/sketch.ino`](simulation/sketch.ino) and [`simulation/diagram.json`](simulation/diagram.json).
-3. Add `partitions.csv` from the same folder as a new file, and TinyGPSPlus in the Library Manager.
-4. Start it. Send `b`, then `d`, then `p`.
+2. Start it. In the serial box send `b`, then `d`, then `p`.
+
+The project holds the files in [`simulation/`](simulation). After a firmware change, run `make_sketch.py` and paste the new `sketch.ino` in.
 
 The simulation has no GPS part; the bench ride supplies the position.
 
