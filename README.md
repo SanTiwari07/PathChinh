@@ -171,14 +171,14 @@ This real rider in Delhi moved 86 cm with nobody close by. But only 30 of the 1,
 ### 3.2 Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
   V["Camera or drone tracks (CSV)"] --> C["pathchinh analyse"]
-  N["Rider node (ESP32)"] -- "ride file over WiFi" --> H["pathchinh serve (hub)"]
+  N["Rider node on the bike (ESP32)"] -- "ride file over WiFi" --> H["pathchinh serve (hub)"]
   C --> S["Matched-rider test"]
   H --> S
   S --> R["Review page (offline)"]
   S --> E["Engineer page"]
-  E -- "confirmed hazards only" --> N
+  E -- "confirmed hazards only" --> B["Rider node beeps"]
 ```
 
 There are two ways in and one test. Camera tracks and rider nodes both answer the same question: did this rider move 60 cm or more in this section?
