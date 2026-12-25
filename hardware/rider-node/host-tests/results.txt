@@ -1,0 +1,39 @@
+condition,speed_kmh,detail,runs,detected,mean_abs_error_m
+one_metre_dodge,18,0.8 s across,40,40,0.09
+one_metre_dodge,18,1.2 s across,40,40,0.08
+one_metre_dodge,18,1.6 s across,40,40,0.09
+one_metre_dodge,18,2.0 s across,40,40,0.12
+one_metre_dodge,18,3.0 s across,40,34,0.21
+one_metre_dodge,29,0.8 s across,40,40,0.06
+one_metre_dodge,29,1.2 s across,40,40,0.07
+one_metre_dodge,29,1.6 s across,40,40,0.09
+one_metre_dodge,29,2.0 s across,40,40,0.11
+one_metre_dodge,29,3.0 s across,40,34,0.21
+one_metre_dodge,40,0.8 s across,40,40,0.05
+one_metre_dodge,40,1.2 s across,40,40,0.07
+one_metre_dodge,40,1.6 s across,40,40,0.09
+one_metre_dodge,40,2.0 s across,40,40,0.11
+one_metre_dodge,40,3.0 s across,40,34,0.21
+one_metre_dodge,54,0.8 s across,40,40,0.04
+one_metre_dodge,54,1.2 s across,40,40,0.07
+one_metre_dodge,54,1.6 s across,40,40,0.09
+one_metre_dodge,54,2.0 s across,40,40,0.11
+one_metre_dodge,54,3.0 s across,40,34,0.21
+quick_out_slow_settle,32,1.4 s across,40,40,0.12
+half_second_pause,32,1.4 s across,40,40,0.10
+no_pause,32,1.4 s across,40,40,0.17
+straight_minute,32,normal wander,60,0,
+curve_minute,32,150 m radius,60,0,
+street_corner,18,90 degrees in 3 s,40,0,
+small_dodge,32,0.3 m,40,1,
+rough_minute,32,four times the gyro noise,60,0,
+hit_not_dodged,32,0.04 s jolt,40,40,
+
+ok   finds at least 95% of one-metre dodges at 29 km/h or faster within 1.6 s
+ok   finds at least 80% of less tidy dodges
+ok   at most 1 false swerve in 60 straight minutes
+ok   at most 1 false swerve in 60 minutes of steady curve
+ok   street corners are not swerves
+ok   a 0.3 m dodge stays below the threshold
+ok   at most 6 false swerves in 60 minutes of heavy vibration
+ok   a pothole hit is a jolt, not a swerve
