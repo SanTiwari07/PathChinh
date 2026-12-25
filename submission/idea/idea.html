@@ -2,190 +2,566 @@
 <html lang="en">
 <meta charset="utf-8">
 <title>PathChinh: idea submission</title>
+<!-- build.py replaces each fig- tag with a drawing from figures.py, adds the header and footer, and prints the PDF. -->
 <style>
 @font-face{font-family:"DM Sans";font-weight:100 1000;src:url(../../web/fonts/dm-sans-latin-wght-normal.woff2)}
-@page{size:A4;margin:16mm 18mm 17mm}
+@font-face{font-family:Newsreader;font-weight:200 800;src:url(../../web/fonts/newsreader-latin-standard-normal.woff2)}
+@page{size:A4;margin:0}
 *{box-sizing:border-box}
-body{margin:0;font:10.4pt/1.48 "DM Sans","Nirmala UI",Arial,sans-serif;color:#18221d;-webkit-print-color-adjust:exact}
-h1,h2,h3{font-weight:700;letter-spacing:-.025em;margin:0;break-after:avoid}
-h1{font-size:25pt;line-height:1.15;color:#fff}
-h2{font-size:14.5pt;margin:17pt 0 2pt;color:#06402e}
-h3{font-size:11pt;margin:9pt 0 3pt}
-.asks{color:#5a655f;font-size:9.2pt;margin:0 0 6pt;break-after:avoid}
-p{margin:0 0 6pt}
-ul,ol{margin:2pt 0 6pt;padding-left:16pt}
-li{margin-bottom:3pt}
+body{margin:0;font:10.9pt/1.5 "DM Sans","Nirmala UI",Arial,sans-serif;color:#18221d;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:25mm 18mm 20mm;position:relative;break-after:page;overflow:hidden}
+.page:last-child{break-after:auto}
+.page>header,.page>footer{position:absolute;left:18mm;right:18mm;display:flex;justify-content:space-between;font-size:8.4pt;color:#56625b}
+.page>header{top:11mm;padding-bottom:2.2mm;border-bottom:.35mm solid #0b5d43}
+.page>header b{color:#0b5d43}
+.page>footer{bottom:9mm;padding-top:2.2mm;border-top:.2mm solid #d5d9d1}
+h1,h2,h3{letter-spacing:-.022em;margin:0;line-height:1.2}
+h2{font-size:18pt;color:#06402e;margin:0 0 1mm}
+h2+.asks{color:#56625b;margin:0 0 4mm;font-size:10pt}
+h3{font-size:12.6pt;margin:5mm 0 1.6mm}
+h2+h3,.asks+h3{margin-top:0}
+p{margin:0 0 2.6mm}
+ul,ol{margin:0 0 3mm;padding-left:5mm}
+li{margin-bottom:1mm}
 a{color:#0b5d43}
-.top{background:#06402e url(strip.png) right bottom/100% auto no-repeat;color:#e7f0e9;border-radius:8px;padding:20px 24px 134px}
-.top p{margin:6px 0 0}
-table{width:100%;border-collapse:collapse;margin:5pt 0 8pt}
-tr{break-inside:avoid}
-th,td{text-align:left;padding:4.5pt 10pt 4.5pt 0;border-bottom:1px solid #dcded6;vertical-align:top}
-th{color:#5a655f;font-weight:600}
-.key td:first-child{font-weight:600;width:27%}
-.links td:first-child{width:21%}.links td{padding-right:0}
-.num td,.num th{text-align:right;padding-right:0}
-.num td:first-child,.num th:first-child{text-align:left}
-.box{background:#e7f0e9;border-radius:6px;padding:10px 14px;margin:7pt 0;break-inside:avoid}
-.box p:last-child{margin:0}
-figure{margin:8pt 0;break-inside:avoid}
-img{width:100%;border:1px solid #dcded6;border-radius:8px;display:block}
-figcaption{color:#5a655f;font-size:8.8pt;margin-top:3pt}
-.src{font-size:8.8pt;line-height:1.42;color:#3c4741}
-.src ol{padding-left:20pt}
-.src li{margin-bottom:2pt}
-.url{font-size:9pt;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto;font-family:"DM Sans","Nirmala UI",Arial,sans-serif}
+figure{margin:3mm 0 4mm}
+figcaption{font-size:9pt;line-height:1.4;color:#56625b;margin-top:1.8mm}
+figcaption b{color:#18221d}
+img{display:block;width:100%;border-radius:2mm}
+.shot{border:.25mm solid #d5d9d1}
+table{width:100%;border-collapse:collapse;margin:1.5mm 0 4.4mm;font-size:10pt;line-height:1.4}
+th,td{text-align:left;vertical-align:top;padding:1.6mm 3mm;border-bottom:.2mm solid #d5d9d1}
+th{background:#0b5d43;color:#fff;font-weight:600}
+th:first-child{border-radius:1.4mm 0 0 0}th:last-child{border-radius:0 1.4mm 0 0}
+tr:nth-child(odd) td{background:#f4f7f4}
+td:first-child{font-weight:600}
+.num td:not(:first-child),.num th:not(:first-child){text-align:right}
+.tight td,.tight th{padding:1.15mm 3mm;font-size:9.7pt}
+.tight p,.tight li{font-size:10.5pt}
+.num td,.num th{white-space:nowrap}
+.hot td{background:#fff4d3!important;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6mm;align-items:start}
+.two>*{min-width:0}
+.two>figure,.two>*>:first-child{margin-top:0}
+header+h3{margin-top:0}
+.w64{grid-template-columns:1.45fr 1fr}.w46{grid-template-columns:1fr 1.45fr}
+.key{background:#e7f0e9;border-radius:2mm;padding:3.4mm 4.6mm;margin:0 0 4mm}
+.key p:last-child,.warn p:last-child{margin:0}
+.warn{background:#f8e9e6;border-radius:2mm;padding:3.4mm 4.6mm;margin:0 0 4mm}
+.formula{background:#06402e;color:#fff;border-radius:2mm;padding:3.6mm 5mm;margin:0 0 3.4mm;text-align:center;font:500 13.4pt/1.5 Newsreader,Georgia,serif}
+.formula small{display:block;font:400 9pt/1.4 "DM Sans",sans-serif;color:#cfe0d6}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:3.4mm;margin:1.5mm 0 4mm}
+.cards>div{border:.3mm solid #c4d3c9;border-radius:2mm;padding:3mm 4mm}
+.cards h4{margin:0 0 .8mm;font-size:10.6pt;color:#0b5d43}
+.cards p{margin:0;font-size:10pt;line-height:1.42}
+.cards.three{grid-template-columns:repeat(3,1fr)}
+.ok{color:#0b5d43;font-weight:700}.not{color:#a5342a;font-weight:700}
+.src{font-size:8.8pt;line-height:1.42;padding-left:6mm}
+.src li{margin-bottom:.7mm}
+.url{overflow-wrap:anywhere}
+
+.cover{padding:0;background:#06402e;color:#fff}
+.cover svg{width:210mm;height:118mm}
+.cover .head{padding:18mm 18mm 11mm}
+.cover .event{font-size:10.4pt;color:#cfe0d6;margin-bottom:9mm}
+.cover .event b{color:#ffc629}
+.cover h1{font-size:46pt;letter-spacing:-.035em;line-height:1.08}
+.cover .tag{font-size:18pt;line-height:1.3;margin:3mm 0 0;font-weight:500}
+.cover .stats{display:grid;grid-template-columns:repeat(4,1fr);margin:11mm 18mm 0}
+.cover .stats div{border-left:.7mm solid #ffc629;padding-left:3.6mm}
+.cover .stats b{display:block;font-size:19pt;letter-spacing:-.03em;line-height:1.15}
+.cover .stats span{font-size:9pt;line-height:1.35;display:block;color:#cfe0d6;padding-right:3mm}
+.cover .foot{display:grid;grid-template-columns:1fr 1fr;gap:8mm;margin:12mm 18mm 0;font-size:10.4pt;line-height:1.55}
+.cover .foot b{color:#ffc629;display:block}
+.cover a{color:#fff}
 </style>
 
-<div class="top">
-  <h1>PathChinh · पथचिह्न</h1>
-  <p>Riders steer around danger. We find where, before someone is hurt.</p>
-  <p>Shambhavi Patil and Sanskar Tiwari · Pune Institute of Computer Technology</p>
-</div>
+<section class="page cover">
+  <div class="head">
+    <div class="event"><b>Card 01: Idea submission</b><br>Road Safety Innovation Challenge and Hackathon 2027 · CoERS, IIT Madras</div>
+    <h1>PathChinh पथचिह्न</h1>
+    <p class="tag">Riders steer around danger.<br>We find where, before someone is hurt.</p>
+  </div>
+  <fig-cover>
+  <div class="stats">
+    <div><b>46.2%</b><span>of people killed on Indian roads in 2024 were on two-wheelers</span></div>
+    <div><b>2,385</b><span>people killed in pothole crashes in 2024</span></div>
+    <div><b>286 of 300</b><span>planted hazards found when 15% of riders swerve</span></div>
+    <div><b>₹1,035</b><span>in parts for one bike box</span></div>
+  </div>
+  <div class="foot">
+    <div><b>Team</b>Shambhavi Patil and Sanskar Tiwari<br>Pune Institute of Computer Technology<br>Theme 02: Two-wheeler riders and pedestrians</div>
+    <div><b>See it working</b><a href="https://drive.google.com/file/d/1Q6tqXu3xvljrSMaBh_DOL3H36gjYQQhk/view?usp=sharing">Demo video, 1 min 55 s</a><br><a href="https://path-chinh.vercel.app/">Live demo: path-chinh.vercel.app</a><br><a href="https://github.com/SanTiwari07/PathChinh">Code: github.com/SanTiwari07/PathChinh</a></div>
+  </div>
+</section>
 
-<p style="margin-top:12pt"><b>Card 01: Idea submission.</b> Road Safety Innovation Challenge and Hackathon 2027, CoERS, IIT Madras. The eight sections below follow the eight points of Card 01, in the same order.</p>
+<section class="page">
+  <h2>The idea on one page</h2>
+  <p class="asks">Read this page first. The rest of the document gives the detail.</p>
+  <p>When a rider swerves around a pothole, nothing is recorded, because nothing happened. But the swerve is a warning. <b>PathChinh notices when many riders swerve at the same place and asks an engineer to look.</b> Riders are warned only after the engineer confirms a hazard. After the repair, PathChinh checks that riders go straight again.</p>
+  <figure><fig-before_after><figcaption><b>Figure 1.</b> The two steps in dark colour are the difference. Today the warning is lost. We keep it.</figcaption></figure>
+  <h3>The eight points of Card 01</h3>
+  <table>
+    <tr><th style="width:27%">Point</th><th>Our answer in short</th><th style="width:11%">Page</th></tr>
+    <tr><td>1. Theme</td><td>Theme 02: two-wheeler riders and pedestrians</td><td>@theme</td></tr>
+    <tr><td>2. Problem definition</td><td>A dangerous place is listed only after people are hurt there</td><td>@problem</td></tr>
+    <tr><td>3. Road users and place</td><td>Two-wheeler riders on local roads, worst from 6 pm to 9 pm</td><td>@users</td></tr>
+    <tr><td>4. Proposed solution</td><td>A bike box or a road camera, a fair test, and an engineer's visit</td><td>@solution</td></tr>
+    <tr><td>5. Novelty</td><td>Each rider is compared with their own riding</td><td>@novelty</td></tr>
+    <tr><td>6. Road safety impact</td><td>Repair before the first serious crash, measured four ways</td><td>@impact</td></tr>
+    <tr><td>7. Evidence</td><td>2,546 real motorcycles, 1,500 planted-hazard runs, and our limits</td><td>@evidence</td></tr>
+    <tr><td>8. Feasibility</td><td>City road department, ₹1,035 a box, an 8-week pilot</td><td>@feasibility</td></tr>
+  </table>
+  <div class="key"><p><b>Where we are today.</b> The software works from end to end. The box code runs in a simulator and its circuit board is designed. No box has been on a moving bike yet; that is the first step of the pilot.</p></div>
+</section>
 
-<table class="key">
-  <tr><td>The idea in one line</td><td>When many riders swerve at the same place, PathChinh asks an engineer to look there</td></tr>
-  <tr><td>Type</td><td>Software and hardware</td></tr>
-  <tr><td>Stage</td><td>The software works. The bike box code runs in a simulator. The box has not been made yet</td></tr>
-  <tr><td>Demo video, 1 min 55 s</td><td class="url"><a href="https://drive.google.com/file/d/1Q6tqXu3xvljrSMaBh_DOL3H36gjYQQhk/view?usp=sharing">drive.google.com/file/d/1Q6tqXu3xvljrSMaBh_DOL3H36gjYQQhk/view</a></td></tr>
-  <tr><td>Live demo</td><td class="url"><a href="https://path-chinh.vercel.app/">path-chinh.vercel.app</a></td></tr>
-  <tr><td>Code and README</td><td class="url"><a href="https://github.com/SanTiwari07/PathChinh">github.com/SanTiwari07/PathChinh</a></td></tr>
-</table>
+<section class="page" id="theme">
+  <h2>1. Theme</h2>
+  <p class="asks">Which of the three themes it fits</p>
+  <div class="key"><p><b>Theme 02: Protecting Two-Wheeler Riders and Pedestrians.</b> Riders give the signal, and riders get the benefit.</p></div>
+  <figure><fig-share><figcaption><b>Figure 2.</b> Who was killed on Indian roads in 2024. Two in every three belong to the groups in this theme [1].</figcaption></figure>
+  <h3>How the idea fits each theme</h3>
+  <table>
+    <tr><th style="width:38%">Theme</th><th style="width:15%">Fit</th><th>Why</th></tr>
+    <tr><td>01: Safer Speeds on Rural Roads and Highways</td><td>Partly</td><td>It can work on highways, but it does not control speed</td></tr>
+    <tr class="hot"><td>02: Protecting Two-Wheeler Riders and Pedestrians</td><td>Our theme</td><td>It finds the places that force riders to swerve</td></tr>
+    <tr><td>03: Emergency Care that Saves Crash Victims</td><td>No</td><td>We act before a crash, not after it</td></tr>
+  </table>
+  <h3>What each group gains</h3>
+  <div class="cards">
+    <div><h4>Two-wheeler riders</h4><p>Hazards are looked at before a crash. A beep warns them about confirmed places until the repair is done.</p></div>
+    <div><h4>Pedestrians</h4><p>A swerving rider can reach the road edge, where people walk. Repairing the hazard removes the reason to swerve.</p></div>
+    <div><h4>Road engineers</h4><p>They get a short list of places with numbers behind each one, not only complaints.</p></div>
+    <div><h4>City road departments</h4><p>They can show that a repair worked, because the same place is measured again.</p></div>
+  </div>
+  <p>The link between a swerve and danger to pedestrians is our reasoning. We have not measured it yet.</p>
+</section>
 
-<h2>1. Theme</h2>
-<p class="asks">Which of the three themes it fits</p>
-<p><b>Theme 02: Protecting Two-Wheeler Riders and Pedestrians.</b> Riders give the signal, and riders get the benefit. Together, two-wheeler riders and pedestrians were 66.8% of the people killed on Indian roads in 2024 [1].</p>
+<section class="page" id="problem">
+  <h2>2. Problem definition</h2>
+  <p class="asks">The exact problem, in two or three sentences</p>
+  <div class="key"><p>Two-wheeler riders swerve around potholes, broken edges and gravel every day, but nobody records it. A place on a National Highway becomes an official black spot only after five serious crashes or ten deaths in three years [2]. So the early warning from riders who escaped is lost, and repair comes after people are hurt.</p></div>
+  <figure><fig-hidden_timeline><figcaption><b>Figure 3.</b> Each yellow mark is a rider who swerved and was never recorded. The warning exists long before the first crash.</figcaption></figure>
+  <div class="two">
+    <figure><img src="../../web/images/bengaluru-pothole.webp" alt="A broken road with a large pothole in Bengaluru"><figcaption><b>Figure 4.</b> Munnekollala, Bengaluru, 2021. Photo: <a href="https://commons.wikimedia.org/wiki/File:Roads_deformed_T_munnekollala_Bengaluru.jpg">Gangaasoonu</a>, CC BY-SA 4.0, cropped.</figcaption></figure>
+    <div>
+      <h3>Why today's methods miss it</h3>
+      <ul>
+        <li><b>Black spot lists</b> need crashes first. They look back, not ahead.</li>
+        <li><b>Bump sensors</b> need a wheel to hit the hazard. A rider who avoids it leaves no signal.</li>
+        <li><b>Complaints</b> depend on someone stopping to report.</li>
+        <li><b>Counting swerves</b> flags every busy road, because more riders always means more swerves.</li>
+      </ul>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:26%">What is needed</th><th>What exists today</th><th>What PathChinh gives</th></tr>
+    <tr><td>Early warning</td><td>A record after the crash</td><td>A flag from riders who passed safely</td></tr>
+    <tr><td>Fair to busy roads</td><td>More traffic looks like more danger</td><td>Each rider compared with themselves</td></tr>
+    <tr><td>Proof of repair</td><td>The file is closed</td><td>The same place is measured again</td></tr>
+  </table>
+</section>
 
-<h2>2. Problem definition</h2>
-<p class="asks">The exact problem, in two or three sentences</p>
-<div class="box"><p>Two-wheeler riders swerve around potholes, broken edges and gravel every day, but nobody records it. A place on a National Highway becomes an official black spot only after five serious crashes or ten deaths in three years [2]. So the early warning from riders who escaped is lost, and repair comes after people are hurt.</p></div>
+<section class="page tight" id="users">
+  <h2>3. Road users and place</h2>
+  <p class="asks">Who gets hurt, where and when</p>
+  <table>
+    <tr><th style="width:12%">Question</th><th>Answer</th><th style="width:22%">Figure, 2024</th><th style="width:31%">What it means for us</th></tr>
+    <tr><td>Who</td><td>Two-wheeler riders, the largest group killed</td><td>46.2% of deaths [1]</td><td>Riders carry the box and get the beep</td></tr>
+    <tr><td></td><td>Pedestrians, the second largest group</td><td>20.6% of deaths [1]</td><td>They gain when riders stop swerving</td></tr>
+    <tr><td>Where</td><td>City, district and village roads: all roads except National and State Highways</td><td>41.3% of deaths [1]</td><td>Local roads need cheap checking</td></tr>
+    <tr><td></td><td>National Highways</td><td>36.6% of deaths [1]</td><td>The same box works there</td></tr>
+    <tr><td>When</td><td>6 pm to 9 pm</td><td>20.8% of accidents [3]</td><td>The pilot must include evening rides</td></tr>
+    <tr><td></td><td>May, the worst month</td><td>41,364 accidents [3]</td><td>Later tests must cover other seasons</td></tr>
+  </table>
+  <div class="two">
+    <figure><fig-hours><figcaption><b>Figure 5.</b> The three periods with the most road accidents in 2024, as a share of the day [3]. All road users.</figcaption></figure>
+    <figure><img src="../../web/images/pune-riders.webp" alt="Motorcycles beside trucks in Pune traffic"><figcaption><b>Figure 6.</b> Mixed traffic on Shankarsheth Road, Pune. Photo: <a href="https://commons.wikimedia.org/wiki/File:Mix_of_traffic_on_Pune_roads.jpg">Ganesh Dhamodkar</a>, CC BY 4.0, cropped, number plates blurred.</figcaption></figure>
+  </div>
+  <h3>A typical case</h3>
+  <figure><fig-scene><figcaption><b>Figure 7.</b> A delivery rider comes home at 7 pm. The rider sees the broken edge at the last moment and moves aside, close to a truck. Nobody is hurt, so nothing is recorded. The next rider meets the same hole.</figcaption></figure>
+</section>
 
-<h2 style="break-before:page;margin-top:0">3. Road users and place</h2>
-<p class="asks">Who gets hurt, where and when</p>
-<table>
-  <tr><th>Question</th><th>Answer</th><th style="width:27%">Figure, 2024</th></tr>
-  <tr><td><b>Who</b></td><td>Two-wheeler riders, the largest group killed</td><td>46.2% of deaths [1]</td></tr>
-  <tr><td></td><td>Pedestrians, the second largest group</td><td>20.6% of deaths [1]</td></tr>
-  <tr><td><b>Where</b></td><td>City, district and village roads, meaning all roads that are not National or State Highways</td><td>41.3% of deaths [1]</td></tr>
-  <tr><td></td><td>National Highways</td><td>36.6% of deaths [1]</td></tr>
-  <tr><td><b>When</b></td><td>6 pm to 9 pm, the worst three hours of the day</td><td>20.8% of accidents [3]</td></tr>
-  <tr><td></td><td>May, the worst month</td><td>41,364 accidents [3]</td></tr>
-</table>
-<p>The place and time figures cover all road users, because the tables we found are not split by vehicle.</p>
-<p><b>A typical case.</b> A delivery rider returns at 7 pm on a mixed city road. There is a broken patch near the edge. The rider moves aside at the last moment, between a truck and people walking. Pedestrians are at risk too when a rider swerves towards the edge. That link is our reasoning; we have not measured it.</p>
+<section class="page" id="solution">
+  <h2>4. Proposed solution</h2>
+  <p class="asks">What the idea does, in brief</p>
+  <figure><fig-steps><figcaption><b>Figure 8.</b> The five steps. The loop closes only when new rides show that riders go straight.</figcaption></figure>
+  <h3>4.1 Four rules we designed around</h3>
+  <div class="cards">
+    <div><h4>Learn from riders who escaped</h4><p>Nobody has to hit the hazard first. The swerve is the signal, whatever the cause.</p></div>
+    <div><h4>Be fair to every rider and road</h4><p>A rider who weaves everywhere, or a road that is only busy, does not raise a flag.</p></div>
+    <div><h4>A person decides</h4><p>PathChinh says “look here”. Only an engineer can confirm a hazard and start a warning.</p></div>
+    <div><h4>Every flag can be explained</h4><p>Three numbers stand behind each flag. There is no trained model and no hidden score.</p></div>
+  </div>
+  <h3>4.2 Made for Indian roads</h3>
+  <table>
+    <tr><th style="width:33%">What Indian roads are like</th><th>How PathChinh is built for it</th></tr>
+    <tr><td>Traffic is mixed and lanes are loose</td><td>We do not measure distance from a lane. We measure each rider against their own path</td></tr>
+    <tr><td>Two-wheelers carry the highest risk</td><td>The box, the test and the warning are all made for two-wheelers</td></tr>
+    <tr><td>Hazards are of many kinds</td><td>We look for the swerve, not for one shape of pothole. Gravel, a broken edge or an open drain can all show</td></tr>
+    <tr><td>Local roads are long and budgets are small</td><td>₹1,035 in parts for one box, and riders cover the roads they already use</td></tr>
+    <tr><td>The network is not always there</td><td>The box stores the ride and sends it later, when parked on known WiFi</td></tr>
+  </table>
+</section>
 
-<h2>4. Proposed solution</h2>
-<p class="asks">What the idea does, in brief</p>
-<ol>
-  <li><b>Notice.</b> A small box on the bike, or a camera that already watches the road, notices when a rider moves sideways by 60 cm or more.</li>
-  <li><b>Compare.</b> Each rider is compared with their own riding on the rest of the road.</li>
-  <li><b>Flag.</b> A 100 m section is flagged only if at least 15 riders can be compared, at least 5 more riders in every 100 swerve there than usual, and the chance of luck is 5% or less.</li>
-  <li><b>Inspect.</b> An engineer sees the numbers, visits the place and records what is there.</li>
-  <li><b>Repair.</b> Riders hear a beep before confirmed places only. After the repair, the section is measured again to see if riders now go straight.</li>
-</ol>
-<figure style="width:76%;margin:8pt auto 0"><img src="hubwide.png" alt="Engineer page: eight sections of road, with the 400 to 500 metre section flagged"><figcaption>The engineer's page from our working prototype. Bars show riders who swerved; black lines show how often the same riders swerve elsewhere. The rides are simulated on an invented road.</figcaption></figure>
+<section class="page">
+  <h3>4.3 System architecture</h3>
+  <p>Two kinds of input feed one test. A bike box and a road camera answer the same question: did this rider move 60 cm or more in this section?</p>
+  <figure><fig-architecture><figcaption><b>Figure 9.</b> The system in five layers. Dashed: the camera and its tracker are not part of our system; any tracker that writes ID, vehicle type, x, y and time will do.</figcaption></figure>
+  <table>
+    <tr><th style="width:25%">Part</th><th style="width:27%">Built with</th><th>Job</th></tr>
+    <tr><td>Bike box firmware</td><td>C++ on ESP32</td><td>Finds side-steps on the device, stores the ride, beeps</td></tr>
+    <tr><td>Analysis and hub</td><td>Rust</td><td>Compares riders, flags sections, keeps visits and decisions</td></tr>
+    <tr><td>Engineer and review pages</td><td>React</td><td>Shows the flag, the numbers and any rider's path</td></tr>
+  </table>
+</section>
 
-<h2>5. Novelty</h2>
-<p class="asks">What is new compared with today</p>
-<table>
-  <tr><th style="width:26%">Method today</th><th style="width:36%">How it finds a hazard</th><th>What PathChinh does</th></tr>
-  <tr><td>Official black spot list</td><td>Waits for crashes or deaths [2]</td><td>Needs no crash. Uses riders who passed safely</td></tr>
-  <tr><td>Phones and sensors that feel bumps</td><td>A vehicle has to hit the hazard [4]</td><td>Learns from riders who avoided it</td></tr>
-  <tr><td>Driver behaviour from phones</td><td>Repeated swerving at one place can mean a pothole [5, 6]</td><td>Checks each rider against their own habit</td></tr>
-  <tr><td>Counting swerves</td><td>More swerves means more danger</td><td>Does not blame a road for being busy</td></tr>
-</table>
-<p><b>The new part: each rider is compared with themselves.</b> A rider who weaves everywhere does not count against a place. On 60 simulated roads with nothing wrong, plain counting flagged all 60. PathChinh flagged 2.</p>
-<p>We are not the first to study swerves. In a short search we found no published system that finds road hazards by comparing each rider with their own riding. That is not proof that none exists.</p>
+<section class="page">
+  <h3>4.4 How the bike box measures a swerve</h3>
+  <p>GPS alone is good to a few metres, so it cannot see a 60 cm move. The motion sensor can. It gives the turn rate 50 times a second, and the box works out the sideways distance.</p>
+  <figure><fig-signals><figcaption><b>Figure 10.</b> A 1 m side-step in 1.5 seconds at 29 km/h, calculated from the formula below. It is not a recorded ride.</figcaption></figure>
+  <div class="formula">y(t) = ∫ v · sin(∫ ω dt) dt<small>y: sideways distance · v: speed from GPS · ω: turn rate from the motion sensor, after removing its drift</small></div>
+  <div class="two">
+    <div>
+      <h3 style="margin-top:0">What counts as a swerve</h3>
+      <ul>
+        <li>The rider moves sideways by <b>60 cm or more</b>.</li>
+        <li>The shape is right: turn out, turn back, carry on in the same direction. A street corner does not fit.</li>
+        <li>The speed is above 14 km/h. Slower than that, normal balancing looks like a swerve.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-top:0">What is kept apart</h3>
+      <ul>
+        <li>A hard vertical knock is logged as a <b>jolt</b>. That is a rider who hit the hazard.</li>
+        <li>On a bend the box stays silent.</li>
+        <li>Practice rides are marked simulated and never mix with real rides.</li>
+      </ul>
+    </div>
+  </div>
+  <h3>4.5 The same question from a road camera</h3>
+  <p>Where a camera already watches the road, no box is needed. We compare each motorcycle's position across the road before and after each moment. Below are real paths from a drone recording.</p>
+  <figure><fig-noida><figcaption><b>Figure 11.</b> 34 real motorcycles in two minutes on a 140 m road in Noida. Yellow: the two riders who moved 60 cm or more. No zone is flagged. Data: Ali, Rao, Bhaskar and Chatterjee [9], CC BY 4.0. We chose the road rectangle and calculated the shifts.</figcaption></figure>
+</section>
 
-<h2>6. Road safety impact</h2>
-<p class="asks">Target outcome and how we measure it</p>
-<p><b>Target:</b> find and repair a hazard before the first serious crash there. The repair is what saves lives, so the engineer's page follows each place until it is repaired and measured again.</p>
-<table class="key">
-  <tr><th>What we measure</th><th>How</th></tr>
-  <tr><td>Correct flags</td><td>An engineer visits every flag. At least half must have a real hazard</td></tr>
-  <tr><td>Missed hazards</td><td>Compared with the engineer's own list, sealed before the rides</td></tr>
-  <tr><td>Repair time</td><td>Days from the first flag to the finished repair</td></tr>
-  <tr><td>Effect of the repair</td><td>Fewer riders in every 100 swerve there than before</td></tr>
-</table>
-<h3>What it could prevent in a year</h3>
-<p>Potholes killed 2,385 people in 2024 [7]. If two-wheeler riders are the same share of these deaths as of all road deaths, about 1,100 of them were riders. That share is our estimate. The rows below are scenarios, not forecasts: we have not measured any reduction in crashes yet.</p>
-<table class="num">
-  <tr><th>Scenario</th><th>Risk covered</th><th>Flagged</th><th>Repaired in time</th><th>Deaths avoided a year</th></tr>
-  <tr><td>First cities</td><td>1%</td><td>25%</td><td>50%</td><td>about 1</td></tr>
-  <tr><td>Several states</td><td>5%</td><td>50%</td><td>60%</td><td><b>about 17</b></td></tr>
-  <tr><td>Wide use</td><td>20%</td><td>60%</td><td>70%</td><td>about 93</td></tr>
-</table>
+<section class="page">
+  <h3>4.6 The bike box</h3>
+  <figure><fig-circuit><figcaption><b>Figure 12.</b> What is inside the box, with the ESP32 pin or link on each line.</figcaption></figure>
+  <div class="two">
+    <figure><img src="../../web/images/node.webp" alt="The PathChinh circuit board with its modules"><figcaption><b>Figure 13.</b> The board with its modules. A computer picture made from our real KiCad design. It has not been made yet.</figcaption></figure>
+    <figure><img src="../../web/images/wokwi.webp" alt="The firmware running in the Wokwi simulator"><figcaption><b>Figure 14.</b> Our firmware in the Wokwi ESP32 simulator. A 1.00 m test move reads as 1.04 m.</figcaption></figure>
+  </div>
+  <table>
+    <tr><th style="width:30%">Design choice</th><th>Reason</th></tr>
+    <tr><td>98 × 62 mm board, 2 layers</td><td>Under 100 mm, a common limit for the cheapest board offers</td></tr>
+    <tr><td>Buzzer through a transistor</td><td>A 5 V buzzer is louder and needs more current than an ESP32 pin should give</td></tr>
+    <tr><td>No copper under the antenna</td><td>Copper there weakens WiFi</td></tr>
+    <tr><td>No screen</td><td>The rider looks at the road. The only sound is a short beep within 80 m of a confirmed place</td></tr>
+  </table>
+  <div class="two">
+    <div class="key"><p><b>Checked:</b> 0 errors and 0 warnings in KiCad's electrical and layout checks.</p></div>
+    <div class="warn"><p><b>Not done:</b> the board has not been made, and no box has been on a moving bike.</p></div>
+  </div>
+</section>
 
-<h2>7. Evidence</h2>
-<p class="asks">Data, sources or field observation of harm</p>
-<h3>The harm is real and rising</h3>
-<table class="num">
-  <tr><th>Year</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>Total</th></tr>
-  <tr><td>People killed by potholes [7]</td><td>1,555</td><td>1,481</td><td>1,856</td><td>2,161</td><td>2,385</td><td><b>9,438</b></td></tr>
-</table>
-<p>That is a rise of 53% in four years. Repair is slow as well: of 13,795 black spots found on National Highways, 5,036 have a finished long-term fix [8].</p>
-<h3>What we tested</h3>
-<table>
-  <tr><th style="width:46%">Test</th><th>Result</th></tr>
-  <tr><td><b>Real traffic:</b> 2,546 motorcycles in three public recordings from Noida and Delhi [9]</td><td>No section flagged. We had predicted one would be, and we publish that miss. Nobody has listed the hazards on these roads, so we cannot check the answer</td></tr>
-  <tr><td><b>Real traffic with planted 1 m swerves:</b> 300 runs for each share of riders</td><td>When 15% of riders swerve: found in 286 of 300. When 5% swerve: found in only 26. Nothing was flagged except the right section or the next one</td></tr>
-  <tr><td><b>Bike box, simulated motion:</b> 640 swerves of 1 m, lasting up to 2 seconds</td><td>All 640 found. No false swerves in 180 simulated minutes</td></tr>
-  <tr><td><b>Full system in simulation:</b> 24 riders, one hazard at 440 m</td><td>Only the 400–500 m section flagged. Warning placed at 433 m</td></tr>
-</table>
-<p><b>Not tested yet:</b> the box on a moving bike, night, rain, rural roads, or any road where the true hazards are known. PathChinh misses hazards that few riders avoid or that everyone hits. It cannot tell a pothole from a parked van, so a person must look.</p>
+<section class="page">
+  <h3>4.7 Comparing each rider with themselves</h3>
+  <p>This is the heart of the idea. Read the grid below down one column: that is one rider on eight sections of road. Some riders swerve often and some never do. What matters is a <b>row</b> where riders who usually go straight all move aside.</p>
+  <figure><fig-matrix><figcaption><b>Figure 15.</b> The 24 sample rides in our demo. The rides are simulated on an invented road, with one hazard at 440 m.</figcaption></figure>
+  <div class="formula">extra riders = share who swerve here − share expected from their own riding<br>pᵢ = kᵢ ÷ mᵢ<small>pᵢ: the personal chance of rider i. The rider swerved in kᵢ of the mᵢ other sections they crossed.<br>The expected share is the average of pᵢ over all riders in this section.</small></div>
+  <h3>Worked example: the 400–500 m section</h3>
+  <table>
+    <tr><th style="width:8%">Step</th><th>What we work out</th><th style="width:34%">Result</th></tr>
+    <tr><td>1</td><td>Riders who swerved here</td><td>11 of 24, or 45.8 in 100</td></tr>
+    <tr><td>2</td><td>How often the same riders swerve on the rest of the road</td><td>13.1 in 100</td></tr>
+    <tr><td>3</td><td>The difference</td><td>32.7 extra riders in 100</td></tr>
+    <tr><td>4</td><td>Chance of this by luck, after allowing for all 8 sections</td><td>0.61%, far below our 5% limit</td></tr>
+    <tr class="hot"><td>5</td><td>All three checks pass</td><td>Inspect</td></tr>
+  </table>
+  <p><b>How step 4 works.</b> Each rider has a personal chance of swerving, taken from their own ride. A Poisson-binomial test combines these chances and tells how likely 11 swerves would be if the place did not matter. We then multiply by the number of sections (Bonferroni correction), because checking more places gives more chances to be fooled.</p>
+</section>
 
-<h2>8. Feasibility</h2>
-<p class="asks">Who deploys it and the rough cost</p>
-<figure style="float:right;width:38%;margin:2pt 0 6pt 16pt"><img src="../../web/images/node.webp" alt="The bike box circuit board with its modules"><figcaption>Our bike box. A computer picture from our circuit board design, not made yet.</figcaption></figure>
-<p><b>Who deploys it</b></p>
-<ul>
-  <li><b>City road department:</b> owns the hub and plans repairs</li>
-  <li><b>Road engineer:</b> visits and confirms hazards</li>
-  <li><b>Delivery riders:</b> carry the box on their daily routes</li>
-  <li><b>Our team:</b> sets up the boxes and the hub</li>
-</ul>
-<p><b>Rough cost</b></p>
-<ul>
-  <li><b>One bike box: ₹1,035 in parts.</b> ESP32 ₹381, GPS ₹269, motion sensor ₹235, buzzer and small parts ₹150 (our estimate)</li>
-  <li><b>30 boxes for a pilot: ₹31,050.</b> The hub runs on any laptop</li>
-  <li>Not included: circuit board, delivery, labour, insurance and engineer time. Shop prices seen on 25 December 2026</li>
-</ul>
-<h3 style="clear:both">The pilot: 8 weeks, one 2 km road, 30 volunteers</h3>
-<table>
-  <tr><th style="width:14%">Weeks</th><th>Work</th><th>We go on only if</th></tr>
-  <tr><td>1–2</td><td>Bench test, then one bike on closed ground</td><td>At least 8 of 10 marked swerves are found</td></tr>
-  <tr><td>3</td><td>An engineer lists the hazards and seals the list</td><td>The list is done before we see any ride</td></tr>
-  <tr><td>4–6</td><td>30 volunteers ride as usual</td><td>Most sections have 15 riders</td></tr>
-  <tr><td>7</td><td>Open the list and compare</td><td>At least half of our flags are real hazards</td></tr>
-  <tr><td>8</td><td>Repair, then measure again</td><td>Fewer riders swerve there</td></tr>
-</table>
-<p><b>It can grow.</b> A section needs only 15 riders, one delivery rider covers many roads, and nothing has to be trained for a new city.</p>
-<p><b>It respects riders.</b> No screen, no scores, no stored GPS tracks, and no warning that an engineer has not confirmed.</p>
-<p><b>What we still need:</b> a road partner, riders who share a route, and the first boards. We have not approached partners yet.</p>
+<section class="page">
+  <h3>4.8 Three checks before any flag</h3>
+  <figure><div style="width:94%;margin:auto"><fig-decision></div><figcaption><b>Figure 16.</b> A section must pass all three checks. Failing one never means “safe”.</figcaption></figure>
+  <h3>Why these limits</h3>
+  <table>
+    <tr><th style="width:26%">Limit</th><th>Without it</th></tr>
+    <tr><td>15 riders</td><td>Two or three riders could flag a road by chance</td></tr>
+    <tr><td>5 extra in 100</td><td>With hundreds of riders, a tiny difference could pass</td></tr>
+    <tr><td>5% chance of luck</td><td>A long road with many sections would always show something</td></tr>
+  </table>
+  <h3>What happened when a limit mattered</h3>
+  <p>In one real recording from Noida, 5.1 riders in 100 moved aside in one zone, against 2.6 elsewhere. The luck test passed, at 2.4%. But the difference was only 2.5 riders in 100, so PathChinh did not flag it. We fixed these limits before we looked at the full data, and we did not change them afterwards.</p>
+  <h3>What each result means for the engineer</h3>
+  <table>
+    <tr><th style="width:26%">Result</th><th style="width:37%">Meaning</th><th>What to do</th></tr>
+    <tr class="hot"><td>Inspect</td><td>Riders stand out here</td><td>Visit and record what is there</td></tr>
+    <tr><td>No signal</td><td>Riders do not stand out here</td><td>Nothing. It does not mean “safe”</td></tr>
+    <tr><td>Needs more riders</td><td>Fewer than 15 riders so far</td><td>Wait for more rides</td></tr>
+  </table>
+  <div class="key"><p><b>No machine learning is used.</b> Nothing has to be labelled or trained for a new city, and an engineer can check every flag by hand.</p></div>
+</section>
 
-<h2>Links</h2>
-<table class="key links">
-  <tr><td>Demo video</td><td class="url"><a href="https://drive.google.com/file/d/1Q6tqXu3xvljrSMaBh_DOL3H36gjYQQhk/view?usp=sharing">https://drive.google.com/file/d/1Q6tqXu3xvljrSMaBh_DOL3H36gjYQQhk/view?usp=sharing</a></td></tr>
-  <tr><td>Pitch deck</td><td class="url"><a href="https://github.com/SanTiwari07/PathChinh/blob/main/submission/PathChinh-pitch-deck.pdf">github.com/SanTiwari07/PathChinh, submission/PathChinh-pitch-deck.pdf</a></td></tr>
-  <tr><td>Bike box simulator</td><td class="url"><a href="https://wokwi.com/projects/484359004953500673">wokwi.com/projects/484359004953500673</a></td></tr>
-  <tr><td>Full test results</td><td class="url"><a href="https://github.com/SanTiwari07/PathChinh/blob/main/docs/RESULTS.md">github.com/SanTiwari07/PathChinh, docs/RESULTS.md</a></td></tr>
-</table>
+<section class="page">
+  <h3>4.9 From a ride to a repair</h3>
+  <figure><fig-sequence><figcaption><b>Figure 17.</b> Who tells whom, from top to bottom. Dashed lines happen between people, outside the software.</figcaption></figure>
+  <h3>The life of one road section</h3>
+  <figure><fig-states><figcaption><b>Figure 18.</b> After a repair, old rides say nothing about the new surface, so the count starts again from zero.</figcaption></figure>
+  <h3>Privacy and safety by design</h3>
+  <div class="cards three">
+    <div><h4>No tracking</h4><p>The hub keeps yes or no for each section, not GPS tracks. A box has a label, not a person's name.</p></div>
+    <div><h4>Separate keys</h4><p>A box can send rides but cannot confirm a hazard. Only an engineer can.</p></div>
+    <div><h4>One rider, one vote</h4><p>Each rider counts once per road, however many rides they send.</p></div>
+  </div>
+</section>
 
-<h2>Sources</h2>
-<div class="src">
-<ol>
-  <li>Ministry of Road Transport and Highways, Road Accidents in India 2024, as reported by <a href="https://www.etvbharat.com/en/bharat/road-accidents-in-india-in-2024-enn26061107541">ETV Bharat</a>. The 46.2% and 20.6% are also on the <a href="https://coers.iitm.ac.in/road-safety-hackathon-2027/">event page</a>.</li>
-  <li>Black spot definition, about 500 m of National Highway: <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=1740263">Press Information Bureau, 2021</a>.</li>
-  <li>National Crime Records Bureau, <a href="https://www.ncrb.mha.gov.in/uploads/files/7ADSI-2024Chapter-1ATraffic.pdf">Accidental Deaths and Suicides in India 2024</a>, chapter 1A.</li>
-  <li>For example Li et al., <a href="https://doi.org/10.3390/ijgi8090412">ISPRS Int. J. Geo-Information 8(9):412</a>, 2019.</li>
-  <li>Seraj et al., <a href="https://doi.org/10.1145/2800835.2800981">road pavement anomaly detection from driver behaviour</a>, 2015.</li>
-  <li>Wahlström et al., <a href="https://arxiv.org/abs/1611.03618">review of smartphone vehicle sensing</a>, 2016.</li>
-  <li>Written reply in the Lok Sabha, as reported by <a href="https://www.outlookindia.com/national/pothole-deaths-in-india-rise-53-in-5-years-9438-killed-between-2020-2024">Outlook India</a>, February 2026.</li>
-  <li>Black spots found and fixed: <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2110971">Press Information Bureau, 2025</a>.</li>
-  <li>Ali, Rao, Bhaskar and Chatterjee, Zenodo <a href="https://doi.org/10.5281/zenodo.19699810">19699810</a> and <a href="https://doi.org/10.5281/zenodo.17948345">17948345</a>, CC BY 4.0.</li>
-</ol>
+<section class="page">
+  <h3>4.10 The working prototype</h3>
+  <p>These are real screens. You can open the review page now at <a href="https://path-chinh.vercel.app/">path-chinh.vercel.app</a>.</p>
+  <div class="two w64">
+    <figure><img class="shot" src="../../docs/images/hub.png" alt="Engineer page with one flagged section and a form for the site visit"><figcaption><b>Figure 19. Engineer page.</b> The rides are simulated.</figcaption></figure>
+    <div>
+      <h3>For the engineer</h3>
+      <ul>
+        <li>One section stands out in yellow. The dark lines show how often the same riders swerve elsewhere.</li>
+        <li>The numbers for that section are written below the chart.</li>
+        <li>After the visit, the engineer chooses what was found and saves it with a name and a note.</li>
+        <li>Only then are riders warned.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="two w46">
+    <div>
+      <h3>For checking a recording</h3>
+      <ul>
+        <li>Each line is one rider who moved aside.</li>
+        <li>This road in Delhi had 1,184 motorcycles in 67 minutes. No zone is flagged.</li>
+        <li>The page is a single file. It works without the internet.</li>
+        <li>Every result has a fingerprint of its data, so a change in the data can be noticed.</li>
+      </ul>
+    </div>
+    <figure><img class="shot" src="../../docs/images/review-delhi.png" alt="Review page showing 1,184 riders in Delhi with no zone flagged"><figcaption><b>Figure 20. Review page.</b> Real traffic. Data: [9], CC BY 4.0.</figcaption></figure>
+  </div>
+</section>
 
-</div>
+<section class="page">
+  <h3>From a flag to one rider</h3>
+  <figure><img class="shot" src="zone.png" alt="Zone 3 of a practice road, flagged, with the three checks shown"><figcaption><b>Figure 21. Why a place is flagged.</b> The page shows the three checks with their numbers, so nobody has to trust a hidden score. Simulated practice road.</figcaption></figure>
+  <figure><img class="shot" src="replay.png" alt="Replay of one real rider moving 0.64 m sideways"><figcaption><b>Figure 22. Replay of one rider.</b> This real rider in Noida moved 0.64 m. The page also says if another vehicle was close, so the engineer can see when riders only made way for traffic. Data: [9], CC BY 4.0.</figcaption></figure>
+</section>
+
+<section class="page" id="novelty">
+  <h2>5. Novelty</h2>
+  <p class="asks">What is new compared with today</p>
+  <p><b>You can visit one road today. Which one?</b> Most people choose Road A, because it has more swerves. The danger is on Road B.</p>
+  <figure><fig-roads_ab><figcaption><b>Figure 23.</b> A simplified drawing of our two simulated practice roads. Road A shows about a third of its riders.</figcaption></figure>
+  <div class="two">
+    <figure><fig-false_alarms><figcaption><b>Figure 24.</b> 60 simulated roads with nothing wrong. Each square is one road. Red: wrongly flagged.</figcaption></figure>
+    <div class="key" style="margin-top:0"><p><b>The new part: each rider is their own control.</b></p><p>A rider who weaves everywhere does not count against a place. A road that is only busy does not raise a flag. This is joined to an engineer's visit and a check after the repair.</p></div>
+  </div>
+  <h3>Compared with other methods</h3>
+  <table>
+    <tr><th style="width:27%">Method today</th><th>How it finds a hazard</th><th>What PathChinh does</th></tr>
+    <tr><td>Official black spot list</td><td>Waits for serious crashes or deaths [2]</td><td>Needs no crash</td></tr>
+    <tr><td>Phones and bump sensors</td><td>A vehicle has to hit the hazard [4]</td><td>Learns from riders who avoided it</td></tr>
+    <tr><td>Driver behaviour from phones</td><td>Repeated swerving can mean a pothole [5, 6]</td><td>Checks each rider against their own habit</td></tr>
+    <tr><td>Counting swerves</td><td>More swerves means more danger</td><td>Does not blame a road for being busy</td></tr>
+  </table>
+  <p>We are not the first to study swerves. In a short search we found no published system that finds road hazards by comparing each rider with their own riding. That is not proof that none exists.</p>
+</section>
+
+<section class="page" id="impact">
+  <h2>6. Road safety impact</h2>
+  <p class="asks">Target outcome and how we measure it</p>
+  <div class="key"><p><b>Target:</b> find and repair a hazard before the first serious crash there.</p></div>
+  <figure><fig-impact_chain><figcaption><b>Figure 25.</b> How a flag can save a life. A flag alone saves nobody; the repair does. So we follow each place until it is repaired and measured again.</figcaption></figure>
+  <table>
+    <tr><th style="width:23%">What we measure</th><th>How</th><th style="width:30%">Pass mark in the pilot</th></tr>
+    <tr><td>Correct flags</td><td>An engineer visits every flagged section</td><td>At least half have a real hazard</td></tr>
+    <tr><td>Missed hazards</td><td>We compare with the engineer's own list, sealed before the rides</td><td>We publish the number</td></tr>
+    <tr><td>Repair time</td><td>Days from the first flag to the finished repair</td><td>We publish the number</td></tr>
+    <tr><td>Effect of repair</td><td>Riders in 100 who swerve, before and after</td><td>Fewer than before</td></tr>
+  </table>
+  <h3>What it could prevent in a year</h3>
+  <p>Potholes killed 2,385 people in 2024 [7]. If two-wheeler riders are the same share of these deaths as of all road deaths, that is 2,385 × 46.2%, or about 1,100 riders. This is our estimate.</p>
+  <div class="formula">deaths avoided = 1,100 × covered × flagged × repaired in time</div>
+  <table class="num">
+    <tr><th>Scenario</th><th>Risk covered</th><th>Flagged</th><th>Repaired in time</th><th>Deaths avoided a year</th></tr>
+    <tr><td>First cities</td><td>1%</td><td>25%</td><td>50%</td><td>about 1</td></tr>
+    <tr class="hot"><td>Several states</td><td>5%</td><td>50%</td><td>60%</td><td>about 17</td></tr>
+    <tr><td>Wide use</td><td>20%</td><td>60%</td><td>70%</td><td>about 93</td></tr>
+  </table>
+  <p>These are scenarios, not forecasts. We have not measured any reduction in crashes yet.</p>
+</section>
+
+<section class="page" id="evidence">
+  <h2>7. Evidence</h2>
+  <p class="asks">Data, sources or field observation of harm</p>
+  <h3>7.1 The harm is real and rising</h3>
+  <div class="two w64">
+    <figure><fig-deaths><figcaption><b>Figure 26.</b> People killed in pothole crashes in India, from a written reply in the Lok Sabha [7]. 9,438 in five years, up 53% from 2020 to 2024.</figcaption></figure>
+    <div>
+      <figure><fig-fixed><figcaption><b>Figure 27.</b> On National Highways [8]. Even listed places wait for a lasting repair.</figcaption></figure>
+    </div>
+  </div>
+  <h3>7.2 Does the method find a hazard?</h3>
+  <p>We took three public recordings of real traffic with 2,546 motorcycles [9]. Into those real paths we planted a hazard: some riders were made to move aside by 1 m in one section. Then we asked PathChinh to find it, 300 times for each share of riders.</p>
+  <div class="two w64">
+    <figure><fig-found><figcaption><b>Figure 28.</b> Planted hazards found. The traffic is real; the swerves are ours.</figcaption></figure>
+    <div>
+      <ul style="margin-top:3mm">
+        <li><b>15% of riders swerve:</b> 286 of 300 found.</li>
+        <li><b>5% of riders swerve:</b> only 26 of 300 found. Rare swerves are missed.</li>
+        <li>The section after the hazard is often flagged too, because riders are still coming back to their line.</li>
+        <li>Nothing was flagged anywhere else.</li>
+      </ul>
+    </div>
+  </div>
+  <h3>7.3 Does the bike box measure correctly?</h3>
+  <table>
+    <tr><th>Test with simulated bike motion, noise and vibration</th><th style="width:42%">Result</th></tr>
+    <tr><td>640 side-steps of 1 m, lasting up to 2 seconds</td><td>All 640 found, off by 4 to 12 cm on average</td></tr>
+    <tr><td>180 minutes of straight road, bends and heavy vibration</td><td>0 false swerves</td></tr>
+    <tr><td>40 pothole hits</td><td>40 logged as jolts, none as swerves</td></tr>
+  </table>
+</section>
+
+<section class="page tight">
+  <h3>7.4 Case study A: real traffic in Delhi</h3>
+  <p>67 minutes of dense, mixed traffic on 200 m of road, recorded from above [9]. We wrote our settings and predictions down before we ran it.</p>
+  <table class="num">
+    <tr><th>Zone</th><th>Riders</th><th>Moved aside</th><th>In 100</th><th>Same riders elsewhere, in 100</th><th>Result</th></tr>
+    <tr><td>1</td><td>468</td><td>21</td><td>4.5</td><td>2.6</td><td>No signal</td></tr>
+    <tr><td>2</td><td>1,049</td><td>30</td><td>2.9</td><td>2.2</td><td>No signal</td></tr>
+    <tr><td>3</td><td>1,074</td><td>27</td><td>2.5</td><td>2.3</td><td>No signal</td></tr>
+    <tr><td>4</td><td>1,072</td><td>19</td><td>1.8</td><td>2.4</td><td>No signal</td></tr>
+    <tr><td>5</td><td>863</td><td>13</td><td>1.5</td><td>2.8</td><td>No signal</td></tr>
+  </table>
+  <p><b>What it shows:</b> 110 swerves on a busy road did not raise a false flag. A swerve counter would see 110 warnings. <b>What it does not show:</b> nobody has listed the hazards on this road, so we cannot say that “no signal” was right.</p>
+  <h3>7.5 Case study B: one hazard, from ride to repair</h3>
+  <p>24 simulated riders on an 800 m road with one hazard at 440 m, through the full system.</p>
+  <table>
+    <tr><th style="width:27%">Step</th><th>What happened</th><th style="width:25%">Check</th></tr>
+    <tr><td>Rides arrive</td><td>24 ride files, 33 swerves in 6 of the 8 sections</td><td><span class="ok">As planned</span></td></tr>
+    <tr><td>Flag</td><td>Only 400–500 m is flagged: 45.8 in 100, against 13.1</td><td><span class="ok">Right section</span></td></tr>
+    <tr><td>Site visit</td><td>The engineer records a hazard</td><td><span class="ok">Warning starts</span></td></tr>
+    <tr><td>Warning place</td><td>Set at 433 m. The hazard is at 440 m</td><td><span class="ok">7 m away</span></td></tr>
+    <tr><td>Repair</td><td>The warning stops and the count restarts</td><td><span class="ok">Ready to measure</span></td></tr>
+  </table>
+  <h3>7.6 What we got wrong, and what we have not tested</h3>
+  <div class="two">
+    <div class="warn"><p><b>Where it fails</b></p><ul style="margin:0">
+      <li>We predicted one Noida zone would be flagged. It was not.</li>
+      <li>It misses a hazard that everyone hits, or a road that is bad from end to end.</li>
+      <li>It cannot tell a pothole from a parked van. A person must look.</li></ul></div>
+    <div class="warn"><p><b>Not tested yet</b></p><ul style="margin:0">
+      <li>The box on a moving bike</li>
+      <li>Night, rain, hills and rural roads</li>
+      <li>Any road where the true hazards are known</li>
+      <li>Any effect on crashes</li></ul></div>
+  </div>
+</section>
+
+<section class="page" id="feasibility">
+  <h2>8. Feasibility</h2>
+  <p class="asks">Who deploys it and the rough cost</p>
+  <h3>8.1 Who deploys it</h3>
+  <figure><fig-who><figcaption><b>Figure 29.</b> Four roles around one hub. We have not approached partners yet.</figcaption></figure>
+  <h3>8.2 Rough cost: ₹1,035 in parts for one bike box</h3>
+  <figure><fig-cost><figcaption><b>Figure 30.</b> Shop prices seen on 25 December 2026. *Our estimate for the buzzer, two resistors, wires and a case.</figcaption></figure>
+  <table>
+    <tr><th style="width:33%">Item</th><th>Cost</th></tr>
+    <tr><td>30 boxes for the pilot</td><td>₹31,050 in parts</td></tr>
+    <tr><td>Hub</td><td>Any laptop. One small program, no cloud bill</td></tr>
+    <tr><td>Road camera route</td><td>No new hardware if a camera already covers the road</td></tr>
+    <tr><td>Not included</td><td>Circuit board, delivery, labour, insurance and engineer time</td></tr>
+  </table>
+  <h3>8.3 What is ready today</h3>
+  <table>
+    <tr><th style="width:33%">Part</th><th style="width:21%">State</th><th>Next step</th></tr>
+    <tr><td>Analysis, hub and pages</td><td><span class="ok">Working</span></td><td>Use on the pilot road</td></tr>
+    <tr><td>Bike box firmware</td><td><span class="ok">In a simulator</span></td><td>Run on the real board</td></tr>
+    <tr><td>Circuit board</td><td><span class="ok">Designed</span></td><td>Order the first boards</td></tr>
+    <tr><td>Box on a moving bike</td><td><span class="not">Not yet</span></td><td>One bike on closed ground</td></tr>
+    <tr><td>Road partner</td><td><span class="not">Not yet</span></td><td>Approach a city road department</td></tr>
+  </table>
+</section>
+
+<section class="page">
+  <h3>8.4 The pilot: 8 weeks, one 2 km road, 30 volunteers</h3>
+  <figure><fig-gantt><figcaption><b>Figure 31.</b> Each step has a pass mark. If a step fails, we stop, fix it, and say so.</figcaption></figure>
+  <p><b>Why the list is sealed.</b> The engineer writes down the real hazards before any ride and keeps the list closed until all rides are done. So nobody, including us, can adjust the result to match.</p>
+  <h3>Rider safety in the pilot</h3>
+  <ul>
+    <li>Volunteers ride as they normally would. Nobody is asked to swerve on a public road.</li>
+    <li>They agree in writing, can stop at any time, and can have their data deleted.</li>
+    <li>The first tests are on closed ground, with a helmet and a second person watching.</li>
+  </ul>
+  <h3>8.5 Risks and our answers</h3>
+  <table>
+    <tr><th style="width:33%">Risk</th><th>Our answer</th></tr>
+    <tr><td>Riders forget to carry or charge it</td><td>Work with daily riders. Power the box from the bike's USB socket</td></tr>
+    <tr><td>GPS is weak under flyovers</td><td>Leave such sections out of the pilot</td></tr>
+    <tr><td>Too few riders on a section</td><td>The page says “needs more riders” and never “safe”</td></tr>
+    <tr><td>A parked van causes swerves</td><td>The engineer closes the flag. Nobody is warned</td></tr>
+    <tr><td>Riders stop trusting the beep</td><td>It sounds only at places an engineer has confirmed</td></tr>
+    <tr><td>The road is flagged but not repaired</td><td>Repair time is measured and shown, so a delay is visible</td></tr>
+    <tr><td>Someone sends false rides</td><td>Each box needs a key, and one rider counts only once</td></tr>
+  </table>
+  <div class="key"><p><b>What we need to start:</b> a road partner with an engineer, 30 riders who share a route, and the first boards.</p></div>
+</section>
+
+<section class="page">
+  <h3>8.6 From one road to a state</h3>
+  <figure><fig-growth><figcaption><b>Figure 32.</b> The method stays the same at each size. Only the number of roads and people grows.</figcaption></figure>
+  <div class="cards three">
+    <div><h4>Few boxes</h4><p>A section needs only 15 riders. One delivery rider covers many roads.</p></div>
+    <div><h4>Little data</h4><p>A 10-minute ride is about 20 KB.</p></div>
+    <div><h4>Little computing</h4><p>67 minutes of traffic is analysed in under a second on a laptop.</p></div>
+  </div>
+  <h3>8.7 The future system</h3>
+  <figure><fig-future><figcaption><b>Figure 33.</b> Filled boxes exist now, in the state described in section 8.3. Dashed boxes are plans. We will build them only if the pilot works.</figcaption></figure>
+  <table>
+    <tr><th style="width:33%">Before wider use</th><th>Why</th></tr>
+    <tr><td>Encrypted links and changing keys</td><td>Today the hub uses plain HTTP, for a trusted local network only</td></tr>
+    <tr><td>Tests in rain and at night</td><td>Riders may swerve more in bad weather, for other reasons</td></tr>
+    <tr><td>A phone test before a phone app</td><td>A phone swings in a pocket, so it is harder to measure than a fixed box</td></tr>
+  </table>
+</section>
+
+<section class="page">
+  <h3>8.8 Roadmap</h3>
+  <figure><fig-roadmap><figcaption><b>Figure 34.</b> We go to a second city only if at least half of our flags are real hazards.</figcaption></figure>
+  <h3>Check our work in five minutes</h3>
+  <ol>
+    <li>Watch the demo video.</li>
+    <li>Open the live demo and choose <b>See a flagged zone</b>. Then open the busy road and see that nothing is flagged.</li>
+    <li>Open the bike box simulator and press Start.</li>
+    <li>Read our predictions, then the results. We kept the prediction that was wrong.</li>
+  </ol>
+  <h3>Links</h3>
+  <table>
+    <tr><td style="width:27%">Demo video</td><td class="url"><a href="https://drive.google.com/file/d/1Q6tqXu3xvljrSMaBh_DOL3H36gjYQQhk/view?usp=sharing">https://drive.google.com/file/d/1Q6tqXu3xvljrSMaBh_DOL3H36gjYQQhk/view?usp=sharing</a></td></tr>
+    <tr><td>Live demo</td><td class="url"><a href="https://path-chinh.vercel.app/">https://path-chinh.vercel.app/</a></td></tr>
+    <tr><td>Code and README</td><td class="url"><a href="https://github.com/SanTiwari07/PathChinh">https://github.com/SanTiwari07/PathChinh</a></td></tr>
+    <tr><td>Bike box simulator</td><td class="url"><a href="https://wokwi.com/projects/484359004953500673">https://wokwi.com/projects/484359004953500673</a></td></tr>
+    <tr><td>All test results</td><td class="url"><a href="https://github.com/SanTiwari07/PathChinh/blob/main/docs/RESULTS.md">docs/RESULTS.md in the repository</a></td></tr>
+    <tr><td>Our predictions</td><td class="url"><a href="https://github.com/SanTiwari07/PathChinh/blob/main/results/PREREGISTRATION.md">results/PREREGISTRATION.md in the repository</a></td></tr>
+  </table>
+  <h3>Sources</h3>
+  <ol class="src">
+    <li>Ministry of Road Transport and Highways, Road Accidents in India 2024, as reported by <a href="https://www.etvbharat.com/en/bharat/road-accidents-in-india-in-2024-enn26061107541">ETV Bharat</a>. The 46.2% and 20.6% are also on the <a href="https://coers.iitm.ac.in/road-safety-hackathon-2027/">event page</a>.</li>
+    <li>Black spot definition, about 500 m of National Highway: <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=1740263">Press Information Bureau, 2021</a>.</li>
+    <li>National Crime Records Bureau, <a href="https://www.ncrb.mha.gov.in/uploads/files/7ADSI-2024Chapter-1ATraffic.pdf">Accidental Deaths and Suicides in India 2024</a>, chapter 1A.</li>
+    <li>For example Li et al., <a href="https://doi.org/10.3390/ijgi8090412">ISPRS Int. J. Geo-Information 8(9):412</a>, 2019.</li>
+    <li>Seraj et al., <a href="https://doi.org/10.1145/2800835.2800981">road pavement anomaly detection from driver behaviour</a>, 2015.</li>
+    <li>Wahlström et al., <a href="https://arxiv.org/abs/1611.03618">review of smartphone vehicle sensing</a>, 2016.</li>
+    <li>Written reply in the Lok Sabha, as reported by <a href="https://www.outlookindia.com/national/pothole-deaths-in-india-rise-53-in-5-years-9438-killed-between-2020-2024">Outlook India</a>, February 2026.</li>
+    <li>Black spots found and fixed: <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2110971">Press Information Bureau, 2025</a>.</li>
+    <li>Yawar Ali, K. Ramachandra Rao, Ashish Bhaskar and Niladri Chatterjee, Zenodo <a href="https://doi.org/10.5281/zenodo.19699810">19699810</a> and <a href="https://doi.org/10.5281/zenodo.17948345">17948345</a>, CC BY 4.0.</li>
+  </ol>
+  <div class="key" style="margin-top:5mm;text-align:center"><p><b>Riders have been marking the danger all along. PathChinh reads the marks.</b></p></div>
+</section>
 </html>
