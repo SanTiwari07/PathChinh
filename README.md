@@ -230,7 +230,7 @@ Without the circuit board, delivery or labour. [Price sources](hardware/rider-no
 
 **Shambhavi Patil** and **Sanskar Tiwari**, Pune Institute of Computer Technology.
 
-The build photos, the sensor circuit and some KiCad symbols come from an earlier project, [IPDS](https://github.com/SanTiwari07/PotHoleDetection), by Sanskar Tiwari, Swarali Bansod, Eshwari Kognole and Shruti Shinde ([its board on HardLabs](https://www.hardlabs.io/boards/santiwari07--potholedetection)). PathChinh's method, software, firmware and PCB are new. AI coding tools (Claude Code) helped write the code and documents.
+The build photos, the sensor circuit and some KiCad symbols come from an earlier project, [IPDS](https://github.com/SanTiwari07/PotHoleDetection), by Sanskar Tiwari, Swarali Bansod, Eshwari Kognole and Shruti Shinde ([its board on HardLabs](https://www.hardlabs.io/boards/santiwari07--potholedetection)). PathChinh's method, software, firmware and PCB are new. AI coding tools helped write the code and documents.
 
 ---
 

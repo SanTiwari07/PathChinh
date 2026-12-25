@@ -8,3 +8,8 @@ reference/** -text
 *.pdf binary
 *.pptx binary
 *.zip binary
+# Built from web/, so GitHub does not count them as hand-written HTML.
+PathChinh.html linguist-generated
+ui/*.html linguist-generated
+reference/**/*.html linguist-generated
+reference/*.html linguist-generated
