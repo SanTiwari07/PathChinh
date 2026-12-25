@@ -4,12 +4,13 @@
 <title>PathChinh: idea submission</title>
 <!-- build.py replaces each fig- tag with a drawing from figures.py, fills in the contents page and prints the PDF. -->
 <style>
-@page{size:A4;margin:22mm 21mm 22mm;@bottom-center{content:counter(page);font:9pt Cambria,serif;color:#555}}
+@page{size:A4;margin:22mm 21mm 22mm;@bottom-center{content:counter(page);font:9pt Cambria,serif;color:#56605b}}
 @page :first{margin:0;@bottom-center{content:none}}
 *{box-sizing:border-box}
-body{margin:0;font:11pt/1.5 Cambria,"Nirmala UI",Georgia,serif;color:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font:11pt/1.5 Cambria,"Nirmala UI",Georgia,serif;color:#141a17;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 a{color:inherit;text-decoration-thickness:.4pt;text-underline-offset:1.5pt}
 h1,h2,h3{font-weight:700;line-height:1.25;margin:0;break-after:avoid}
+h2,h3,.cover h1{color:#0b5d43}
 h2{font-size:17pt;margin:11mm 0 3mm}
 sub{line-height:0}
 h3{font-size:12.5pt;margin:5.8mm 0 1.6mm}
@@ -23,10 +24,10 @@ figure{margin:4mm 0 5mm;break-inside:avoid}
 figcaption{font-size:9.5pt;line-height:1.4;margin-top:2mm;color:#333}
 img{display:block;width:100%}
 .shot{border:.2mm solid #999}
-table{width:100%;border-collapse:collapse;margin:3mm 0 5.5mm;font-size:10pt;line-height:1.38;border-top:.35mm solid #111;border-bottom:.35mm solid #111;break-inside:avoid}
-th,td{text-align:left;vertical-align:top;padding:1mm 4mm 1mm 0;font-weight:400}
-th{font-weight:700;border-bottom:.2mm solid #111}
-tr>:last-child{padding-right:0}
+table{width:100%;border-collapse:collapse;margin:3mm 0 5.5mm;font-size:10pt;line-height:1.38;border-bottom:.35mm solid #0b5d43;break-inside:avoid}
+th,td{text-align:left;vertical-align:top;padding:1mm 2.5mm;font-weight:400}
+tr+tr td{border-top:.15mm solid #d9deda}
+th{font-weight:700;background:#e4f0ea;border-bottom:.35mm solid #0b5d43}
 .num td:not(:first-child),.num th:not(:first-child){text-align:right}
 .keep{break-after:avoid}
 .eq{break-before:avoid;break-after:avoid;text-align:center;font:italic 13pt/1.5 "Cambria Math",Cambria,serif;margin:3.5mm 0}
@@ -40,6 +41,7 @@ tr>:last-child{padding-right:0}
 .cover .credit{font-size:8.5pt;color:#555;margin:1.6mm 0 13mm}
 .cover img{height:97mm;object-fit:cover}
 .cover table{border:0;font-size:11pt;line-height:1.5;margin:0}
+.cover td,.toc td{border:0!important}
 .cover td{padding:.6mm 0}
 .cover td:first-child{width:32mm;color:#555}
 .toc{border:0}
@@ -65,7 +67,7 @@ tr>:last-child{padding-right:0}
 
 <h2 class="new">Summary</h2>
 <p>When a rider swerves around a pothole and rides on, nobody writes it down. PathChinh records these swerves. If many riders swerve at the same place, and the same riders do not swerve elsewhere on that road, it asks an engineer to visit. Riders are warned only after the engineer confirms a hazard. After the repair, the same place is measured again.</p>
-<figure><fig-before_after><figcaption>Figure 0. The steps with thick borders are the difference.</figcaption></figure>
+<figure><fig-before_after><figcaption>Figure 0. The shaded steps are the difference.</figcaption></figure>
 <p>The software works from end to end. The code for the bike box runs in a simulator, and its circuit board is designed but not made. No box has been on a moving bike yet. That is the first step of our pilot.</p>
 <h3>Contents</h3>
 <table class="toc"><!--toc--></table>

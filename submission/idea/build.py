@@ -1,12 +1,12 @@
 """Print idea.html, with the drawings from figures.py, to submission/PathChinh-idea-document.pdf.
 
 Needs Chrome and: pip install playwright pymupdf. Prints twice: the first pass finds the page of each heading
-for the contents list. Stops if text in a drawing leaves its box or covers other text."""
+for the contents list. The background of each page is printed on its own and laid under the text. Stops if text in a drawing leaves its box or covers other text."""
 import re
 from pathlib import Path
 import pymupdf
 from playwright.sync_api import sync_playwright
-from figures import ALL
+from figures import ALL, ground
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "PathChinh-idea-document.pdf"
@@ -58,7 +58,17 @@ def main():
                 with pymupdf.open(OUT) as doc:
                     pages = {title: n for _, title, n in doc.get_toc() if title in pages}
                     total = len(doc)
+            made.write_text("<style>@page{size:A4;margin:0}body{margin:0}svg{display:block;width:210mm;height:297mm;break-after:page}svg:last-child{break-after:auto}</style>"
+                            + "".join(ground(None if i == 0 else (i - 1) / (total - 2)) for i in range(total)), encoding="utf-8")
+            page.goto(made.as_uri())
+            under = page.pdf(prefer_css_page_size=True, print_background=True)
             browser.close()
+        with pymupdf.open(OUT) as doc, pymupdf.open("pdf", under) as back:
+            assert len(back) == total, len(back)
+            for i, sheet in enumerate(doc):
+                sheet.show_pdf_page(sheet.rect, back, i, overlay=False)
+            done = doc.tobytes(garbage=3, deflate=True)
+        OUT.write_bytes(done)
     finally:
         made.unlink()
     assert list(pages) == heads, pages
