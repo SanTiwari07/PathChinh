@@ -1,0 +1,20 @@
+{
+  "bounds": [
+    120.0,
+    -20.0,
+    23.0,
+    35.0
+  ],
+  "duration_s": 2479.878314,
+  "ignored_rows_by_class": {
+    "Pedestrian": 21913
+  },
+  "median_step_s": 0.0991750000000593,
+  "motorcycle_ids": 884,
+  "motorcycles_in_view": 626,
+  "retained_points": 197008,
+  "shift_threshold_m": 0.75,
+  "source_file": "NDA_2.csv",
+  "source_rows": 363227,
+  "vehicle_ids": 2203
+}
