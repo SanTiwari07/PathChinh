@@ -8,10 +8,8 @@ use serde_json::{json, Map, Value};
 use std::collections::BTreeMap;
 use std::path::Path;
 
-const PAGE: &str = include_str!("../../../ui/index.html");
-const STYLE: &str = include_str!("../../../ui/style.css");
-const FONTS: &str = include_str!("../../../ui/fonts.css");
-const APP: &str = include_str!("../../../ui/app.js");
+/// Built from web/src by web/build.mjs. It has one slot for the analysis.
+const PAGE: &str = include_str!("../../../ui/review.html");
 
 pub const EXCERPT_CREDIT: &str = "Yawar Ali, K. Ramachandra Rao, Ashish Bhaskar and Niladri Chatterjee. \
 Microscopic Vehicle Trajectories from Heterogeneous and Area-Based Traffic. \
@@ -91,11 +89,7 @@ pub fn page(runs: Vec<Value>, evidence: Value) -> Result<String> {
         ensure!(data.insert(id.clone(), run).is_none(), "Two runs are both called {id:?}");
     }
     let all = json!({"order": order, "runs": data, "evidence": evidence});
-    // Data goes last so that nothing inside it can be mistaken for a placeholder.
-    Ok(PAGE
-        .replace("@@style@@", &format!("{FONTS}{STYLE}"))
-        .replace("@@app@@", APP)
-        .replace("@@data@@", &canonical(&all).replace('<', "\\u003c")))
+    Ok(PAGE.replacen("@@data@@", &canonical(&all).replace('<', "\\u003c"), 1))
 }
 
 #[cfg(test)]

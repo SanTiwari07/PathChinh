@@ -1,6 +1,7 @@
 # build output
 /target/
 /dist/
+/web/node_modules/
 __pycache__/
 *.pyc
 .venv/

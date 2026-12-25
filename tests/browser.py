@@ -20,7 +20,8 @@ def check(ok, what):
 
 def main():
     with sync_playwright() as p:
-        browser = p.chromium.launch(channel='chrome')
+        # Playwright hides scrollbars by default, which would make our own scrollbar check meaningless.
+        browser = p.chromium.launch(channel='chrome', ignore_default_args=['--hide-scrollbars'])
         context = browser.new_context(viewport={'width': 1366, 'height': 768}, accept_downloads=True)
         page = context.new_page()
         requests, errors = [], []
@@ -47,16 +48,17 @@ def main():
         # Every road and zone opens, and the drawing agrees with the table.
         go('home', 'home')
         data = json.loads(page.locator('#data').text_content())
-        check(page.locator('main table a.btn').count() == len(data['order']) == 6, 'home lists six roads')
+        check(page.locator('.roadrow a.btn').count() == len(data['order']) == 6, 'home lists six roads')
         for key in data['order']:
             go(key, 'overview-' + key if key in ('del4', 'quiet') else None)
             for z in data['runs'][key]['zones']:
-                strip = page.locator(f'.strips button[data-zone="{z["zone"]}"]')
+                strip = page.locator(f'.zones button[data-zone="{z["zone"]}"]')
                 strip.focus()
                 cells = page.locator(f'tr[data-key="{z["zone"]}"] td').all_inner_texts()
-                assert cells[1:3] == [str(z['eligible_tracks']), str(z['all_shifts'])], (key, z)
+                riders = f'{z["eligible_tracks"]:,}'
+                assert cells[1:3] == [riders, str(z['all_shifts'])], (key, z)
                 said = page.locator('#readout').inner_text()
-                want = f'{z["all_shifts"]} of {z["eligible_tracks"]} matched' if z['eligible_tracks'] else 'no matched riders'
+                want = f'{z["all_shifts"]} of {riders} matched' if z['eligible_tracks'] else 'no matched riders'
                 assert want in said, said
                 strip.press('Enter')
                 until('h => location.hash === h', f'#{key}/{z["zone"]}')
@@ -144,10 +146,19 @@ def main():
         go('method', 'method')
         go('evidence', 'evidence')
         check(page.locator('.chart circle').count() == 10, 'evidence chart has every point')
+        for route, photos in (('home', 3), ('evidence', 1), ('method', 1), ('device', 4)):
+            go(route, 'device' if route == 'device' else None)
+            until('[...document.images].every(i => i.complete)')
+            loaded = page.evaluate('[...document.images].filter(i => i.naturalWidth > 0 && i.alt).length')
+            assert loaded == photos == page.locator('main img').count(), (route, loaded)
+        check(True, 'every photo loads and is described')
+        page.mouse.wheel(0, 600)
+        until('scrollY > 0')
+        check(page.evaluate('innerWidth === document.documentElement.clientWidth'), 'the page scrolls without showing a scrollbar')
 
         # Narrow screens never scroll sideways.
         page.set_viewport_size({'width': 390, 'height': 844})
-        for route in ('home', 'evidence', 'method', 'del4', 'quiet/3', 'quiet/3/0/68', 'quiet/3/note'):
+        for route in ('home', 'evidence', 'method', 'device', 'del4', 'quiet/3', 'quiet/3/0/68', 'quiet/3/note'):
             go(route, 'phone-' + route.replace('/', '-') if route in ('home', 'del4', 'quiet/3') else None)
             wide = page.evaluate('document.documentElement.scrollWidth')
             assert wide <= 390, (route, wide)

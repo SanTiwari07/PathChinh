@@ -44,14 +44,17 @@ More: [method](docs/METHOD.md), [architecture](docs/ARCHITECTURE.md).
 
 **Review page:** open `PathChinh.html` in any modern browser.
 
-**Hub, with 24 sample rides.** Install [Rust](https://rustup.rs), then:
+**Everything together, with 24 sample rides.** Install [Rust](https://rustup.rs) and [Node.js](https://nodejs.org) 20 or newer, then:
 
 ```bash
 cargo build --release
-./target/release/pathchinh serve
+cd web
+npm start
 ```
 
-Open the engineer link it prints. Choose **Add ride files** and select everything in `examples/rides`. One section stands out. Click it, record a visit, and `http://127.0.0.1:8080/api/cautions` now lists it for riders. The submission ZIP includes a ready-made Windows program, so Rust is not needed there.
+This starts the Rust hub and puts the review page and the engineer page at `http://localhost:3000`. Without Node, `./target/release/pathchinh serve` runs the hub alone.
+
+Open the engineer link it prints. Choose **Add ride files** and select everything in `examples/rides`. One section stands out. Click it, record a visit, and `/api/cautions` at the same address now lists it for riders. The submission ZIP includes a ready-made Windows program, so Rust is not needed there.
 
 **Your own camera tracks:**
 
@@ -60,6 +63,8 @@ Open the engineer link it prints. Choose **Add ride files** and select everythin
 ./target/release/pathchinh build --run my-road/review.json --out my-road.html
 ```
 
+**Change the interface:** it is a React app in [`web/`](web/README.md).
+
 **Rider node:** see [flashing steps](hardware/rider-node/README.md#flash-it).
 
 **All the checks:**
@@ -67,7 +72,8 @@ Open the engineer link it prints. Choose **Add ride files** and select everythin
 ```bash
 cargo test                          # Rust, including exact match with the Python version
 ./target/release/pathchinh bench    # simulated roads with known answers
-node tests/note.test.cjs            # inspection notes
+node tests/note.test.mjs            # inspection notes
+node tests/server.mjs               # Node server
 python tests/browser.py             # review page in Chrome (needs: pip install playwright)
 python tests/hub.py                 # node, hub, engineer, warning, repair
 ```
@@ -81,7 +87,7 @@ python tests/hub.py                 # node, hub, engineer, warning, repair
 
 Parts for one node cost about **₹1,035**: ESP32 ₹381, MPU6050 ₹235, GPS ₹269, small parts about ₹150. [List and price sources](hardware/rider-node/parts.csv)
 
-Built with Rust (axum, tokio, clap, serde, csv, sha2 and others in [`Cargo.toml`](crates/pathchinh/Cargo.toml)), the Arduino core for ESP32, and TinyGPSPlus. Fonts are Newsreader and DM Sans, under the Open Font License. No machine learning model is used.
+Built with Rust (axum, tokio, clap, serde, csv, sha2 and others in [`Cargo.toml`](crates/pathchinh/Cargo.toml)), the Arduino core for ESP32, and TinyGPSPlus. The pages are built with React and esbuild, and served by Node.js. Fonts are Newsreader and DM Sans, under the Open Font License. Road photographs are from Wikimedia Commons, [credited here](web/images/README.md); the hardware photographs are ours. No machine learning model is used.
 
 ## 6. Results, and where it fails
 

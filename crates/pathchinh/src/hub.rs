@@ -131,12 +131,11 @@ fn hex(bytes: &[u8]) -> String {
     bytes.iter().map(|b| format!("{b:02x}")).collect()
 }
 
+/// Built from web/src by web/build.mjs.
 const PAGE: &str = include_str!("../../../ui/hub.html");
-const APP: &str = include_str!("../../../ui/hub.js");
 
-async fn page() -> Html<String> {
-    let style = concat!(include_str!("../../../ui/fonts.css"), include_str!("../../../ui/style.css"));
-    Html(PAGE.replace("@@style@@", style).replace("@@app@@", APP))
+async fn page() -> Html<&'static str> {
+    Html(PAGE)
 }
 
 async fn state(State(hub): State<Arc<Hub>>, headers: HeaderMap) -> Reply {

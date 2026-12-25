@@ -7,6 +7,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: The committed pages match web/src
+        working-directory: web
+        run: npm ci && npm run build && git diff --exit-code -- ../ui ../PathChinh.html
       - run: cargo test --workspace
       - run: cargo build --release
       - run: ./target/release/pathchinh bench
@@ -14,7 +20,10 @@ jobs:
       - name: Rider node estimator
         working-directory: hardware/rider-node/host-tests
         run: g++ -std=c++17 -O2 -Wall -Wextra -o /tmp/test_swerve test_swerve.cpp && /tmp/test_swerve
-      - run: node tests/note.test.cjs
+      - name: Rust and Node build the same page
+        run: ./target/release/pathchinh build --out /tmp/page.html && cmp /tmp/page.html PathChinh.html
+      - run: node tests/note.test.mjs
+      - run: node tests/server.mjs
       - run: pip install playwright
       - run: python tests/browser.py
       - run: python tests/hub.py
