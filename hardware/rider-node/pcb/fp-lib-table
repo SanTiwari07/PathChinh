@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "IPDS")(type "KiCad")(uri "${KIPRJMOD}/IPDS.pretty")(options "")(descr "IPDS project footprints"))
+)
