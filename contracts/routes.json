@@ -1,0 +1,51 @@
+{
+ "entry": "PathChinh.html",
+ "scheme": "local hash",
+ "runs": [
+  "del4",
+  "nda1",
+  "nda2",
+  "quiet",
+  "busy",
+  "noida"
+ ],
+ "views": [
+  {
+   "id": "runs",
+   "route": "#home",
+   "example": "#home"
+  },
+  {
+   "id": "overview",
+   "route": "#{run}",
+   "example": "#busy"
+  },
+  {
+   "id": "zone",
+   "route": "#{run}/{zone}",
+   "example": "#quiet/3"
+  },
+  {
+   "id": "replay",
+   "route": "#{run}/{zone}/{track}/{frame}",
+   "example": "#noida/1/97/423"
+  },
+  {
+   "id": "assessment",
+   "route": "#{run}/{zone}/note",
+   "example": "#quiet/3/note"
+  },
+  {
+   "id": "evidence",
+   "route": "#evidence",
+   "example": "#evidence"
+  },
+  {
+   "id": "method",
+   "route": "#method",
+   "example": "#method"
+  }
+ ],
+ "invalid_example": "#noida/1/97/424",
+ "recovery": "#home"
+}

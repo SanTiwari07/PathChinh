@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "run": "quiet",
+  "zone": 3,
+  "source": "Simulated · Invented tracks from benchmark.py · simulation only",
+  "method": "matched-v1 · 10.5% of road width",
+  "fingerprint": "c8127d636094952399dfda0701513f9238d7cb15b8ec4edc0e90aae3b1632618",
+  "snapshot": {
+    "zone": 3,
+    "observed_tracks": 20,
+    "eligible_tracks": 20,
+    "all_shifts": 20,
+    "nearby_shifts": 0,
+    "shift_only": 20,
+    "per_100": 100.0,
+    "baseline_per_100": 0.0,
+    "excess_pp": 100.0,
+    "p_adjusted": 4.54747e-12,
+    "repeat_location": "inspect video",
+    "review_priority": 1
+  },
+  "action": "request_inspection",
+  "rationale": "Training example only. All 20 simulated riders shift in the same zone without nearby traffic.",
+  "follow_up": "Demonstrate the inspection workflow. This simulated location has no real site to visit.",
+  "alternative_evidence": "",
+  "reviewed_at": "2026-12-24T10:00:00.000Z",
+  "evidence": [
+    "0/3/68"
+  ]
+}

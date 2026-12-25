@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PathChinh inspection note v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version","run","zone","source","method","fingerprint","snapshot","evidence","action","rationale","follow_up","alternative_evidence","reviewed_at"],
+  "properties": {
+    "version": {"const":1},
+    "run":{"type":"string","pattern":"^[A-Za-z0-9-]+$"},
+    "zone":{"type":"integer","minimum":1,"maximum":5},
+    "source":{"type":"string","minLength":1},
+    "method":{"type":"string","minLength":1},
+    "fingerprint":{"type":"string","pattern":"^[a-f0-9]{64}$"},
+    "snapshot":{"type":"object","required":["zone","observed_tracks","eligible_tracks","all_shifts","nearby_shifts","shift_only","per_100","baseline_per_100","excess_pp","p_adjusted","repeat_location","review_priority"]},
+    "evidence":{"type":"array","uniqueItems":true,"items":{"type":"string","pattern":"^[0-9]+/[1-5]/[0-9]+$"}},
+    "action":{"enum":["request_inspection","collect_evidence","close_review"]},
+    "rationale":{"type":"string","pattern":"\\S","maxLength":1500},
+    "follow_up":{"type":"string","maxLength":500},
+    "alternative_evidence":{"type":"string","maxLength":500},
+    "reviewed_at":{"type":"string","format":"date-time","pattern":"Z$"}
+  },
+  "allOf":[
+    {"if":{"properties":{"evidence":{"maxItems":0}}},"then":{"properties":{"alternative_evidence":{"pattern":"\\S"}}}},
+    {"if":{"properties":{"action":{"enum":["request_inspection","collect_evidence"]}}},"then":{"properties":{"follow_up":{"pattern":"\\S"}}}}
+  ]
+}
