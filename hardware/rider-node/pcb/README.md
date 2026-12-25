@@ -1,5 +1,7 @@
 # IPDS Sensor Node: KiCad PCB
 
+> This board was designed for our earlier project, [IPDS](https://github.com/SanTiwari07/PotHoleDetection), and is included unchanged. The checks below were reported there; we did not run them again for PathChinh.
+
 Carrier board for the IPDS sensor node: an **ESP32-DevKitC (38-pin)** plus plug-in **MPU6050**, **DS3231 RTC** and **NEO-6M GPS** breakout modules. Every module sits in a female header, so nothing is soldered to the modules themselves.
 
 <p align="center"><img src="fabrication/pcb_render_top.png" alt="IPDS sensor node PCB, top view" width="720"></p>
