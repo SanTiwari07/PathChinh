@@ -21,7 +21,7 @@
   <a href="web/"><img src="https://img.shields.io/badge/Node.js-20+-23282a?logo=nodedotjs&logoColor=ffc629" alt="Node.js 20 or newer"></a>
   <a href="hardware/rider-node/"><img src="https://img.shields.io/badge/ESP32-rider_node-23282a?logo=espressif&logoColor=ffc629" alt="ESP32 rider node"></a>
   <a href="hardware/rider-node/pcb/"><img src="https://img.shields.io/badge/KiCad-10-23282a?logo=kicad&logoColor=ffc629" alt="KiCad 10"></a>
-  <a href="https://www.hardlabs.io/boards/santiwari07--potholedetection"><img src="https://img.shields.io/badge/HardLabs-our_earlier_board-0b5d43" alt="Our earlier board, IPDS, on HardLabs"></a>
+  <a href="https://www.hardlabs.io/boards/santiwari07--pathchinh"><img src="https://img.shields.io/badge/HardLabs-PathChinh_board-0b5d43" alt="The PathChinh board on HardLabs"></a>
 </p>
 
 <p align="center">
