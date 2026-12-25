@@ -41,4 +41,5 @@
 - [x] Idea document
 - [x] Pitch deck
 - [x] Clean ZIP
-- [ ] **Sanskar:** demo video, Drive links, Unstop form
+- [x] **Sanskar:** demo video on [Google Drive](https://drive.google.com/file/d/1Q6tqXu3xvljrSMaBh_DOL3H36gjYQQhk/view?usp=sharing)
+- [ ] **Sanskar:** Drive links for the idea document, ZIP and deck, then the Unstop form

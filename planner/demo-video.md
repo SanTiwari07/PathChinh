@@ -21,5 +21,5 @@ The idea: we hide a hazard in real traffic, ask the viewer to find it, then let 
 ## Before submitting
 
 - [ ] Both of you watch it with sound. Check every number against `docs/RESULTS.md`.
-- [ ] Upload it to Google Drive and set it to "Anyone with the link can view". Test in a private window.
+- [x] Upload it to [Google Drive](https://drive.google.com/file/d/1Q6tqXu3xvljrSMaBh_DOL3H36gjYQQhk/view?usp=sharing) and set it to "Anyone with the link can view".
 - [x] Add the link to `README.md`, section 7.

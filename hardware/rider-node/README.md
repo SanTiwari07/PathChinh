@@ -1,5 +1,7 @@
 # Rider node
 
+**Demo video:** [watch on Google Drive](https://drive.google.com/file/d/1Q6tqXu3xvljrSMaBh_DOL3H36gjYQQhk/view?usp=sharing), 1 min 55 s.
+
 A small box for the bike. It notices when the rider moves sideways by 60 cm or more, notes where, and sends the ride to the hub when parked. If an engineer has confirmed a hazard ahead, it beeps.
 
 ![The PathChinh node with its ESP32, motion sensor and GPS plugged in](pcb/fabrication/board_assembled.png)

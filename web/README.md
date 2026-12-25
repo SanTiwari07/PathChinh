@@ -1,5 +1,7 @@
 # Web interface
 
+**Demo video:** [watch on Google Drive](https://drive.google.com/file/d/1Q6tqXu3xvljrSMaBh_DOL3H36gjYQQhk/view?usp=sharing), 1 min 55 s.
+
 A React app. It becomes two files that need nothing else: `ui/review.html` and `ui/hub.html`. Both are committed, so the Rust program builds without Node.
 
 | Command | What it does |

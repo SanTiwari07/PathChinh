@@ -1,5 +1,7 @@
 # PathChinh rider node: PCB, rev A
 
+**Demo video:** [watch on Google Drive](https://drive.google.com/file/d/1Q6tqXu3xvljrSMaBh_DOL3H36gjYQQhk/view?usp=sharing), 1 min 55 s.
+
 One board for the whole node. The ESP32, motion sensor and GPS plug into sockets. The buzzer, light and button are on the board.
 
 ![The board with its modules plugged in](fabrication/board_assembled.png)

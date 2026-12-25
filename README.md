@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://path-chinh.vercel.app/"><img src="https://img.shields.io/badge/Live_demo-Open_the_app-0b5d43?style=for-the-badge&logo=vercel&logoColor=white" alt="Open the live demo"></a>
-  <a href="https://youtu.be/xvmOzI2lL3U"><img src="https://img.shields.io/badge/Demo_video-1_min_55_s-c4302b?style=for-the-badge&logo=youtube&logoColor=white" alt="Watch the demo video on YouTube"></a>
+  <a href="https://drive.google.com/file/d/1Q6tqXu3xvljrSMaBh_DOL3H36gjYQQhk/view?usp=sharing"><img src="https://img.shields.io/badge/Demo_video-1_min_55_s-c4302b?style=for-the-badge&logo=googledrive&logoColor=white" alt="Watch the demo video on Google Drive"></a>
   <a href="submission/PathChinh-pitch-deck.pdf"><img src="https://img.shields.io/badge/Pitch_deck-PDF-23282a?style=for-the-badge&logoColor=white" alt="Read the pitch deck"></a>
   <a href="https://wokwi.com/projects/484359004953500673"><img src="https://img.shields.io/badge/Firmware-Run_on_Wokwi-0b5d43?style=for-the-badge&logo=arduino&logoColor=white" alt="Run the firmware on Wokwi"></a>
 </p>
@@ -474,9 +474,9 @@ The next section is often flagged too, because riders are still returning to the
 
 | | Link | What it is |
 |---|---|---|
-| **Demo video** | [youtu.be/xvmOzI2lL3U](https://youtu.be/xvmOzI2lL3U) | 1 min 55 s. We hide a hazard in real Delhi traffic. Try to find it before PathChinh does |
+| **Demo video** | [Google Drive](https://drive.google.com/file/d/1Q6tqXu3xvljrSMaBh_DOL3H36gjYQQhk/view?usp=sharing) · [YouTube copy](https://youtu.be/xvmOzI2lL3U) | 1 min 55 s. We hide a hazard in real Delhi traffic. Try to find it before PathChinh does |
 | **Pitch deck** | [PDF](submission/PathChinh-pitch-deck.pdf) · [PowerPoint](submission/PathChinh-pitch-deck.pptx) | The idea, evidence, pilot and cost |
-| **Idea document** | [PDF](submission/PathChinh-idea-document.pdf) | The written submission |
+| **Idea document** | [PDF](submission/PathChinh-idea-document.pdf) · [slides](submission/PathChinh-idea-submission.pptx) | The written submission, covering all eight points |
 | **Live demo** | [path-chinh.vercel.app](https://path-chinh.vercel.app/) | The review page, nothing to install |
 | **Firmware demo** | [Wokwi project](https://wokwi.com/projects/484359004953500673) | The rider node on a simulated ESP32 |
 
@@ -519,7 +519,7 @@ We are two students from **Pune Institute of Computer Technology (PICT), Pune**.
       <ul>
         <li><b>Software:</b> <a href="crates">analysis tool and hub</a>, <a href="web">review and engineer pages</a></li>
         <li><b>Method and results:</b> <a href="docs/METHOD.md">method</a>, <a href="docs/RESULTS.md">results</a></li>
-        <li><b>Demo and pitch:</b> <a href="https://youtu.be/xvmOzI2lL3U">demo video</a>, <a href="submission">pitch deck and idea document</a></li>
+        <li><b>Demo and pitch:</b> <a href="https://drive.google.com/file/d/1Q6tqXu3xvljrSMaBh_DOL3H36gjYQQhk/view?usp=sharing">demo video</a>, <a href="submission">pitch deck and idea document</a></li>
         <li><b>Scalability and delivery:</b> <a href="docs/PILOT.md">pilot, cost and scale</a>, <a href="docs/IMPACT.md">impact</a></li>
         <li><b>Documentation:</b> this README and <a href="docs">docs</a></li>
       </ul>

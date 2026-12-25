@@ -1,5 +1,7 @@
 # Road safety impact
 
+**Demo video:** [watch on Google Drive](https://drive.google.com/file/d/1Q6tqXu3xvljrSMaBh_DOL3H36gjYQQhk/view?usp=sharing), 1 min 55 s.
+
 ## The problem
 
 - Two-wheeler riders were **46.2%** of people killed on Indian roads in 2024, and pedestrians 20.6%. ([event page](SOURCES.md))

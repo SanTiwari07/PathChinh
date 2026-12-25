@@ -1,5 +1,7 @@
 # How the parts fit
 
+**Demo video:** [watch on Google Drive](https://drive.google.com/file/d/1Q6tqXu3xvljrSMaBh_DOL3H36gjYQQhk/view?usp=sharing), 1 min 55 s.
+
 ```mermaid
 flowchart LR
   V[Camera or drone tracks, CSV] --> C[pathchinh analyse]
