@@ -9,6 +9,7 @@
 <p align="center">
   <a href="https://github.com/SanTiwari07/PathChinh/actions/workflows/checks.yml"><img src="https://github.com/SanTiwari07/PathChinh/actions/workflows/checks.yml/badge.svg" alt="Software checks"></a>
   <a href="https://github.com/SanTiwari07/PathChinh/actions/workflows/pcb.yml"><img src="https://github.com/SanTiwari07/PathChinh/actions/workflows/pcb.yml/badge.svg" alt="Circuit board checks"></a>
+  <a href="https://path-chinh.vercel.app/"><img src="https://img.shields.io/badge/Live_demo-Open_the_app-0b5d43?logo=vercel&logoColor=white" alt="Open the live demo"></a>
   <a href="https://youtu.be/xvmOzI2lL3U"><img src="https://img.shields.io/badge/Demo_video-1_min_55_s-c4302b?logo=youtube&logoColor=white" alt="Watch the demo video on YouTube"></a>
   <a href="https://wokwi.com/projects/484359004953500673"><img src="https://img.shields.io/badge/Firmware-Run_on_Wokwi-0b5d43?logo=arduino&logoColor=white" alt="Run the firmware on Wokwi"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/Licence-MIT-0b5d43" alt="MIT licence"></a>
@@ -55,7 +56,7 @@ Most people count swerves, and Road A has more: 33 against 20. But they are spre
 
 </details>
 
-*Both roads are simulated and come with the app. Download [`PathChinh.html`](PathChinh.html), open it, and follow any rider yourself. No install, no internet.*
+*Both roads are simulated and come with the app. **[Open the live demo](https://path-chinh.vercel.app/)** and follow any rider yourself. To use it without internet, download [`PathChinh.html`](PathChinh.html).*
 
 ## Watch it work
 
@@ -131,7 +132,7 @@ After a repair, the same section is measured again, to see if riders now ride st
 
 | You have | Do this |
 |---|---|
-| **1 minute** | Download [`PathChinh.html`](PathChinh.html) and open it in any modern browser |
+| **1 minute** | Open the [live demo](https://path-chinh.vercel.app/), or download [`PathChinh.html`](PathChinh.html) and open it in any modern browser |
 | **2 minutes** | Press play on the [Wokwi project](https://wokwi.com/projects/484359004953500673) and see the firmware run |
 | **5 minutes** | Run everything together, below |
 
@@ -236,6 +237,7 @@ Without the circuit board, delivery or labour. [Price sources](hardware/rider-no
 ## 7. Demo and pitch
 
 - Idea document and pitch deck: [`submission/`](submission/)
+- Live demo of the review page: [path-chinh.vercel.app](https://path-chinh.vercel.app/)
 - Demo video, 1 min 55 s: [youtu.be/xvmOzI2lL3U](https://youtu.be/xvmOzI2lL3U)
 - [Impact](docs/IMPACT.md) and [pilot plan](docs/PILOT.md)
 
