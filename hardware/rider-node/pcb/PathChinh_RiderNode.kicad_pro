@@ -264,7 +264,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "IPDS_SensorNode.kicad_pro",
+    "filename": "PathChinh_RiderNode.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -313,7 +313,12 @@
     "legacy_lib_list": [],
     "top_level_sheets": []
   },
-  "sheets": [],
+  "sheets": [
+    [
+      "b6bbf15a-e937-5622-8ac1-fdb05b4262cd",
+      "Root"
+    ]
+  ],
   "text_variables": {},
   "tuning_profiles": {
     "meta": {

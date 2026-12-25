@@ -1,4 +1,4 @@
 (fp_lib_table
   (version 7)
-  (lib (name "IPDS")(type "KiCad")(uri "${KIPRJMOD}/IPDS.pretty")(options "")(descr "IPDS project footprints"))
+  (lib (name "PathChinh")(type "KiCad")(uri "${KIPRJMOD}/PathChinh.pretty")(options "")(descr "PathChinh project parts"))
 )

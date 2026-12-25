@@ -1,4 +1,4 @@
 (sym_lib_table
   (version 7)
-  (lib (name "IPDS")(type "KiCad")(uri "${KIPRJMOD}/IPDS.kicad_sym")(options "")(descr "IPDS project symbols: ESP32-DevKitC and sensor breakout modules"))
+  (lib (name "PathChinh")(type "KiCad")(uri "${KIPRJMOD}/PathChinh.kicad_sym")(options "")(descr "PathChinh project parts"))
 )

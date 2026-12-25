@@ -1,6 +1,6 @@
 (footprint "ESP32_DevKitC_38_Socket"
   (version 20241229)
-  (generator "ipds_gen")
+  (generator "pathchinh")
   (generator_version "10.0")
   (layer "F.Cu")
   (descr "ESP32-DevKitC V4 (38-pin) on two 1x19 2.54 mm female headers, 25.4 mm (1000 mil) row spacing. Measure your board: some clones use 22.86 mm.")
