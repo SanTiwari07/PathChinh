@@ -1,5 +1,6 @@
 //! `pathchinh`: analyse trajectories, build the offline review and run the hub.
 
+mod hub;
 mod review;
 
 use anyhow::{bail, Context, Result};
@@ -30,6 +31,14 @@ enum Command {
     Bench,
     /// Plant a known hazard into real tracks and count how often it is found
     Plant(PlantArgs),
+    /// Start the hub: receive rides from nodes, screen the road, record engineers' decisions
+    Serve(hub::ServeArgs),
+    /// Screen a folder of ride files without starting the hub
+    Rides {
+        folder: PathBuf,
+        #[arg(long, default_value = "examples/demo-road.json")]
+        road: PathBuf,
+    },
 }
 
 #[derive(Args)]
@@ -93,6 +102,8 @@ fn main() -> Result<()> {
         Command::Build(args) => run_build(args),
         Command::Bench => run_bench(),
         Command::Plant(args) => run_plant(args),
+        Command::Serve(args) => hub::serve(args),
+        Command::Rides { folder, road } => hub::screen_folder(&road, &folder),
     }
 }
 
