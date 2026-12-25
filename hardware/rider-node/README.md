@@ -76,4 +76,4 @@ The simulation has no GPS part; the bench ride supplies the position.
 
 ## Credit
 
-The sensor circuit, the photos and some KiCad symbols come from [IPDS](https://github.com/SanTiwari07/PotHoleDetection) (MIT, see [LICENSE-IPDS](LICENSE-IPDS)) by Sanskar Tiwari, Swarali Bansod, Eshwari Kognole and Shruti Shinde. IPDS looked for potholes with a camera. Its own board is [on HardLabs](https://www.hardlabs.io/boards/santiwari07--potholedetection). The firmware, estimator, hub, method and PCB here are new. Libraries: TinyGPSPlus by Mikal Hart; Arduino core for ESP32 by Espressif.
+The sensor circuit, the photos and some KiCad symbols come from [IPDS](https://github.com/SanTiwari07/PotHoleDetection) (MIT, see [LICENSE-IPDS](LICENSE-IPDS)). IPDS looked for potholes with a camera. Its own board is [on HardLabs](https://www.hardlabs.io/boards/santiwari07--potholedetection). The firmware, estimator, hub, method and PCB here are new. Libraries: TinyGPSPlus by Mikal Hart; Arduino core for ESP32 by Espressif.

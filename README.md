@@ -537,7 +537,7 @@ We are two students from **Pune Institute of Computer Technology (PICT), Pune**.
   </tr>
 </table>
 
-**Earlier work we build on:** the sensor circuit, rig photos and some KiCad symbols come from [IPDS](https://github.com/SanTiwari07/PotHoleDetection) (MIT) by Sanskar Tiwari, Swarali Bansod, Eshwari Kognole and Shruti Shinde. The firmware, estimator, hub, method and circuit board layout here are new.
+**Earlier work we build on:** the sensor circuit, rig photos and some KiCad symbols come from [IPDS](https://github.com/SanTiwari07/PotHoleDetection) (MIT). The firmware, estimator, hub, method and circuit board layout here are new.
 
 ---
 

@@ -373,7 +373,7 @@ export function Device() {
       <h2>Limits</h2>
       <p>It cannot see swerves below 14 km/h, and stays silent while the road bends. GPS is good to a few metres, which suits 100 m sections but does not place a hazard exactly.</p>
       <p className="source">
-        The sensor circuit began in our earlier project, IPDS, by Sanskar Tiwari, Swarali Bansod, Eshwari Kognole and Shruti Shinde.
+        The sensor circuit began in our earlier project, IPDS.
       </p>
     </>
   );
