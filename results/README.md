@@ -15,4 +15,11 @@ pathchinh analyse DEL_4.csv --bounds 0 200 0 10.5 --out check
 pathchinh plant DEL_4.csv --bounds 0 200 0 10.5 --out planted.csv
 ```
 
+To try the blind test yourself, let the program hide a one-metre dodge for 15% of riders in one zone. The answer goes only to `answer.txt`, so look at the page first:
+
+```bash
+pathchinh analyse DEL_4.csv --bounds 0 200 0 10.5 --hide 1 --out hidden
+pathchinh build --run hidden/review.json --out hidden.html
+```
+
 What they mean: [docs/RESULTS.md](../docs/RESULTS.md).

@@ -83,6 +83,10 @@ struct AnalyseArgs {
     /// Use the experimental detector that also sees slow shifts
     #[arg(long)]
     slow: bool,
+    /// Blind test: first hide a hazard in one zone, chosen by this number. 15% of riders dodge it
+    /// by 1 m. The zone is not in the results. It is written to answer.txt
+    #[arg(long, value_name = "SEED")]
+    hide: Option<u32>,
     /// New folder for the result tables and review.json
     #[arg(long)]
     out: PathBuf,
@@ -114,14 +118,19 @@ fn run_analyse(args: AnalyseArgs) -> Result<()> {
     let b = &args.bounds;
     let bounds = Bounds { entry: b[0], exit: b[1], low: b[2], high: b[3] };
     let recording = Recording::open(&args.file).context("Could not read the trajectory file")?;
-    let points = recording.select(bounds)?;
+    let mut points = recording.select(bounds)?;
+    let hidden = args.hide.map(|seed| {
+        let zone = 1 + synth::PyRandom::new(seed).below(5) as usize;
+        points = plant(&points, Hazard { zone, share: 0.15, offset: 1.0 / bounds.width(), seed });
+        zone
+    });
     let scale = Scale::Metres { width: bounds.width(), length: bounds.length(), threshold: args.threshold };
     let detect = if args.slow { slow::analyse } else { analyse };
     let analysis = detect(&points, scale)?;
     table::write_all(&args.out, None, &analysis)?;
 
     let in_view: BTreeSet<i64> = points.iter().filter(|p| p.kind == Kind::Motorcycle).map(|p| p.track).collect();
-    let audit = serde_json::json!({
+    let mut audit = serde_json::json!({
         "source_file": args.file.file_name().map(|n| n.to_string_lossy()),
         "source_rows": recording.source_rows,
         "vehicle_ids": recording.vehicles.len(),
@@ -135,6 +144,9 @@ fn run_analyse(args: AnalyseArgs) -> Result<()> {
         "shift_threshold_m": args.threshold,
         "retained_points": points.len(),
     });
+    if let Some(seed) = args.hide {
+        audit["planted"] = serde_json::json!({"seed": seed, "share_percent": 15, "dodge_m": 1.0});
+    }
     std::fs::write(args.out.join("audit.json"), serde_json::to_string_pretty(&audit)? + "\n")?;
     let mut sensitivity = BTreeMap::new();
     for cm in [45, 60, 75] {
@@ -145,7 +157,7 @@ fn run_analyse(args: AnalyseArgs) -> Result<()> {
     let label = Label {
         id: args.id,
         title: args.title,
-        source: "Observed tracks · unlabelled".into(),
+        source: if hidden.is_some() { "Observed tracks · one hazard planted" } else { "Observed tracks · unlabelled" }.into(),
         credit: args.credit,
         mode: format!("{:.2} m", args.threshold),
         method: if args.slow { "matched-v2x" } else { "matched-v1" }.into(),
@@ -154,6 +166,11 @@ fn run_analyse(args: AnalyseArgs) -> Result<()> {
     std::fs::write(args.out.join("review.json"), canonical(&run) + "\n")?;
     println!("{} motorcycles in view over {:.0} s", in_view.len(), recording.duration());
     print_zones(&analysis);
+    if let Some(zone) = hidden {
+        let answer = args.out.join("answer.txt");
+        std::fs::write(&answer, format!("Hazard hidden in zone {zone}\n"))?;
+        println!("One hazard was hidden before this analysis. The answer is in {}", answer.display());
+    }
     Ok(())
 }
 

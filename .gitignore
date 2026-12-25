@@ -16,3 +16,6 @@ credentials.h
 .env
 *.mp4
 *.mov
+
+# demo video workspace
+/video/

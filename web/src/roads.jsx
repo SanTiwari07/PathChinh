@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
-  NEED, STATUS, byShiftThenTime, chance, count, eventKey, inZone, isHit, isSimulated, metres, nameOf, pct, points, result,
+  NEED, STATUS, byShiftThenTime, chance, count, eventKey, inZone, isHit, isSimulated, kindOf, metres, nameOf, pct, points, result,
 } from "./lib.js";
 import { ACTIONS, methodOf, sourceOf, validateNote } from "./note.js";
 import { RateBars, Table, Tick } from "./parts.jsx";
@@ -14,8 +14,8 @@ function Crumb({ run, to, label }) {
   return (
     <div className="crumb">
       <a href={"#" + to}>← {label}</a>
-      <span className={"tag" + (isSimulated(run) ? " made" : "")}>
-        {isSimulated(run) ? "Simulated riders" : "Real traffic, no hazard labels"}
+      <span className={"tag" + (isSimulated(run) || run.audit.planted ? " made" : "")}>
+        {kindOf(run)}
       </span>
     </div>
   );
@@ -300,7 +300,7 @@ const EMPTY = { action: "collect_evidence", rationale: "", follow_up: "", altern
 function noteText(note, run, z) {
   return [
     `${nameOf(run)}, zone ${z.zone}`,
-    isSimulated(run) ? "SIMULATED RIDERS. Not a real place." : "Real traffic without hazard labels.",
+    isSimulated(run) ? "SIMULATED RIDERS. Not a real place." : kindOf(run) + ".",
     "",
     `Screen result: ${result(z)}`,
     `${z.all_shifts} of ${z.eligible_tracks} matched riders shifted, ${z.nearby_shifts} beside traffic`,

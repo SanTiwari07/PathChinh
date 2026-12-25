@@ -23,6 +23,8 @@ export const shiftedRiders = (run) =>
   new Set(run.observations.filter((e) => e.status !== "no_trigger").map((e) => e.track));
 
 export const isSimulated = (run) => run.source === "Simulated";
+export const kindOf = (run) =>
+  isSimulated(run) ? "Simulated riders" : run.audit.planted ? "Real traffic, one planted hazard" : "Real traffic, no hazard labels";
 export const nameOf = (run) => (run.id === "noida" ? "Noida, NDA_1, first 2 minutes" : run.title);
 export const minutes = (run) =>
   run.audit.duration_s ? Math.round(run.audit.duration_s / 60) + " min" : run.id === "noida" ? "2 min" : "—";

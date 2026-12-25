@@ -1,20 +1,25 @@
 # Demo video, 1 min 55 s
 
-Everything on screen must run from this repository. Say "simulated" whenever rides are simulated.
+The idea: we hide a hazard in real traffic, ask the viewer to find it, then let PathChinh find it.
 
-| Time | Show | Say |
+| Time | On screen | From this repository |
 |---|---|---|
-| 0:00–0:20 | Riders on a normal road, filmed from a safe spot. Then the number 2,385 | "Riders steer around danger every day. A road is listed as a black spot only after five serious crashes. In 2024, potholes alone killed 2,385 people." |
-| 0:20–0:35 | `PathChinh.html`, Quiet road, zone 3 | "PathChinh looks for riders who normally ride straight, but move aside at one place. This is a simulated road. Each line is one rider." |
-| 0:35–0:55 | The rig in your hand. Bench ride on. Turn it left and back. The page shows the distance | "This box measures the move. ESP32, motion sensor, GPS. About a thousand rupees." |
-| 0:55–1:20 | `pathchinh serve`, add the 24 sample rides, click the flagged section | "Twenty-four simulated riders. Each is compared with themselves, so a busy road is not blamed for being busy. One section stands out." |
-| 1:20–1:30 | Record a visit. Mark the hazard | "An engineer decides. Only then are riders warned." |
-| 1:30–1:55 | Evidence page, then the two names | "In real Delhi and Noida traffic with planted dodges, it found the right place in 286 of 300 runs when 15 percent of riders dodged. Next, one real road and thirty riders." |
+| 0:00–0:10 | Real Delhi traffic from a drone. 1,184 riders. "We hid a danger here. Where?" | `pathchinh analyse … --hide 1` |
+| 0:10–0:22 | Two-wheeler deaths, 2,385 pothole deaths, the five-crash black spot rule | `docs/SOURCES.md` |
+| 0:22–0:38 | Why counting swerves fails. Riders are compared with themselves | `docs/METHOD.md`, real tracks |
+| 0:38–1:01 | The review page flags zone 2. `answer.txt` says zone 2. Then 286 of 300, and the weak 26 of 300 | `PathChinh.html` |
+| 1:01–1:17 | The board and its price. The Wokwi simulation reads a 1.00 m move as 1.04 m | `hardware/rider-node/` |
+| 1:17–1:34 | 24 simulated rides, a site visit, a rider warning, a repair | `pathchinh serve` |
+| 1:34–1:55 | The pilot, a scenario, what is not tested, and the answer | `docs/PILOT.md`, `docs/IMPACT.md`, `docs/RESULTS.md` |
 
-## Before filming
+## Say these plainly
 
-- [ ] Flash the rig and pass the table in `hardware/rider-node/TESTING.md`. If the bench ride does not work on the rig, film the Wokwi simulation and say so.
-- [ ] Never film while riding. Nobody dodges anything for the camera on a public road.
-- [ ] Blur number plates and faces.
-- [ ] Large text on screen: browser zoom at 125%.
-- [ ] Upload to Drive or YouTube as unlisted. Test in a private window.
+- The hidden dodges and the 24 rides are simulated. The film labels both.
+- The board is a computer picture. It has not been made.
+- The box has not been tested on a moving bike, at night, in rain or on rural roads.
+
+## Before submitting
+
+- [ ] Both of you watch it with sound. Check every number against `docs/RESULTS.md`.
+- [ ] Upload it to Google Drive and set it to "Anyone with the link can view". Test in a private window.
+- [ ] Add the link to `README.md`, section 7.
