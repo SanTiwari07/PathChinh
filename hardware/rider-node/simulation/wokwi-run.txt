@@ -1,6 +1,6 @@
 Firmware 0.1.0 in the Wokwi ESP32 simulator, 25 Dec 2026. Serial output after: b (bench ride), d (invented 1 m dodge), t (self-test), p (print ride).
 
-motion sensorok
+motion sensor   ok
 storage         ok, 12288 of 1441792 bytes used
 GPS             0 characters, 0 satellites: check GPS TX to GPIO16
 slowest step    8959 us of 20000
