@@ -9,6 +9,6 @@
 | No machine learning | Nothing to label, and every flag can be explained with three numbers |
 | Keep the slow-shift detector out | It flagged places on real tracks that we cannot confirm |
 | Publish the failed prediction for NDA_1 | It is the result |
-| Reuse the IPDS board unchanged | The rig exists. A new PCB cannot be made and tested before the deadline |
+| Draw a new PCB, but do not claim it works | IPDS had a clock we do not need and no buzzer, light or button. It cannot be made and tested before the deadline, so every page says so |
 | Warn riders only after a person confirms | A false beep teaches riders to ignore it |
 | Keep simulated and real rides apart in the server | So a demo can never look like field evidence |

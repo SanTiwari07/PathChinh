@@ -8,7 +8,7 @@ It finds places where two-wheeler riders who normally hold their line keep movin
 |---|---|
 | **Try it now** | Download [`PathChinh.html`](PathChinh.html) and open it. No install, no internet |
 | **Hardware** | [Rider node](hardware/rider-node/README.md): ESP32, motion sensor, GPS, about ₹1,035 in parts |
-| **PCB** | [View the board on HardLabs](https://www.hardlabs.io/boards/santiwari07--potholedetection), or open the [KiCad files and gerbers](hardware/rider-node/pcb) |
+| **PCB** | [Our own board](hardware/rider-node/pcb/README.md), 98 × 62 mm, with KiCad files and gerbers. Passes KiCad's checks. Not manufactured yet |
 | **Simulation** | [Wokwi project](https://wokwi.com/projects/484359004953500673), with [our run and log](hardware/rider-node/TESTING.md#in-the-wokwi-esp32-simulator) |
 | **Results** | [What worked, what did not](docs/RESULTS.md) |
 
@@ -106,6 +106,6 @@ Built with Rust (axum, tokio, clap, serde, csv, sha2 and others in [`Cargo.toml`
 
 **Shambhavi Patil** and **Sanskar Tiwari**, Pune Institute of Computer Technology.
 
-The circuit, PCB and build photos come from an earlier project, [IPDS](https://github.com/SanTiwari07/PotHoleDetection), by Sanskar Tiwari, Swarali Bansod, Eshwari Kognole and Shruti Shinde. PathChinh's method, software and firmware are new. AI coding tools (Claude Code) helped write the code and documents.
+The build photos, the sensor circuit and some KiCad symbols come from an earlier project, [IPDS](https://github.com/SanTiwari07/PotHoleDetection), by Sanskar Tiwari, Swarali Bansod, Eshwari Kognole and Shruti Shinde ([its board on HardLabs](https://www.hardlabs.io/boards/santiwari07--potholedetection)). PathChinh's method, software, firmware and PCB are new. AI coding tools (Claude Code) helped write the code and documents.
 
 Licence: [MIT](LICENSE).

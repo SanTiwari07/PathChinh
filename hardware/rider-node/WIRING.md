@@ -1,5 +1,7 @@
 # Wiring
 
+This table is for wiring by hand. The [PathChinh PCB](pcb/README.md) makes all these connections for you.
+
 | Module pin | ESP32 pin | Note |
 |---|---|---|
 | MPU6050 VCC | 3V3 | |
@@ -11,15 +13,15 @@
 | NEO-6M GND | GND | |
 | NEO-6M TX | GPIO16 | 9600 baud |
 | NEO-6M RX | GPIO17 | |
-| Buzzer + | GPIO25 | Optional. Not on the PCB, so run a wire. Use a 3.3 V active buzzer |
+| Buzzer + | GPIO25 | Optional. By hand, use a small 3.3 V active buzzer. The PCB drives a louder 5 V one through a transistor |
 | Buzzer − | GND | |
-| LED | GPIO2 | Already on most ESP32 boards |
+| LED | GPIO2 | Already on many ESP32 boards |
 | Button | GPIO0 | The BOOT button |
 
-The IPDS board also carries a DS3231 clock at 0x68. The node does not need it, but it can stay: that is why the MPU6050 uses 0x69.
+The IPDS rig also carries a DS3231 clock at 0x68. The node does not need it, but it can stay: that is why the MPU6050 uses 0x69.
 
-**Mounting:** flat, component side up, X arrow pointing forward. Fix it firmly under the seat or on the tank, not on the handlebar, which turns by itself.
+**Mounting:** flat, component side up. Fix it firmly under the seat or on the tank, not on the handlebar, which turns by itself.
 
 **Power:** 5 V into the USB port, or into J1 on the PCB. Not both at once.
 
-Schematic: [PDF](pcb/fabrication/IPDS_SensorNode_schematic.pdf). Board: [render](pcb/fabrication/pcb_render_top.png), [gerbers](pcb/fabrication/IPDS_SensorNode_gerbers.zip), [KiCad notes](pcb/README.md), [board page on HardLabs](https://www.hardlabs.io/boards/santiwari07--potholedetection).
+Schematic: [PDF](pcb/fabrication/PathChinh_RiderNode_schematic.pdf). Board: [render](pcb/fabrication/board_top.png), [gerbers](pcb/fabrication/PathChinh_RiderNode_gerbers.zip), [notes](pcb/README.md).
