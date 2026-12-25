@@ -2,9 +2,9 @@
 
 A small box for the bike. It notices when the rider moves sideways by 60 cm or more, notes where, and sends the ride to the hub when parked. If an engineer has confirmed a hazard ahead, it beeps.
 
-![The rig from our earlier project](photos/assembled-rig.jpg)
+![The PathChinh node with its ESP32, motion sensor and GPS plugged in](pcb/fabrication/board_assembled.png)
 
-*The assembled rig from our earlier project, IPDS. The rider node uses the ESP32, MPU6050 and GPS from its lower deck. It does not use the camera.*
+*A computer picture made in Blender from our KiCad board. The board has not been made yet.*
 
 ## Status
 
@@ -27,9 +27,9 @@ A small box for the bike. It notices when the rider moves sideways by 60 cm or m
 
 One swerve means nothing: riders weave for many reasons. The hub compares at least 15 riders with their own behaviour on the rest of the road before it asks anyone to look.
 
-![The PathChinh board, drawn in KiCad](pcb/fabrication/board_angle.png)
+![The rig from our earlier project](photos/assembled-rig.jpg)
 
-*The PathChinh board, drawn in KiCad. It has not been made yet.*
+*The assembled rig from our earlier project, IPDS. The rider node uses the ESP32, MPU6050 and GPS from its lower deck. It does not use the camera.*
 
 ## Folders
 

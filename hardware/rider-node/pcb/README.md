@@ -2,7 +2,9 @@
 
 One board for the whole node. The ESP32, motion sensor and GPS plug into sockets. The buzzer, light and button are on the board.
 
-![The board from the side](fabrication/board_angle.png)
+![The board with its modules plugged in](fabrication/board_assembled.png)
+
+*A computer picture, made in Blender from the KiCad file by [`render_assembled.py`](tools/render_assembled.py).*
 
 | | |
 |---|---|
