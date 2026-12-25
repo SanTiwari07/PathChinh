@@ -2,8 +2,7 @@ import puneWide from "../images/pune-riders.webp";
 import puneClose from "../images/pune-riders-phone.webp";
 import delhi from "../images/delhi-night.webp";
 import pothole from "../images/bengaluru-pothole.webp";
-import rig from "../images/rig.webp";
-import wiring from "../images/wiring.webp";
+import node from "../images/node.webp";
 import pcb from "../images/pcb.webp";
 import wokwi from "../images/wokwi.webp";
 
@@ -30,9 +29,8 @@ export const PHOTOS = {
     place: "Munnekollala, Bengaluru, 2021",
     by: "Gangaasoonu", licence: BY_SA, page: commons("Roads_deformed_T_munnekollala_Bengaluru.jpg"), changes: "cropped",
   },
-  rig: { src: rig, size: [680, 510], alt: "Two green circuit boards held apart by wooden posts, carrying an ESP32, motion sensor, GPS, clock and camera" },
-  wiring: { src: wiring, size: [640, 470], alt: "Underside of the board, with hand-soldered blue wires" },
-  pcb: { src: pcb, size: [1000, 641], alt: "Computer drawing of the PathChinh rider node circuit board" },
+  node: { src: node, size: [1500, 1000], alt: "The PathChinh rider node: a green circuit board with an ESP32, motion sensor, GPS, buzzer, button and light" },
+  pcb: { src: pcb, size: [1000, 667], alt: "The PathChinh circuit board from above, before the modules are plugged in" },
   wokwi: { src: wokwi, size: [800, 585], alt: "The ESP32, motion sensor, buzzer and light running in the Wokwi simulator" },
 };
 

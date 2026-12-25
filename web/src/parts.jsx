@@ -1,11 +1,24 @@
 /* Pieces used by both the review page and the engineer page. */
+export const LINKS = {
+  github: "https://github.com/SanTiwari07/PathChinh",
+  board: "https://github.com/SanTiwari07/PathChinh/tree/main/hardware/rider-node/pcb",
+  wokwi: "https://wokwi.com/projects/484359004953500673",
+  hardlabs: "https://www.hardlabs.io/boards/santiwari07--potholedetection",
+  data: "https://doi.org/10.5281/zenodo.19699810",
+};
+
+/** A link to another site opens in a new tab, so nobody loses their place here. */
+export const Out = ({ to, children, ...rest }) => (
+  <a href={to} target="_blank" rel="noopener noreferrer" {...rest}>{children}</a>
+);
+
 export function Logo({ href, text = "PathChinh" }) {
   const mark = (
     <>
       <svg viewBox="0 0 38 38" width="36" height="36" aria-hidden="true">
-        <rect width="38" height="38" rx="10" fill="#115642" />
-        <path d="M10 32V23Q10 18 16 16T22 6M18 32V25Q18 22 23 20T29 6" stroke="#fbfaf6" strokeWidth="2.5" fill="none" />
-        <circle cx="20" cy="17.5" r="3.6" fill="#f0b45a" />
+        <rect width="38" height="38" rx="7" fill="#0b5d43" />
+        <path d="M10 32V23Q10 18 16 16T22 6M18 32V25Q18 22 23 20T29 6" stroke="#fff" strokeWidth="2.5" fill="none" />
+        <circle cx="20" cy="17.5" r="3.6" fill="#ffc629" />
       </svg>
       {text}
     </>

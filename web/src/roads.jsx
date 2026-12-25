@@ -61,7 +61,7 @@ export function Overview({ run }) {
               onClick={() => { location.hash = run.id + "/" + q.zone; }}
             >
               <b>Zone {q.zone}</b>
-              <span>{q.eligible_tracks ? `${q.all_shifts} of ${count(q.eligible_tracks)} shifted` : "no riders"}</span>
+              <span>{q.eligible_tracks ? `${q.all_shifts} of ${count(q.eligible_tracks)} shifted` : "not measured"}</span>
             </button>
           ))}
         </div>

@@ -73,7 +73,7 @@ function Sections({ sections, chosen, pick }) {
         </div>
       </div>
       <figcaption className="legend">
-        <span><i className="held" /><i className="shifted" /> moved aside in this section, amber where flagged</span>
+        <span><i className="held" /><i className="shifted" /> moved aside in this section, yellow where flagged</span>
         <span><i className="base" /> the same riders on the rest of the road</span>
       </figcaption>
     </figure>
@@ -254,7 +254,7 @@ function Hub() {
           </>
         )}
       </main>
-      <footer><p>Riders are warned only at places an engineer has confirmed on site. GPS tracks are not kept.</p></footer>
+      <footer><div className="foot"><p>Riders are warned only at places an engineer has confirmed on site. GPS tracks are not kept.</p></div></footer>
     </>
   );
 }

@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./style.css";
 import { eventKey, inZone } from "./lib.js";
-import { Logo } from "./parts.jsx";
+import { LINKS, Logo, Out } from "./parts.jsx";
 import { draft, place } from "./session.js";
 import { Device, Evidence, Home, Method, Missing } from "./pages.jsx";
 import { Decision, Overview, Replay, Zone } from "./roads.jsx";
@@ -97,8 +97,18 @@ function App() {
       </header>
       <main id="main" tabIndex="-1" key={hash}>{view(hash)}</main>
       <footer>
-        <p>PathChinh, by Shambhavi Patil and Sanskar Tiwari, Pune Institute of Computer Technology. Road Safety Innovation Challenge 2027, theme 02.</p>
-        <p>This page works offline. Nothing you type leaves it.</p>
+        <div className="foot">
+          <div>
+            <p><b>PathChinh</b>, by Shambhavi Patil and Sanskar Tiwari, Pune Institute of Computer Technology.</p>
+            <p>Road Safety Innovation Challenge 2027, theme 02. This page works offline. Nothing you type leaves it.</p>
+          </div>
+          <ul>
+            <li><Out to={LINKS.wokwi}>Wokwi simulation</Out></li>
+            <li><Out to={LINKS.board}>Circuit board</Out></li>
+            <li><Out to={LINKS.hardlabs}>HardLabs, earlier board</Out></li>
+            <li><Out to={LINKS.github}>GitHub</Out></li>
+          </ul>
+        </div>
       </footer>
     </>
   );

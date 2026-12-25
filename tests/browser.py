@@ -146,7 +146,7 @@ def main():
         go('method', 'method')
         go('evidence', 'evidence')
         check(page.locator('.chart circle').count() == 10, 'evidence chart has every point')
-        for route, photos in (('home', 3), ('evidence', 1), ('method', 1), ('device', 4)):
+        for route, photos in (('home', 3), ('evidence', 1), ('method', 0), ('device', 3)):
             go(route, 'device' if route == 'device' else None)
             until('[...document.images].every(i => i.complete)')
             loaded = page.evaluate('[...document.images].filter(i => i.naturalWidth > 0 && i.alt).length')

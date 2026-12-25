@@ -1,13 +1,33 @@
 import { useState } from "react";
 import { NEED, count, isHit, isSimulated, metres, minutes, nameOf, shiftedRiders } from "./lib.js";
 import { Photo, PHOTOS } from "./photos.jsx";
-import { Table } from "./parts.jsx";
+import { LINKS, Out, Table } from "./parts.jsx";
 import { Road } from "./road.jsx";
 
 const num = (title) => ({ title, num: true });
 const text = (title) => ({ title });
-const GITHUB = "https://github.com/SanTiwari07/PathChinh";
-const WOKWI = "https://wokwi.com/projects/484359004953500673";
+
+/** Places outside this page where anyone can check the work. */
+const Checks = () => (
+  <ul className="checks">
+    <li>
+      <Out to={LINKS.wokwi}>Run the device on Wokwi</Out>
+      <span>Our firmware on a simulated ESP32, in your browser</span>
+    </li>
+    <li>
+      <Out to={LINKS.board}>Open the circuit board files</Out>
+      <span>KiCad design, order files and checks, on GitHub</span>
+    </li>
+    <li>
+      <Out to={LINKS.hardlabs}>See our earlier board on HardLabs</Out>
+      <span>The sensor board from IPDS, our previous project</span>
+    </li>
+    <li>
+      <Out to={LINKS.github}>Read all the code on GitHub</Out>
+      <span>Rust analysis, firmware, tests and results</span>
+    </li>
+  </ul>
+);
 
 /* ---------- Home ---------- */
 
@@ -36,14 +56,14 @@ export function Home({ site }) {
   return (
     <>
       <section className="hero">
-        <div>
-          <h1>Riders steer around danger. PathChinh finds where.</h1>
+        <div className="sign">
+          <h1>Riders steer around danger. We find where.</h1>
           <p className="lead">
-            When riders who normally hold their line keep moving sideways at one place, something is there. PathChinh points an engineer to it before someone falls.
+            When riders who normally hold their line keep moving sideways at one place, something is there. PathChinh sends an engineer to look before someone falls.
           </p>
           <div className="actions">
             {site.runs.quiet && <a className="btn primary" href="#quiet/3">See a flagged zone</a>}
-            {site.evidence && <a className="btn" href="#evidence">How well does it work?</a>}
+            {site.evidence && <a className="btn" href="#evidence">Does it work?</a>}
           </div>
         </div>
         <Photo name="pune">{PHOTOS.pune.place}. Not one of the roads measured below.</Photo>
@@ -53,7 +73,7 @@ export function Home({ site }) {
         <section>
           <h2>Real roads, seen from a drone</h2>
           <p>
-            Each line is one motorcycle, drawn from its recorded positions. Amber riders shifted sideways by 60 cm or more; the full recordings show only those. Nobody has surveyed these roads for hazards, so “no zone flagged” does not mean “safe”.
+            Each line is one motorcycle, drawn from its recorded positions. Yellow lines shifted sideways by 60 cm or more; the full recordings show only those. Nobody has surveyed these roads for hazards, so “no zone flagged” does not mean “safe”.
           </p>
           <ul className="roadlist">{real.map((r) => <RoadRow key={r.id} run={r} />)}</ul>
         </section>
@@ -66,7 +86,7 @@ export function Home({ site }) {
         </section>
       )}
 
-      <section className="pair">
+      <section className="pair flip">
         <Photo name="pothole">{PHOTOS.pothole.place}.</Photo>
         <div>
           <h2>A bump sensor needs someone to hit the hole</h2>
@@ -80,15 +100,19 @@ export function Home({ site }) {
         </div>
       </section>
 
-      <section className="pair flip">
-        <Photo name="rig">Our hand-built rig, from our earlier project IPDS.</Photo>
-        <div>
-          <h2>No drone? Put a small box on the bike</h2>
-          <p>
-            An ESP32, a motion sensor and a GPS measure the same sideways moves from the bike itself. The parts cost about ₹1,035.
-          </p>
-          <a className="btn" href="#device">See the device</a>
+      <section className="band night">
+        <div className="pair wide">
+          <Photo name="node">The PathChinh node. A computer picture made from our real board design. It has not been built yet.</Photo>
+          <div>
+            <h2>No drone? The bike can do it</h2>
+            <p>
+              Our own board carries an ESP32, a motion sensor and a GPS. It measures the same sideways moves from the bike itself, and beeps before places an engineer has confirmed. The parts cost about ₹1,035.
+            </p>
+            <a className="btn primary" href="#device">See the device</a>
+          </div>
         </div>
+        <h2 className="small">Check it yourself</h2>
+        <Checks />
       </section>
     </>
   );
@@ -163,8 +187,16 @@ export function Evidence({ site }) {
       <p>
         Real recordings have no hazard labels. So we took the real tracks, made some riders dodge one metre in a chosen zone, and ran the screen without telling it where. We did this {count(total)} times across three sites and all five zones.
       </p>
-      <FoundChart rows={rows} />
-      <p>At 5% it found only {at(5).found} of {at(5).runs}. A hazard that few riders avoid will be missed.</p>
+      <div className="reading">
+        <FoundChart rows={rows} />
+        <div>
+          <p><b>At 15% and above</b>, it almost always finds the place.</p>
+          <p><b>At 5%</b>, it found only {at(5).found} of {at(5).runs}. A hazard that few riders avoid will be missed.</p>
+          <p><b>False alarms:</b> in {count(total)} runs it never flagged a zone that was not the hazard or the one just after it.</p>
+        </div>
+      </div>
+      <details>
+      <summary>Show every number</summary>
       <Table
         columns={[text("Method"), num("Riders who dodge"), num("Runs"), num("Correct zone found"), num("Next zone also flagged"), num("Anywhere else")]}
         rows={rows.map((q) => ({
@@ -172,8 +204,9 @@ export function Evidence({ site }) {
           cells: [METHODS[q.method].name, q.share + "%", q.runs, q.found, q.next, q.elsewhere],
         }))}
       />
+      </details>
       <p>
-        Riders often finish returning to their line in the next zone, so it can be flagged too. Treat a flag as “here or just before”. In {count(total)} runs the method we use never flagged anywhere else.
+        Riders often finish returning to their line in the next zone, so it can be flagged too. Treat a flag as “here or just before”.
       </p>
 
       <h2>On the untouched recordings</h2>
@@ -253,10 +286,14 @@ export function Method({ site }) {
         <div>
           <h2>A person decides</h2>
           <p>
-            A flag means “look here”. It could be a pothole, a parked truck, a drain cover, a queue or a turning lane. The engineer follows individual riders, visits, records a reason and decides. Riders are warned only after that.
+            A flag means “look here”. It could be a pothole, a parked truck, a drain cover, a queue or a turning lane. The engineer follows individual riders, visits the place and records what is there.
           </p>
         </div>
-        <Photo name="pothole">{PHOTOS.pothole.place}.</Photo>
+        <ul className="tests plain said">
+          <li><b>Hazard found</b><span>Bikes with a node beep before this place</span></li>
+          <li><b>Nothing found</b><span>The flag is closed and nobody is warned</span></li>
+          <li><b>Repaired</b><span>The warning stops and the place is measured again, to see if riders ride straight</span></li>
+        </ul>
       </section>
 
       <h2>Assumptions that can fail</h2>
@@ -282,17 +319,17 @@ export function Device() {
     <>
       <section className="pair top">
         <div>
-          <h1>A small box that feels the swerve</h1>
+          <h1>A small board that feels the swerve</h1>
           <p className="lead">
             It notes where the bike moved sideways by 60 cm or more and sends the ride to the hub once parked. If an engineer has confirmed a hazard ahead, it beeps.
           </p>
           <div className="actions">
-            <a className="btn primary" href={GITHUB + "/tree/main/hardware/rider-node"}>Firmware and wiring</a>
-            <a className="btn" href={WOKWI}>Wokwi project</a>
+            <Out className="btn primary" to={LINKS.wokwi}>Run it on Wokwi</Out>
+            <Out className="btn" to={LINKS.board}>Circuit board files</Out>
           </div>
         </div>
-        <Photo name="rig">
-          The rig we built for our earlier project, IPDS. The rider node uses the ESP32, motion sensor and GPS on its lower deck, not the camera.
+        <Photo name="node">
+          The PathChinh node with its ESP32, motion sensor and GPS plugged in. A computer picture made from our real board design. It has not been built yet.
         </Photo>
       </section>
 
@@ -303,17 +340,20 @@ export function Device() {
           row("est", "Swerve measurement", "640 of 640 simulated 1 m dodges of up to 2 s found, 4 to 12 cm off on average"),
           row("false", "False alarms", "None in 180 simulated minutes of straight, bending and rough riding"),
           row("sim", "Firmware", "Compiles for the ESP32 and runs in the Wokwi simulator"),
-          row("rig", "New firmware on the real rig", <strong>Not done yet</strong>),
+          row("pcb", "Circuit board", "Passes every KiCad design check: 0 errors, 0 warnings"),
+          row("rig", "Built and running on real hardware", <strong>Not done yet</strong>),
           row("bike", "On a moving bike", <strong>Not done yet</strong>),
         ]}
         className="wrap"
       />
 
-      <section className="trio">
-        <Photo name="wiring">The same rig from below, wired by hand.</Photo>
-        <Photo name="pcb">The PathChinh board, drawn in KiCad. This is a computer image; it has not been made yet.</Photo>
-        <Photo name="wokwi">Our firmware running in Wokwi on 25 December 2026.</Photo>
+      <section className="duo">
+        <Photo name="pcb">Our board before the modules are plugged in, 98 × 62 mm. Computer picture. <Out to={LINKS.board}>Design files</Out>.</Photo>
+        <Photo name="wokwi">Our firmware running in the simulator on 25 December 2026. <Out to={LINKS.wokwi}>Try it on Wokwi</Out>.</Photo>
       </section>
+
+      <h2>Check it yourself</h2>
+      <Checks />
 
       <h2>Parts for one bike</h2>
       <Table
@@ -333,7 +373,7 @@ export function Device() {
       <h2>Limits</h2>
       <p>It cannot see swerves below 14 km/h, and stays silent while the road bends. GPS is good to a few metres, which suits 100 m sections but does not place a hazard exactly.</p>
       <p className="source">
-        The IPDS circuit, rig and photos are by Sanskar Tiwari, Swarali Bansod, Eshwari Kognole and Shruti Shinde.
+        The sensor circuit began in our earlier project, IPDS, by Sanskar Tiwari, Swarali Bansod, Eshwari Kognole and Shruti Shinde.
       </p>
     </>
   );
