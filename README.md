@@ -8,6 +8,7 @@ It finds places where two-wheeler riders who normally hold their line keep movin
 |---|---|
 | **Try it now** | Download [`PathChinh.html`](PathChinh.html) and open it. No install, no internet |
 | **Hardware** | [Rider node](hardware/rider-node/README.md): ESP32, motion sensor, GPS, about ₹1,035 in parts |
+| **PCB** | [View the board on HardLabs](https://www.hardlabs.io/boards/santiwari07--potholedetection), or open the [KiCad files and gerbers](hardware/rider-node/pcb) |
 | **Simulation** | [Wokwi project](https://wokwi.com/projects/484359004953500673), with [our run and log](hardware/rider-node/TESTING.md#in-the-wokwi-esp32-simulator) |
 | **Results** | [What worked, what did not](docs/RESULTS.md) |
 

@@ -13,7 +13,7 @@ A small box for the bike. It notices when the rider moves sideways by 60 cm or m
 | Swerve estimator | Tested on a PC with simulated bike motion. [Results](TESTING.md) |
 | Firmware | Compiles for the ESP32 with no warnings (Arduino core 3.3.12). Runs in the Wokwi simulator. [Log](simulation/wokwi-run.txt) |
 | Circuit | Same parts, pins and addresses as the IPDS rig in the photos |
-| PCB | Designed for IPDS in KiCad, gerbers included. Not changed for PathChinh |
+| PCB | Designed for IPDS in KiCad, gerbers included. [Board page on HardLabs](https://www.hardlabs.io/boards/santiwari07--potholedetection). Not changed for PathChinh. The photos show the hand-wired version |
 | New firmware on the real rig | **Not done yet** |
 | Test on a moving bike | **Not done yet** |
 

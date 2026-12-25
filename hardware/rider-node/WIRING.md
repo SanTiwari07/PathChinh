@@ -22,4 +22,4 @@ The IPDS board also carries a DS3231 clock at 0x68. The node does not need it, b
 
 **Power:** 5 V into the USB port, or into J1 on the PCB. Not both at once.
 
-Schematic: [PDF](pcb/fabrication/IPDS_SensorNode_schematic.pdf). Board: [render](pcb/fabrication/pcb_render_top.png), [gerbers](pcb/fabrication/IPDS_SensorNode_gerbers.zip), [KiCad notes](pcb/README.md).
+Schematic: [PDF](pcb/fabrication/IPDS_SensorNode_schematic.pdf). Board: [render](pcb/fabrication/pcb_render_top.png), [gerbers](pcb/fabrication/IPDS_SensorNode_gerbers.zip), [KiCad notes](pcb/README.md), [board page on HardLabs](https://www.hardlabs.io/boards/santiwari07--potholedetection).
