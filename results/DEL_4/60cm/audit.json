@@ -10,6 +10,7 @@
     "Pedestrian": 585
   },
   "median_step_s": 0.10010000000011132,
+  "method": "matched-v1",
   "motorcycle_ids": 1184,
   "motorcycles_in_view": 1184,
   "retained_points": 571940,
