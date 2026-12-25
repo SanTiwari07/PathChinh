@@ -3,7 +3,6 @@ export const LINKS = {
   github: "https://github.com/SanTiwari07/PathChinh",
   board: "https://github.com/SanTiwari07/PathChinh/tree/main/hardware/rider-node/pcb",
   wokwi: "https://wokwi.com/projects/484359004953500673",
-  hardlabs: "https://www.hardlabs.io/boards/santiwari07--potholedetection",
   data: "https://doi.org/10.5281/zenodo.19699810",
 };
 

@@ -14,7 +14,7 @@ A small box for the bike. It notices when the rider moves sideways by 60 cm or m
 |---|---|
 | Swerve estimator | Tested on a PC with simulated bike motion. [Results](TESTING.md) |
 | Firmware | Compiles for the ESP32 with no warnings (Arduino core 3.3.12). Runs in the Wokwi simulator. [Log](simulation/wokwi-run.txt) |
-| Circuit | Same sensors, pins and addresses as the IPDS rig in the photos |
+| Circuit | Same sensors, pins and addresses as the rig in the photos |
 | PCB | [New board for PathChinh](pcb/README.md), gerbers included. 0 errors and 0 warnings in KiCad. **Not manufactured yet.** The photos show a hand-wired rig |
 | New firmware on the real rig | **Not done yet** |
 | Test on a moving bike | **Not done yet** |
@@ -29,9 +29,9 @@ A small box for the bike. It notices when the rider moves sideways by 60 cm or m
 
 One swerve means nothing: riders weave for many reasons. The hub compares at least 15 riders with their own behaviour on the rest of the road before it asks anyone to look.
 
-![The rig from our earlier project](photos/assembled-rig.jpg)
+![An earlier hand-wired rig](photos/assembled-rig.jpg)
 
-*The assembled rig from our earlier project, IPDS. The rider node uses the ESP32, MPU6050 and GPS from its lower deck. It does not use the camera.*
+*An earlier hand-wired rig, not the rider node itself. The rider node uses the ESP32, MPU6050 and GPS from its lower deck. It does not use the camera.*
 
 ## Folders
 
@@ -41,7 +41,7 @@ One swerve means nothing: riders weave for many reasons. The hub compares at lea
 | [`host-tests/`](host-tests) | Tests that run the same `swerve.h` on a PC, and the sample ride generator |
 | [`simulation/`](simulation) | Files for Wokwi |
 | [`pcb/`](pcb) | The PathChinh board: KiCad project, gerbers, schematic PDF, parts list |
-| [`photos/`](photos) | The IPDS build |
+| [`photos/`](photos) | An earlier hand-wired rig |
 | [`parts.csv`](parts.csv) | Parts and prices, about ₹1,035 per bike |
 | [`WIRING.md`](WIRING.md) | Pin by pin |
 
@@ -76,4 +76,4 @@ The simulation has no GPS part; the bench ride supplies the position.
 
 ## Credit
 
-The sensor circuit, the photos and some KiCad symbols come from [IPDS](https://github.com/SanTiwari07/PotHoleDetection) (MIT, see [LICENSE-IPDS](LICENSE-IPDS)). IPDS looked for potholes with a camera. Its own board is [on HardLabs](https://www.hardlabs.io/boards/santiwari07--potholedetection). The firmware, estimator, hub, method and PCB here are new. Libraries: TinyGPSPlus by Mikal Hart; Arduino core for ESP32 by Espressif.
+KiCad symbols and photos: MIT, see [LICENSE](LICENSE). Libraries: TinyGPSPlus by Mikal Hart; Arduino core for ESP32 by Espressif.

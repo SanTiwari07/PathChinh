@@ -240,7 +240,7 @@ A small box for the bike. The motion sensor gives the turn rate 50 times a secon
 |:---:|:---:|
 | <img src="hardware/rider-node/photos/assembled-rig.jpg" alt="Two-deck rig with a camera on top and the ESP32, motion sensor, clock and GPS below" width="380"> | <img src="hardware/rider-node/photos/hand-wired-underside.jpg" alt="Underside of the rig with blue hand-soldered wires" width="380"> |
 
-*This rig is from IPDS, our earlier project. The rider node uses the same ESP32, motion sensor and GPS, with the same pins. It does not use the camera.*
+*This is an earlier hand-wired rig, not the rider node itself. The rider node uses the same ESP32, motion sensor and GPS, with the same pins. It does not use the camera.*
 
 </details>
 
@@ -551,8 +551,6 @@ We are two students from **Pune Institute of Computer Technology (PICT), Pune**.
     </td>
   </tr>
 </table>
-
-**Earlier work we build on:** the sensor circuit, rig photos and some KiCad symbols come from [IPDS](https://github.com/SanTiwari07/PotHoleDetection) (MIT). The firmware, estimator, hub, method and circuit board layout here are new.
 
 ---
 

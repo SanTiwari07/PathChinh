@@ -19,7 +19,7 @@
 #endif
 #include "swerve.h"
 
-// Same wiring as our earlier IPDS sensor board.
+// Same wiring as the earlier hand-wired rig.
 const int PIN_SDA = 21, PIN_SCL = 22, PIN_GPS_IN = 16, PIN_GPS_OUT = 17;
 const int PIN_LED = 2, PIN_BUZZER = 25, PIN_BUTTON = 0;
 

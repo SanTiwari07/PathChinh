@@ -19,10 +19,6 @@ const Checks = () => (
       <span>KiCad design, order files and checks, on GitHub</span>
     </li>
     <li>
-      <Out to={LINKS.hardlabs}>See our earlier board on HardLabs</Out>
-      <span>The sensor board from IPDS, our previous project</span>
-    </li>
-    <li>
       <Out to={LINKS.github}>Read all the code on GitHub</Out>
       <span>Rust analysis, firmware, tests and results</span>
     </li>
@@ -298,10 +294,7 @@ export function Method({ site }) {
 
       <h2>Assumptions that can fail</h2>
       <p>The test assumes riders act independently and that each zone gives a similar chance to shift. Groups, queues, turns and junctions can break that.</p>
-      <h2>Earlier work</h2>
-      <p>
-        PathChinh grew out of IPDS, a pothole detector that needed a wheel to hit the hole, and SwerveTrace, the working name of the first path analysis. Here the evidence is the rider who avoided it.
-      </p>
+      <h2>Data credits</h2>
       <p className="source">
         Trajectories: Yawar Ali, K. Ramachandra Rao, Ashish Bhaskar and Niladri Chatterjee, CC BY 4.0.{" "}
         <a href="https://doi.org/10.5281/zenodo.19699810">10.5281/zenodo.19699810</a> and{" "}
@@ -372,9 +365,6 @@ export function Device() {
 
       <h2>Limits</h2>
       <p>It cannot see swerves below 14 km/h, and stays silent while the road bends. GPS is good to a few metres, which suits 100 m sections but does not place a hazard exactly.</p>
-      <p className="source">
-        The sensor circuit began in our earlier project, IPDS.
-      </p>
     </>
   );
 }

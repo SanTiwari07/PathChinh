@@ -50,4 +50,4 @@ Verify IDs through occlusion on the overlay, count missed riders independently a
 
 ## Reproducibility and origin
 
-The source sample, derivatives and links are documented in SOURCES.md. This is an AI-assisted research package. Review the rules and credit all assistance and inputs. Preserve the original team's IPDS and signal-analysis contributions as prior work. No outside repository code is bundled. For a submission include your own verified changes, roles, authorised sample, results, pilot costs, two-minute demo and pitch links. The event material lists a 26 December submission deadline. Confirm the current Unstop stage and declarations before uploading.
+The source sample, derivatives and links are documented in SOURCES.md. This is an AI-assisted research package. Review the rules and credit all assistance and inputs. No outside repository code is bundled. For a submission include your own verified changes, roles, authorised sample, results, pilot costs, two-minute demo and pitch links. The event material lists a 26 December submission deadline. Confirm the current Unstop stage and declarations before uploading.

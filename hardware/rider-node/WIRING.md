@@ -18,7 +18,7 @@ This table is for wiring by hand. The [PathChinh PCB](pcb/README.md) makes all t
 | LED | GPIO2 | Already on many ESP32 boards |
 | Button | GPIO0 | The BOOT button |
 
-The IPDS rig also carries a DS3231 clock at 0x68. The node does not need it, but it can stay: that is why the MPU6050 uses 0x69.
+The rig in the photos also carries a DS3231 clock at 0x68. The node does not need it, but it can stay: that is why the MPU6050 uses 0x69.
 
 **Mounting:** flat, component side up. Fix it firmly under the seat or on the tank, not on the handlebar, which turns by itself.
 

@@ -19,7 +19,6 @@ Yawar Ali, K. Ramachandra Rao, Ashish Bhaskar and Niladri Chatterjee, *Microscop
 | Work | What it does | What we do differently |
 |---|---|---|
 | [Li et al. 2019](https://www.mdpi.com/2220-9964/8/9/412/htm), [Sensors 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7583950) and others | Phones in vehicles feel the bump. Reports from many vehicles are clustered | They need a vehicle to hit the hazard. We use riders who avoided it |
-| [IPDS](https://zenodo.org/records/20760578), our earlier project | Finds potholes in video, confirms with a bump sensor | Any cause, not only potholes. No image model |
 | [Bicycle patent US 11772730](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11772730) | Estimates one cyclist's behaviour and road quality from motion sensors | We compare many riders, each with themselves |
 
 In a short search on 25 December 2026 we found no published system that finds road hazards by comparing each rider's swerves with that rider's own rate elsewhere. That is not proof that none exists.

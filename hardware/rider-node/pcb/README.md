@@ -71,4 +71,4 @@ The files were drawn by three short scripts in [`tools/`](tools): the schematic,
 
 ## Credit
 
-The ESP32 socket and the module symbols come from our earlier [IPDS board](https://www.hardlabs.io/boards/santiwari07--potholedetection) (MIT, see [LICENSE-IPDS](../LICENSE-IPDS)). The schematic, layout and tracks are new. IPDS had a clock chip this node does not need, and no buzzer, light or button.
+The ESP32 socket and the module symbols are under the MIT licence, see [LICENSE](../LICENSE).

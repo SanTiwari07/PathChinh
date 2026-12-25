@@ -105,7 +105,6 @@ function App() {
           <ul>
             <li><Out to={LINKS.wokwi}>Wokwi simulation</Out></li>
             <li><Out to={LINKS.board}>Circuit board</Out></li>
-            <li><Out to={LINKS.hardlabs}>HardLabs, earlier board</Out></li>
             <li><Out to={LINKS.github}>GitHub</Out></li>
           </ul>
         </div>
