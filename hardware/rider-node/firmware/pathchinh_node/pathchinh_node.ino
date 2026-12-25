@@ -2,7 +2,8 @@
 // Notes where a two-wheeler moved sideways (swerve) or hit something (jolt), stores the ride, sends it
 // to the hub when parked, and warns the rider only at places an engineer has confirmed.
 //
-// Serial, 115200 baud:  t self-test   b bench ride on/off   p print the stored ride   u upload now
+// Serial, 115200 baud:  t self-test   b bench ride on/off   d add one invented dodge to a bench ride
+//                      p print the stored ride   u upload now
 // BOOT button:          press for a bench ride, hold 2 s to upload
 
 #include <HTTPClient.h>
@@ -29,9 +30,10 @@ const float BENCH_SPEED = 8.0f;        // m/s
 const float BENCH_METRES = 850;        // Just past the end of the simulated road
 const float WARN_METRES = 80;
 
-struct Logged {
+struct Sample {
   uint32_t ms;
-  RoadEvent event;
+  int16_t gyro_z, accel_z;
+  bool ok;
 };
 struct Place {
   double lat, lon;
@@ -40,11 +42,13 @@ struct Place {
 
 TinyGPSPlus gps;
 WebServer web(80);
-QueueHandle_t events;
-volatile float speed_now = 0, bias_now = 0;
-volatile uint32_t step_us = 0, missed = 0;
+SwerveEstimator estimator;
+QueueHandle_t samples;
+float speed_now = 0;
+uint32_t step_us = 0, missed = 0;
 uint8_t imu = 0;
 bool bench = false, ride_open = false;
+uint32_t dodge_start = 0;
 uint32_t bench_start = 0, last_fix = 0, parked_since = 0, warn_until = 0, lit_until = 0;
 int swerves = 0, jolts = 0, fixes = 0;
 float last_swerve = 0;
@@ -84,29 +88,28 @@ bool imuBegin() {
   return false;
 }
 
-// Runs every 20 ms on its own, so WiFi and storage never delay a reading.
+// Turn rate, rad/s, of an invented 1 m move to the left over 1.2 s at the bench speed.
+float inventedYaw(float t) {
+  const float u = t / 1.2f;
+  return u > 0 && u < 1 ? (60 * u - 180 * u * u + 120 * u * u * u) / (1.44f * BENCH_SPEED) : 0;
+}
+
+// Reads the sensor every 20 ms on its own and queues whole numbers, so WiFi and storage never delay a
+// reading. All decimal maths stays in loop(): sharing it between tasks gave corrupt values in simulation.
 void motionTask(void *) {
-  static SwerveEstimator estimator;
   TickType_t wake = xTaskGetTickCount();
+  uint32_t failures = 0;
   for (;;) {
     vTaskDelayUntil(&wake, pdMS_TO_TICKS(20));
     uint8_t d[14];
-    if (!imu || !imuRead(imu, 0x3B, d, 14)) {
-      missed = missed + 1;
-      if (missed % 50 == 0) imuBegin(); // Came loose? Try again every second.
-      estimator.reset(); // A gap would look like a turn.
-      continue;
+    Sample x = {(uint32_t)millis(), 0, 0, imu && imuRead(imu, 0x3B, d, 14)};
+    if (x.ok) {
+      x.accel_z = d[4] << 8 | d[5];
+      x.gyro_z = d[12] << 8 | d[13];
+    } else if (++failures % 50 == 0) {
+      imuBegin(); // Came loose? Try again every second.
     }
-    const float az = (int16_t)(d[4] << 8 | d[5]) / 8192.0f * 9.80665f;
-    const float gz = (int16_t)(d[12] << 8 | d[13]) / 65.5f * 0.0174533f;
-    const uint32_t start = micros();
-    const RoadEvent e = estimator.update(gz, az, speed_now);
-    step_us = max((uint32_t)step_us, (uint32_t)(micros() - start));
-    bias_now = estimator.biasDps();
-    if (e.kind != RoadEvent::NONE) {
-      const Logged item = {(uint32_t)(millis() - e.seconds_ago * 1000), e};
-      xQueueSend(events, &item, 0);
-    }
+    xQueueSend(samples, &x, 0);
   }
 }
 
@@ -116,7 +119,7 @@ void motionTask(void *) {
 
 void newRide() {
   File f = LittleFS.open(RIDE, "w");
-  ride_open = f && f.printf("pathchinh-ride,1,%s,%08lx,%s,%d\n", NODE_NAME, (unsigned long)esp_random(), FIRMWARE, bench) > 0;
+  ride_open = f && f.printf("pathchinh-ride,1,%s,%08lx,%s,%d\n", NODE_NAME, (unsigned long)esp_random(), FIRMWARE, (int)bench) > 0;
   f.close();
   swerves = jolts = fixes = 0;
 }
@@ -131,6 +134,35 @@ void addLine(const char *format, ...) {
   File f = LittleFS.open(RIDE, "a");
   if (f && f.size() < MAX_RIDE_BYTES) f.print(line);
   f.close();
+}
+
+void record(uint32_t ms, const RoadEvent &e) {
+  if (speed_now < SwerveEstimator::MIN_SPEED) return; // Handling a parked bike
+  const bool swerve = e.kind == RoadEvent::SWERVE;
+  (swerve ? swerves : jolts)++;
+  addLine("%s,%lu,%.2f\n", swerve ? "swerve" : "jolt", (unsigned long)ms, e.value);
+  lit_until = millis() + 700;
+  if (swerve) {
+    last_swerve = e.value;
+    snprintf(last_event, sizeof last_event, "%.2f m to the %s", fabsf(e.value), e.value > 0 ? "left" : "right");
+  } else {
+    snprintf(last_event, sizeof last_event, "jolt %.0f m/s2", e.value);
+  }
+  Serial.println(last_event);
+}
+
+void judge(const Sample &x) {
+  if (!x.ok) {
+    missed++;
+    estimator.reset(); // A gap would look like a turn.
+    return;
+  }
+  float gz = x.gyro_z / 65.5f * 0.0174533f;
+  if (bench) gz += inventedYaw((x.ms - dodge_start) / 1000.0f);
+  const uint32_t start = micros();
+  const RoadEvent e = estimator.update(gz, x.accel_z / 8192.0f * 9.80665f, speed_now);
+  step_us = max(step_us, (uint32_t)(micros() - start));
+  if (e.kind != RoadEvent::NONE) record(x.ms - (uint32_t)(e.seconds_ago * 1000), e);
 }
 
 // ---------- Hub ----------
@@ -197,7 +229,7 @@ void statusJson() {
   snprintf(b, sizeof b,
            "{\"node\":\"%s\",\"simulated\":%s,\"sensor\":%s,\"speed\":%.1f,\"shift\":%.2f,\"bias\":%.2f,"
            "\"swerves\":%d,\"jolts\":%d,\"fixes\":%d,\"satellites\":%d,\"places\":%d,\"last\":\"%s\",\"step_us\":%lu,\"missed\":%lu}",
-           NODE_NAME, bench ? "true" : "false", imu ? "true" : "false", speed_now * 3.6f, last_swerve, bias_now, swerves, jolts, fixes,
+           NODE_NAME, bench ? "true" : "false", imu ? "true" : "false", speed_now * 3.6f, last_swerve, estimator.biasDps(), swerves, jolts, fixes,
            (int)gps.satellites.value(), place_count, last_event, (unsigned long)step_us, (unsigned long)missed);
   web.send(200, "application/json", b);
 }
@@ -223,12 +255,10 @@ void selfTest() {
   Serial.printf("missed readings %lu\n", (unsigned long)missed);
   // Feed the estimator an invented 1 m move to the left at 8 m/s over 1.2 s.
   static SwerveEstimator e;
-  e.reset();
   float found = 0;
+  e.reset();
   for (int i = 0; i < 400; i++) {
-    const float t = i * SwerveEstimator::DT, u = (t - 5) / 1.2f;
-    const float yaw = u > 0 && u < 1 ? (60 * u - 180 * u * u + 120 * u * u * u) / (1.44f * 8) : 0;
-    const RoadEvent r = e.update(yaw, 9.81f, 8);
+    const RoadEvent r = e.update(inventedYaw(i * SwerveEstimator::DT - 5), 9.81f, BENCH_SPEED);
     if (r.kind == RoadEvent::SWERVE) found = r.value;
   }
   Serial.printf("estimator       1.00 m move read as %.2f m, %s\n", found, fabsf(found - 1) < 0.15f ? "ok" : "FAILED");
@@ -254,8 +284,8 @@ void setup() {
   LittleFS.begin(true);
   imuBegin();
   loadCautions();
-  events = xQueueCreate(16, sizeof(Logged));
-  xTaskCreatePinnedToCore(motionTask, "motion", 8192, nullptr, 3, nullptr, 1);
+  samples = xQueueCreate(600, sizeof(Sample)); // 12 s, longer than a slow upload
+  xTaskCreatePinnedToCore(motionTask, "motion", 4096, nullptr, 3, nullptr, 1);
 
   WiFi.mode(WIFI_AP_STA);
   WiFi.softAP("PathChinh-" NODE_NAME, HOTSPOT_PASSWORD);
@@ -298,6 +328,10 @@ void loop() {
   switch (Serial.available() ? Serial.read() : 0) {
     case 't': selfTest(); break;
     case 'b': setBench(!bench); break;
+    case 'd':
+      if (bench) dodge_start = millis();
+      Serial.println(bench ? "Invented dodge added" : "Start a bench ride first: b");
+      break;
     case 'u': Serial.printf("Upload: %s\n", upload()); break;
     case 'p': {
       File f = LittleFS.open(RIDE, "r");
@@ -326,18 +360,8 @@ void loop() {
     checkPlaces(lat, lon);
   }
 
-  Logged item;
-  while (xQueueReceive(events, &item, 0)) {
-    const bool swerve = item.event.kind == RoadEvent::SWERVE;
-    if (speed_now < SwerveEstimator::MIN_SPEED) continue; // Handling a parked bike
-    (swerve ? swerves : jolts)++;
-    addLine("%s,%lu,%.2f\n", swerve ? "swerve" : "jolt", (unsigned long)item.ms, item.event.value);
-    lit_until = now + 700;
-    if (swerve) last_swerve = item.event.value;
-    if (swerve) snprintf(last_event, sizeof last_event, "%.2f m to the %s", fabsf(item.event.value), item.event.value > 0 ? "left" : "right");
-    else snprintf(last_event, sizeof last_event, "jolt %.0f m/s2", item.event.value);
-    Serial.println(last_event);
-  }
+  Sample x;
+  while (xQueueReceive(samples, &x, 0)) judge(x);
 
   // Send the ride after 30 s parked.
   if (speed_now > 1 || !fixes) parked_since = now;

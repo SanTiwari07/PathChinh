@@ -131,39 +131,63 @@ private:
     return fabsf(a) < fabsf(b) ? a : b;
   }
 
+  static constexpr int EDGE = 15; // 0.3 s of running needed on each side of the move
+  static constexpr int SPANS = 7, LONGEST = 190;
+
+  // Side-step shapes, worked out once. Computing sines at every step is too slow for the ESP32.
+  struct Shapes {
+    int steps[SPANS];
+    float bump[SPANS][LONGEST], energy[SPANS], ramp[SPANS];
+    Shapes() {
+      const float seconds[SPANS] = {0.8f, 1.0f, 1.3f, 1.6f, 2.0f, 2.5f, 3.2f};
+      for (int k = 0; k < SPANS; k++) {
+        const int n = steps[k] = STEPS(seconds[k]), m = n + 2 * EDGE;
+        float mean = 0;
+        for (int i = 0; i < m; i++) {
+          bump[k][i] = i < EDGE || i >= EDGE + n ? 0.0f : sinf(3.14159265f * (i - EDGE + 0.5f) / n);
+          mean += bump[k][i] / m;
+        }
+        energy[k] = ramp[k] = 0;
+        for (int i = 0; i < m; i++) {
+          const float t = i - 0.5f * (m - 1);
+          bump[k][i] -= mean;
+          energy[k] += bump[k][i] * bump[k][i];
+          ramp[k] += t * t;
+        }
+      }
+    }
+  };
+
   // Best-fitting side-step that ended about 0.3 s ago.
   Fit bestFit() const {
-    static const float SPANS[] = {0.8f, 1.0f, 1.3f, 1.6f, 2.0f, 2.5f, 3.2f};
-    const int EDGE = STEPS(0.3f); // running needed on each side
+    static const Shapes shapes;
     float heading[N];
     float h = 0;
-    for (int i = 0; i < count_; i++) {
-      h += yaw_[(head_ - count_ + i + N) % N] * DT;
+    for (int i = 0, j = (head_ - count_ + N) % N; i < count_; i++, j = j + 1 == N ? 0 : j + 1) {
+      h += yaw_[j] * DT;
       heading[i] = h;
     }
     Fit best = {0, 0, 0};
-    for (float s : SPANS) {
-      const int n = STEPS(s), m = n + 2 * EDGE;
+    for (int k = 0; k < SPANS; k++) {
+      const int n = shapes.steps[k], m = n + 2 * EDGE;
       if (count_ < m) break;
-      const float *y = heading + count_ - m;
-      auto bump = [&](int i) { return i < EDGE || i >= EDGE + n ? 0.0f : sinf(3.14159265f * (i - EDGE + 0.5f) / n); };
-      float my = 0, mb = 0, v = 0;
-      for (int i = 0; i < m; i++) {
+      const float *y = heading + count_ - m, *bump = shapes.bump[k];
+      float my = 0, v = 0;
+      for (int i = 0, j = (head_ - m + N) % N; i < m; i++, j = j + 1 == N ? 0 : j + 1) {
         my += y[i];
-        mb += bump(i);
-        v += speed_[(head_ - m + i + N) % N];
+        v += speed_[j];
       }
-      my /= m, mb /= m, v /= m;
+      my /= m, v /= m;
       // Least squares: heading = level + slope * time + height * bump. The three parts are orthogonal.
-      float sbb = 0, sby = 0, stt = 0, sty = 0, syy = 0;
+      float sby = 0, sty = 0, syy = 0;
       for (int i = 0; i < m; i++) {
-        const float b = bump(i) - mb, t = i - 0.5f * (m - 1), d = y[i] - my;
-        sbb += b * b, sby += b * d, stt += t * t, sty += t * d, syy += d * d;
+        const float d = y[i] - my;
+        sby += bump[i] * d, sty += (i - 0.5f * (m - 1)) * d, syy += d * d;
       }
-      const float height = sby / sbb, slope = sty / stt;
-      const float explained = height * height * sbb;
+      const float height = sby / shapes.energy[k], slope = sty / shapes.ramp[k];
+      const float explained = height * sby;
       if (fabsf(slope) * m * v > SAME_DIRECTION) continue;
-      if (explained < MIN_FIT * (syy - slope * slope * stt)) continue;
+      if (explained < MIN_FIT * (syy - slope * sty)) continue;
       if (explained * v * v > best.strength) {
         best.strength = explained * v * v;
         best.shift = across(y, n, EDGE, count_ - m) * v * DT;
