@@ -1,0 +1,6 @@
+zone,observed_tracks,eligible_tracks,all_shifts,nearby_shifts,shift_only,per_100,baseline_per_100,excess_pp,p_adjusted,repeat_location,review_priority
+1,470,468,189,16,173,40.385,35.63,4.754,0.170478,no signal,
+2,1050,1049,337,58,279,32.126,37.472,-5.346,1.0,no signal,
+3,1131,1074,451,104,347,41.993,35.009,6.983,5.82243e-05,inspect video,1
+4,1139,1072,435,99,336,40.578,34.67,5.908,0.00384041,inspect video,2
+5,868,863,231,19,212,26.767,38.876,-12.109,1.0,no signal,
