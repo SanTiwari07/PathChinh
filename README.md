@@ -14,7 +14,11 @@ It finds places where two-wheeler riders who normally hold their line keep movin
 
 ![Review page with one flagged zone](docs/images/review-road.png)
 
-*A simulated practice road from the review page. Every orange line is one rider.*
+*A simulated practice road from the review page. Every yellow line is one rider.*
+
+![The rider node with its modules plugged in](hardware/rider-node/pcb/fabrication/board_assembled.png)
+
+*The rider node, a computer picture made from our KiCad board. The board has not been made yet.*
 
 ## 1. Theme and problem
 
@@ -87,7 +91,7 @@ python tests/hub.py                 # node, hub, engineer, warning, repair
 
 Parts for one node cost about **₹1,035**: ESP32 ₹381, MPU6050 ₹235, GPS ₹269, small parts about ₹150. [List and price sources](hardware/rider-node/parts.csv)
 
-Built with Rust (axum, tokio, clap, serde, csv, sha2 and others in [`Cargo.toml`](crates/pathchinh/Cargo.toml)), the Arduino core for ESP32, and TinyGPSPlus. The pages are built with React and esbuild, and served by Node.js. Fonts are Newsreader and DM Sans, under the Open Font License. Road photographs are from Wikimedia Commons, [credited here](web/images/README.md); the hardware photographs are ours. No machine learning model is used.
+Built with Rust (axum, tokio, clap, serde, csv, sha2 and others in [`Cargo.toml`](crates/pathchinh/Cargo.toml)), the Arduino core for ESP32, and TinyGPSPlus. The pages are built with React and esbuild, and served by Node.js. Fonts are Newsreader and DM Sans, under the Open Font License. Road photographs are from Wikimedia Commons, [credited here](web/images/README.md); the hardware pictures are our own computer renders. No machine learning model is used.
 
 ## 6. Results, and where it fails
 
