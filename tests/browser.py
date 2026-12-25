@@ -138,7 +138,6 @@ def main():
         if SHOTS:
             page.screenshot(path=f'{SHOTS}/note.png', full_page=True)
             page.pdf(path=f'{SHOTS}/note.pdf')
-        page.wait_for_timeout(300)  # let Chrome finish closing the first prompt
         page.once('dialog', lambda d: d.accept())
         page.click('nav a[data-nav=method]')
         until('location.hash === "#method"')

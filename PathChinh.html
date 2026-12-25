@@ -424,6 +424,12 @@ function render(){
 }
 history.scrollRestoration='manual';
 document.querySelector('.skip').onclick=ev=>{ev.preventDefault();main.focus()};
+// Ask before leaving, not during: Chrome may close a prompt that opens while the page is changing.
+document.addEventListener('click',ev=>{
+  const a=ev.target.closest('a[href^="#"]');
+  if(!a||!dirty||a.classList.contains('skip')||a.hash===location.hash)return;
+  if(confirm('Leave without saving this note?'))dirty=false;else ev.preventDefault();
+});
 addEventListener('hashchange',render);
 addEventListener('beforeunload',ev=>{if(dirty){ev.preventDefault();ev.returnValue=true}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
