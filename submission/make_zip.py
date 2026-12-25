@@ -14,7 +14,7 @@ START = """@echo off
 cd /d "%~dp0"
 echo PathChinh hub. Open the engineer link below, then add the files in examples\\rides.
 echo.
-pathchinh.exe serve
+"%~dp0pathchinh.exe" serve
 pause
 """
 with zipfile.ZipFile(out, "a", zipfile.ZIP_DEFLATED) as z:
