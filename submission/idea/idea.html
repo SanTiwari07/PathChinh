@@ -69,11 +69,12 @@ th{font-weight:700;background:#e4f0ea;border-bottom:.35mm solid #0b5d43}
 <p>When a rider swerves around a pothole and rides on, nobody writes it down. PathChinh records these swerves. If many riders swerve at the same place, and the same riders do not swerve elsewhere on that road, it asks an engineer to visit. Riders are warned only after the engineer confirms a hazard. After the repair, the same place is measured again.</p>
 <figure><fig-before_after><figcaption>Figure 0. The shaded steps are the difference.</figcaption></figure>
 <p>The software works from end to end. The code for the bike box runs in a simulator, and its circuit board is designed but not made. No box has been on a moving bike yet. That is the first step of our pilot.</p>
+<p>So far: hazards planted into real traffic paths were found in 286 of 300 runs when 15% of riders swerved. On 60 simulated roads with nothing wrong, counting swerves flagged all 60 and PathChinh flagged 2. The listed parts for one bike box cost ₹999.</p>
 <h3>Contents</h3>
 <table class="toc"><!--toc--></table>
 
 <h2 class="new">1. Theme</h2>
-<p>Our theme is 02, Protecting Two-Wheeler Riders and Pedestrians. In 2024, two-wheeler riders were 46.2% of the people killed on Indian roads, and pedestrians were 20.6% [1]. Together that is two of every three deaths.</p>
+<p>Our theme is 02, Protecting Two-Wheeler Riders and Pedestrians. In 2024, two-wheeler riders were 46.2% of the people killed on Indian roads, and pedestrians were 20.6% [1]. Together that is two of every three deaths. Most of the people killed, 66.1%, were aged 18 to 45 [1], the age of daily commuters and delivery riders.</p>
 <p>Riders gain first, because hazards are looked at before a crash. Pedestrians can also gain. A rider who swerves may move towards the road edge, where people walk. That second point is our reasoning. We have not measured it.</p>
 
 <h2>2. Problem definition</h2>
@@ -92,7 +93,7 @@ th{font-weight:700;background:#e4f0ea;border-bottom:.35mm solid #0b5d43}
   <tr><td>Who</td><td>Two-wheeler riders, the largest group killed</td><td>46.2% of road deaths [1]</td></tr>
   <tr><td></td><td>Pedestrians, the second largest group</td><td>20.6% of road deaths [1]</td></tr>
   <tr><td>Where</td><td>City, district and village roads (all roads except National and State Highways)</td><td>41.3% of road deaths [1]</td></tr>
-  <tr><td></td><td>National Highways</td><td>36.6% of road deaths [1]</td></tr>
+  <tr><td></td><td>National Highways, including expressways</td><td>36.6% of road deaths [1]</td></tr>
   <tr><td>When</td><td>6 pm to 9 pm, the worst three hours</td><td>20.8% of road accidents [3]</td></tr>
   <tr><td></td><td>May, the worst month</td><td>41,364 road accidents [3]</td></tr>
 </table>
@@ -110,7 +111,7 @@ th{font-weight:700;background:#e4f0ea;border-bottom:.35mm solid #0b5d43}
 </ol>
 <h3>4.1 System architecture</h3>
 <figure><fig-architecture><figcaption>Figure 0. The system. The camera and its tracker (dashed) are not ours. Any tracker that writes an ID, vehicle type, position and time will do.</figcaption></figure>
-<p>The box firmware is C++ on an ESP32. The analysis and the hub are one Rust program. The engineer page and the review page use React.</p>
+<p>The box firmware is C++ on an ESP32. The analysis and the hub are one Rust program. The engineer page and the review page use React. On every change to the code, automatic checks run the tests, repeat the simulated benchmark and the 24 sample rides, test the box's swerve estimator, and open both pages in a browser. The Rust analysis gives exactly the same output as our first Python version on every test file.</p>
 
 <h3>4.2 How the box measures a swerve</h3>
 <p>GPS is good to a few metres, so it cannot see a move of 60 cm. A motion sensor can. It gives the turn rate <i>ω</i> 50 times a second. We remove its drift, add it up to get the heading, multiply by the GPS speed <i>v</i>, and add up again to get the sideways distance <i>y</i>:</p>
@@ -131,7 +132,7 @@ th{font-weight:700;background:#e4f0ea;border-bottom:.35mm solid #0b5d43}
 <h3>4.4 Comparing riders with themselves</h3>
 <p>Some riders weave a lot and some hardly at all. So we do not ask “how many swerved here?” We ask “did riders swerve here more than they usually do?” In the grid below, each column is one rider.</p>
 <figure><fig-matrix><figcaption>Figure 0. The 24 sample rides in our demo. Yellow: the rider moved aside in that section. The rides are simulated, with one hazard at 440 m.</figcaption></figure>
-<p>If rider <i>i</i> swerved in <i>k</i> of the <i>m</i> other sections they crossed, their usual chance is <i>p<sub>i</sub></i> = <i>k</i> / <i>m</i>. The expected share for a section is the average of these chances over its riders. For the section from 400 to 500 m:</p>
+<p>If rider <i>i</i> swerved in <i>k</i> of the <i>m</i> other sections they crossed, their usual rate is <i>k</i> / <i>m</i>. The average of these rates over the riders of a section is the line “the same riders on the rest of the road” below. For the section from 400 to 500 m:</p>
 <table>
   <tr><th style="width:68%">Step</th><th>Result</th></tr>
   <tr><td>Riders who moved aside here</td><td>11 of 24, or 45.8 in 100</td></tr>
@@ -139,7 +140,7 @@ th{font-weight:700;background:#e4f0ea;border-bottom:.35mm solid #0b5d43}
   <tr><td>Difference</td><td>32.7 in 100</td></tr>
   <tr><td>Chance that this is luck, corrected for eight sections</td><td>0.61%</td></tr>
 </table>
-<p>The chance of luck comes from a Poisson-binomial test, which allows every rider to have a different <i>p<sub>i</sub></i>. We multiply it by the number of sections (Bonferroni correction), because looking at more places gives more chances to be wrong.</p>
+<p>For the chance of luck, each rider's chance <i>p<sub>i</sub></i> is their share of swerves over all the sections they crossed, this one included. Counting this section too makes the test a little stricter, not easier. A Poisson-binomial test then allows every rider to have a different <i>p<sub>i</sub></i>. We multiply its result by the number of sections (Bonferroni correction), because looking at more places gives more chances to be wrong.</p>
 
 <h3>4.5 When a section is flagged</h3>
 <figure><fig-decision><figcaption>Figure 0. All three checks must pass.</figcaption></figure>
@@ -170,18 +171,24 @@ th{font-weight:700;background:#e4f0ea;border-bottom:.35mm solid #0b5d43}
   <tr><td>Official black spot list</td><td>Waits for serious crashes or deaths [2]</td><td>Needs no crash</td></tr>
   <tr><td>Phones and bump sensors</td><td>A vehicle has to hit the hazard [4]</td><td>Learns from riders who avoided it</td></tr>
   <tr><td>Driver behaviour from phones</td><td>Repeated swerving can mean a pothole [5, 6]</td><td>Checks each rider against their own habit</td></tr>
+  <tr><td>Complaint apps, such as NHAI's Rajmargyatra</td><td>A person has to stop, take a photo and report</td><td>Asks nothing of the rider while riding</td></tr>
+  <tr><td>Road survey vehicles</td><td>Scan the surface on a fixed schedule, mostly on highways</td><td>Can run every day, also on city roads</td></tr>
 </table>
+<p>Recent research supports both halves of the idea. A 2025 study of Sydney found many places with many near misses but few recorded crashes, places that crash records alone cannot show [10]. Studies of two-wheeler conflicts already use evasive moves, such as swerving, as a sign of danger [11]. PathChinh turns such moves into a short list for a road engineer.</p>
 <p>We are not the first to study swerves. In a short search we found no published system that finds road hazards by comparing each rider with their own riding. That does not prove that none exists.</p>
 
 <h2>6. Road safety impact</h2>
 <p>The target is to find and repair a hazard before the first serious crash there. A flag alone saves nobody, so we measure up to the repair and after it.</p>
+<p>This follows the Safe System approach of the UN Decade of Action for Road Safety 2021–2030, which aims to halve road deaths and serious injuries by 2030 [12]. People make mistakes, so the road should not punish them. A rider who has to swerve is already making up for a fault in the road. PathChinh passes that fault to the people who can fix it.</p>
 <table>
   <tr><th style="width:21%">Measure</th><th style="width:47%">How</th><th>Pass mark in the pilot</th></tr>
   <tr><td>Correct flags</td><td>An engineer visits every flagged section</td><td>At least half have a real hazard</td></tr>
   <tr><td>Missed hazards</td><td>Compare with the engineer's own list, sealed before the rides</td><td>We publish the number</td></tr>
   <tr><td>Repair time</td><td>Days from the first flag to the finished repair</td><td>We publish the number</td></tr>
   <tr><td>Effect of repair</td><td>Riders in 100 who swerve, before and after</td><td>Fewer than before</td></tr>
+  <tr><td>Pedestrians</td><td>For each flag, note if it is near a crossing, bus stop or school, and if riders moved towards the kerb. The box records which way each swerve went. The hub does not keep it yet</td><td>We publish the number</td></tr>
 </table>
+<p>Potholes also injured 19,956 people from 2020 to 2024, 9,670 of them grievously [7]. The real numbers are probably higher: in the same reply some states reported no pothole crashes at all, and broken edges, gravel and open drains are not counted as potholes. For our estimate we still use only the recorded deaths.</p>
 <p>Potholes killed 2,385 people in 2024 [7]. If two-wheeler riders are the same share of these deaths as of all road deaths, that is about 1,100 riders a year. This is our estimate. The table shows what follows if a part of that risk is covered, flagged and repaired in time.</p>
 <table class="num">
   <tr><th>Scenario</th><th>Risk covered</th><th>Flagged</th><th>Repaired in time</th><th>Deaths avoided a year</th></tr>
@@ -193,20 +200,22 @@ th{font-weight:700;background:#e4f0ea;border-bottom:.35mm solid #0b5d43}
 
 <h2>7. Evidence</h2>
 <h3>7.1 Harm on Indian roads</h3>
-<p>Pothole crashes killed 9,438 people in India from 2020 to 2024, and the yearly number rose by 53% [7]. Listed places also wait long for repair: of 13,795 black spots found on National Highways, 5,036 have a finished long-term fix [8].</p>
+<p>Pothole crashes killed 9,438 people in India from 2020 to 2024, and the yearly number rose by 53% [7]. Part of that rise is traffic coming back after the 2020 lockdown, but deaths still went up every year after 2021. Listed places also wait long for repair: of 13,795 black spots found on National Highways, 5,036 had a finished long-term fix in March 2025 [8].</p>
 <div class="two">
   <figure><fig-deaths><figcaption>Figure 0. People killed in pothole crashes in India, from a written reply in the Lok Sabha [7].</figcaption></figure>
   <figure><fig-found><figcaption>Figure 0. Planted hazards found out of 300, by share of riders who swerve at the hazard (section 7.2).</figcaption></figure>
 </div>
 <h3>7.2 Does the method find a hazard?</h3>
-<p>We used three public recordings of real traffic with 2,546 motorcycles [9]. Into those real paths we planted a hazard: a share of the riders was moved aside by 1 m in one section. We repeated this 300 times for each share.</p>
+<p>We used three public recordings of real traffic with 2,546 motorcycles in view [9]. Into those real paths we planted a hazard: a share of the riders was moved aside by 1 m in one section. We repeated this 300 times for each share.</p>
 <p>When 15% of riders swerve, 286 of 300 hazards are found. When only 5% swerve, 26 of 300 are found, so rare swerves are missed. The section just after the hazard is often flagged too, because riders are still coming back to their line. Nothing was flagged anywhere else.</p>
 <h3>7.3 Does the box measure correctly?</h3>
 <table>
   <tr><th style="width:58%">Test, with simulated motion, noise and vibration</th><th>Result</th></tr>
   <tr><td>640 side-steps of 1 m, lasting up to 2 seconds</td><td>All 640 found, off by 4 to 12 cm on average</td></tr>
+  <tr><td>160 slower side-steps of 1 m, lasting 3 seconds</td><td>136 found</td></tr>
   <tr><td>180 minutes of straight road, bends and heavy vibration</td><td>No false swerves</td></tr>
   <tr><td>40 pothole hits</td><td>40 stored as jolts, none as swerves</td></tr>
+  <tr><td>40 small moves of 0.3 m</td><td>1 wrongly counted as a swerve</td></tr>
 </table>
 <h3>7.4 Case study: real traffic in Delhi</h3>
 <p class="keep">This recording has 67 minutes of dense, mixed traffic on 200 m of road, seen from above [9]. We wrote down our settings and predictions before we ran it.</p>
@@ -226,24 +235,26 @@ th{font-weight:700;background:#e4f0ea;border-bottom:.35mm solid #0b5d43}
   <li>We predicted that one zone in Noida would be flagged. It was not.</li>
   <li>The method misses a hazard that everyone hits, and a road that is bad from end to end.</li>
   <li>It cannot tell a pothole from a parked van. A person must look.</li>
-  <li>We have not tested a moving bike, night, rain, hills, or any road where the true hazards are known.</li>
+  <li>On camera tracks, a slow drift of 1 m that takes 1.5 seconds or more is missed (0 of 40). A detector that saw them raised false flags on real traffic, so we left it out.</li>
+  <li>We have not tested a moving bike, night, rain, hills, rural roads, or any road where the true hazards are known.</li>
 </ul>
 
 <h2>8. Feasibility</h2>
 <h3>8.1 Who deploys it</h3>
 <p class="keep">The city road department would run it. We have not approached partners yet.</p>
 <figure><fig-who><figcaption>Figure 0. Who does what.</figcaption></figure>
+<p>There is also a legal reason for a road department to want it. Section 198A of the Motor Vehicles Act, added in 2019, allows a fine of up to ₹1 lakh when a road authority or contractor does not follow the standards for road design, building or upkeep, and someone dies or is disabled as a result. Among other things, the court looks at whether the authority knew, or should have known, of the danger, and whether warning signs were shown [13]. The hub already keeps the date, name and note of every site visit and repair. In the pilot we also note when each section was first flagged. This shows when a department acted, and also when it did not.</p>
 <h3>8.2 Rough cost</h3>
 <div class="two">
 <table class="num">
   <tr><th>Part of one box</th><th>Price</th></tr>
   <tr><td>ESP32 board</td><td>₹381</td></tr>
   <tr><td>NEO-6M GPS with antenna</td><td>₹269</td></tr>
-  <tr><td>MPU6050 motion sensor</td><td>₹235</td></tr>
+  <tr><td>MPU6050 motion sensor</td><td>₹199</td></tr>
   <tr><td>Buzzer, resistors, wire, case</td><td>₹150</td></tr>
-  <tr><td><b>Total</b></td><td><b>₹1,035</b></td></tr>
+  <tr><td><b>Total</b></td><td><b>₹999</b></td></tr>
 </table>
-<p style="margin-top:3mm">Shop prices on 25 December 2026. The last ₹150 is our estimate. Thirty boxes for the pilot cost ₹31,050 in parts. The hub runs on any laptop. If a camera already covers the road, no new hardware is needed. Not included: the circuit board, delivery, labour, insurance and the engineer's time.</p>
+<p style="margin-top:3mm">Shop prices with GST, seen on 25 December 2026. The last ₹150 is our estimate. Thirty boxes for the pilot cost ₹29,970 in parts. The hub runs on any laptop. If a camera already covers the road, no new hardware is needed. Not included: the circuit board and its small parts, a 12 V to 5 V adapter for bikes without a USB socket, delivery, labour, insurance and the engineer's time.</p>
 </div>
 <h3>8.3 What is ready</h3>
 <table>
@@ -257,17 +268,18 @@ th{font-weight:700;background:#e4f0ea;border-bottom:.35mm solid #0b5d43}
 <h3>8.4 Pilot</h3>
 <p class="keep">Eight weeks on one 2 km road, with 30 volunteers who already ride there.</p>
 <figure><fig-gantt><figcaption>Figure 0. Plan for the pilot.</figcaption></figure>
-<p>We go on to the next step only if the last one passes: 8 of 10 test swerves found on closed ground, 15 riders in most sections, a real hazard behind at least half of the flags, and fewer swerves after the repair. The engineer lists the real hazards before any ride and keeps the list sealed, so nobody can adjust the result to match it.</p>
+<p>We go on to the next step only if the last one passes: 8 of 10 test swerves found on closed ground, within 15 m of the mark, 15 riders in most sections, a real hazard behind at least half of the flags, and fewer swerves after the repair. The engineer lists the real hazards before any ride and keeps the list sealed, so nobody can adjust the result to match it. A city repair can take longer than one week, so a section repaired after week 8 is measured again once the repair is done.</p>
 <p>Volunteers ride as they normally would and are never asked to swerve on a public road. They agree in writing, can stop at any time, and can have their data deleted.</p>
 <h3>8.5 Risks</h3>
 <table>
   <tr><th style="width:36%">Risk</th><th>What we do</th></tr>
-  <tr><td>Riders forget to carry or charge the box</td><td>Work with daily riders. Power it from the bike's USB socket</td></tr>
+  <tr><td>Riders forget to carry or charge the box</td><td>Work with daily riders. Power it from the bike's USB socket, or a small adapter or power bank</td></tr>
   <tr><td>GPS is weak under flyovers</td><td>Leave such sections out of the pilot</td></tr>
   <tr><td>Too few riders on a section</td><td>The page says “needs more riders” and never “safe”</td></tr>
   <tr><td>A parked van causes swerves</td><td>The engineer closes the flag and nobody is warned</td></tr>
-  <tr><td>A place is flagged but not repaired</td><td>The repair time is shown, so the delay can be seen</td></tr>
-  <tr><td>Someone sends false rides</td><td>Each box needs a key, and one rider counts once</td></tr>
+  <tr><td>A place is flagged but not repaired</td><td>The date of every visit and repair is kept, so the delay can be seen</td></tr>
+  <tr><td>Someone sends false rides</td><td>A box needs a key to send rides, and one rider counts once. Today all boxes share one key. Before a public pilot, each box gets its own key</td></tr>
+  <tr><td>Riders' location is private</td><td>The hub keeps only a yes or no per section and throws the GPS track away. No rider is named or scored. Riders agree in writing and can have their data deleted, as India's Digital Personal Data Protection Act, 2023 expects [14]</td></tr>
 </table>
 <h3>8.6 Growing beyond one road</h3>
 <p>A section needs only 15 riders, and one delivery rider covers many roads. A 10-minute ride is about 20 KB. The 67-minute Delhi recording is analysed in under a second on a laptop. A new road needs a line of GPS points and no training.</p>
@@ -275,9 +287,9 @@ th{font-weight:700;background:#e4f0ea;border-bottom:.35mm solid #0b5d43}
 <p class="keep">Before wider use, the hub needs encrypted links, because today it is meant only for a trusted local network. A phone app needs its own tests, because a phone swinging in a pocket is harder to measure than a fixed box.</p>
 <table>
   <tr><th style="width:25%">When</th><th>Plan</th></tr>
-  <tr><td>January 2027</td><td>First real box: bench test, then one bike on closed ground</td></tr>
-  <tr><td>February to April</td><td>The eight-week pilot. We publish the result, good or bad</td></tr>
-  <tr><td>May to August</td><td>Measure after repair. Ride in rain and at night</td></tr>
+  <tr><td>January 2027</td><td>Make the first boards and test them on the bench</td></tr>
+  <tr><td>February to April</td><td>The eight-week pilot above, starting on closed ground. We publish the result, good or bad</td></tr>
+  <tr><td>May to August</td><td>Measure again after repairs that took longer than the pilot. Ride in rain and at night</td></tr>
   <tr><td>After that</td><td>A second city, only if at least half of our flags were real hazards</td></tr>
 </table>
 
@@ -287,7 +299,7 @@ Live demo: <a href="https://path-chinh.vercel.app/">https://path-chinh.vercel.ap
 Code: <a href="https://github.com/SanTiwari07/PathChinh">https://github.com/SanTiwari07/PathChinh</a><br>
 Full results: <a href="https://github.com/SanTiwari07/PathChinh/blob/main/docs/RESULTS.md">docs/RESULTS.md</a>, and the settings and predictions we fixed first: <a href="https://github.com/SanTiwari07/PathChinh/blob/main/results/PREREGISTRATION.md">results/PREREGISTRATION.md</a></p>
 <ol class="src">
-  <li>Ministry of Road Transport and Highways, Road Accidents in India 2024, as reported by <a href="https://www.etvbharat.com/en/bharat/road-accidents-in-india-in-2024-enn26061107541">ETV Bharat</a>. The 46.2% and 20.6% are also on the <a href="https://coers.iitm.ac.in/road-safety-hackathon-2027/">event page</a>.</li>
+  <li>Ministry of Road Transport and Highways, Road Accidents in India 2024, as reported by <a href="https://www.etvbharat.com/en/bharat/road-accidents-in-india-in-2024-enn26061107541">ETV Bharat</a>. The 46.2% and 20.6%, and the 66.1% aged 18 to 45, are on the <a href="https://coers.iitm.ac.in/road-safety-hackathon-2027/">event page</a>.</li>
   <li>Black spot definition, about 500 m of National Highway: <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=1740263">Press Information Bureau, 2021</a>.</li>
   <li>National Crime Records Bureau, <a href="https://www.ncrb.mha.gov.in/uploads/files/7ADSI-2024Chapter-1ATraffic.pdf">Accidental Deaths and Suicides in India 2024</a>, chapter 1A.</li>
   <li>For example Li et al., <a href="https://doi.org/10.3390/ijgi8090412">ISPRS Int. J. Geo-Information 8(9):412</a>, 2019.</li>
@@ -296,5 +308,10 @@ Full results: <a href="https://github.com/SanTiwari07/PathChinh/blob/main/docs/R
   <li>Written reply in the Lok Sabha, as reported by <a href="https://www.outlookindia.com/national/pothole-deaths-in-india-rise-53-in-5-years-9438-killed-between-2020-2024">Outlook India</a>, February 2026.</li>
   <li>Black spots found and fixed: <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2110971">Press Information Bureau, 2025</a>.</li>
   <li>Yawar Ali, K. Ramachandra Rao, Ashish Bhaskar and Niladri Chatterjee, Zenodo <a href="https://doi.org/10.5281/zenodo.19699810">19699810</a> and <a href="https://doi.org/10.5281/zenodo.17948345">17948345</a>, CC BY 4.0.</li>
+  <li>Grigorev et al., <a href="https://arxiv.org/abs/2506.03356">Spatial association between near-misses and accident blackspots in Sydney</a>, 2025.</li>
+  <li>Guo, Sayed and Zaki, <a href="https://doi.org/10.1061/JTEPBS.0000190">evasive action indicators for powered two-wheeler conflicts</a>, Journal of Transportation Engineering, Part A, 2018.</li>
+  <li>World Health Organization, <a href="https://www.who.int/teams/social-determinants-of-health/safety-and-mobility/decade-of-action-for-road-safety-2021-2030">Decade of Action for Road Safety 2021–2030</a>.</li>
+  <li>Motor Vehicles Act, 1988, section 198A, added by the 2019 amendment: <a href="https://indiankanoon.org/doc/182983199/">text on Indian Kanoon</a>.</li>
+  <li><a href="https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf">Digital Personal Data Protection Act, 2023</a>, Ministry of Electronics and Information Technology.</li>
 </ol>
 </html>
