@@ -102,7 +102,7 @@ export function Home({ site }) {
           <div>
             <h2>No drone? The bike can do it</h2>
             <p>
-              Our own board carries an ESP32, a motion sensor and a GPS. It measures the same sideways moves from the bike itself, and beeps before places an engineer has confirmed. The parts cost about ₹1,035.
+              Our own board carries an ESP32, a motion sensor and a GPS. It measures the same sideways moves from the bike itself, and beeps before places an engineer has confirmed. The parts cost about ₹999.
             </p>
             <a className="btn primary" href="#device">See the device</a>
           </div>
