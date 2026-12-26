@@ -317,16 +317,18 @@ def future():
 
 
 def ground(page):
-    """The page background, in millimetres: an engineering drawing sheet with a grid, a frame and centring marks.
-    Every page after the cover has its number in the corner box."""
+    """The page background, in millimetres: an engineering drawing sheet with a frame and centring marks.
+    Every page after the cover has the logo, very faint, behind the text and its number in the corner box."""
     def path(d, c, w):
         return f'<path d="{d}" stroke="{c}" stroke-width="{w}"/>'
     b = [rect(0, 0, 210, 297, "#fff")]
-    b += [path(f"M{10 + k * 5} 10V287", "#e3ecf5", .13 if k % 5 else .28) for k in range(39)]
-    b += [path(f"M10 {10 + k * 5}H200", "#e3ecf5", .13 if k % 5 else .28) for k in range(56)]
     b.append(rect(10, 10, 190, 277, "none", NAVY, sw=.5))
     b += [path(d, NAVY, .5) for d in ("M105 5V13", "M105 284V292", "M5 148.5H13", "M197 148.5H205")]
     if page > 1:
+        # The mark from web/src/parts.jsx, 114 mm wide in the middle of the page.
+        b.append('<g transform="translate(48 91.5) scale(3)"><rect width="38" height="38" rx="7" fill="#f5f8fc"/>'
+                 '<path d="M10 32V23Q10 18 16 16T22 6M18 32V25Q18 22 23 20T29 6" stroke="#fff" stroke-width="2.5" fill="none"/>'
+                 '<circle cx="20" cy="17.5" r="3.6" fill="#e9f0f8"/></g>')
         b.append(rect(182, 278, 18, 9, "#fff", NAVY, sw=.35) + t(191, 284.2, str(page), 4, c=NAVY))
     return f'<svg viewBox="0 0 210 297" font-family="Bahnschrift, sans-serif">{"".join(b)}</svg>'
 
