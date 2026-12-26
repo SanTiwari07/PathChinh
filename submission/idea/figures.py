@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 INK, SOFT, GREY, PALE, MARK = "#141a17", "#56605b", "#b3bab6", "#efefef", "#efae00"
-FOREST, MINT, WASH = "#0b5d43", "#e4f0ea", "#fff1c9"
+NAVY, ICE, WASH = "#153e6b", "#e2ecf7", "#fff1c9"
 
 
 def svg(w, h, body, label):
@@ -35,7 +35,7 @@ def box(x, y, w, h, title, sub=(), dash="", sw=1.3, size=17.5, small=15.5, fill=
     out = [t(x + w / 2, top + th * (i + .8), s, size, 700 if sub else 400) for i, s in enumerate(title)]
     base = top + len(title) * th + gap
     out += [t(x + w / 2, base + sh * (i + .78), s, small) for i, s in enumerate(sub)]
-    return f'<g data-box="1">{rect(x, y, w, h, fill or (MINT if sw > 2 else "#fff"), FOREST, dash, min(sw, 1.8))}{"".join(out)}</g>'
+    return f'<g data-box="1">{rect(x, y, w, h, fill or (ICE if sw > 2 else "#fff"), NAVY, dash, min(sw, 1.8))}{"".join(out)}</g>'
 
 
 def go(*pts, dash=False, both=False, head=True, w=1.3):
@@ -59,7 +59,7 @@ def before_after():
     for name, y, *cells in rows:
         b.append(t(0, y + 16, name, 17, 700, a="start"))
         for i, c in enumerate(cells):
-            b.append(box(i * 206, y + 28, 176, 62, c, sw=1.8 if i in (2, 3) else 1.3, fill=(MINT if y else PALE) if i in (2, 3) else ""))
+            b.append(box(i * 206, y + 28, 176, 62, c, sw=1.8 if i in (2, 3) else 1.3, fill=(ICE if y else PALE) if i in (2, 3) else ""))
             if i < 4:
                 b.append(go((i * 206 + 176, y + 59), (i * 206 + 204, y + 59)))
     return svg(1000, 224, "".join(b), "Today a place is listed after a crash. With PathChinh it is noticed from the swerves")
@@ -114,7 +114,7 @@ def architecture():
     b.append(box(650, 340, 230, 68, "4. Three checks", "Riders, difference, luck", fill=WASH))
     b.append(box(110, 340, 460, 68, "Hub store", "Yes or no for each section, and site visits. No GPS tracks"))
     b.append(go((340, 278), (378, 278)) + go((610, 278), (648, 278)) + go((765, 314), (765, 338)) + go((495, 314), (495, 338)))
-    b.append(box(110, 446, 400, 92, "Engineer page", ["Shows the flag and the numbers.", "The engineer records what is there"], fill=MINT))
+    b.append(box(110, 446, 400, 92, "Engineer page", ["Shows the flag and the numbers.", "The engineer records what is there"], fill=ICE))
     b.append(box(600, 446, 280, 92, "Review page", ["One file, works offline.", "Replays any rider"]))
     b.append(go((690, 408), (690, 428), (310, 428), (310, 444)) + go((765, 408), (765, 444)))
     b.append(box(110, 576, 230, 68, "Rider warning", "Beep at confirmed places"))
@@ -162,7 +162,7 @@ def noida():
 
 
 def circuit():
-    b = [box(375, 14, 250, 252, "ESP32", ["Runs the swerve estimator", "Stores the ride in flash", "Shows a status page", "Talks to the hub by WiFi"], size=20, fill=MINT)]
+    b = [box(375, 14, 250, 252, "ESP32", ["Runs the swerve estimator", "Stores the ride in flash", "Shows a status page", "Talks to the hub by WiFi"], size=20, fill=ICE)]
     left = ((0, "MPU6050", "Turn rate and jolts", ("GPIO21", "GPIO22")), (103, "NEO-6M GPS", "Speed and position", ("GPIO16", "GPIO17")), (206, "Button", "Start, or send ride", ("GPIO0",)))
     for y, h, s, p in left:
         b.append(box(0, y, 225, 72, h, s) + go((225, y + 36), (373, y + 36)) + t(299, y + 28, p[0], 15, 400, SOFT) + (t(299, y + 54, p[1], 15, 400, SOFT) if len(p) > 1 else ""))
@@ -233,7 +233,7 @@ def sequence():
 
 def states():
     b = [box(0, 50, 190, 66, "Collecting", "Rides come in"), box(340, 50, 190, 66, "Inspect", "Waits for a visit", fill=WASH),
-         box(710, 0, 290, 66, "Hazard confirmed", "Riders are warned", fill=MINT), box(710, 100, 290, 66, "Nothing found", "Flag closed, no warning")]
+         box(710, 0, 290, 66, "Hazard confirmed", "Riders are warned", fill=ICE), box(710, 100, 290, 66, "Nothing found", "Flag closed, no warning")]
     b.append(go((190, 83), (338, 83)) + t(264, 74, "3 checks pass", 15.5, 400, SOFT))
     b.append(go((530, 74), (610, 74), (610, 33), (708, 33)) + go((530, 92), (610, 92), (610, 133), (708, 133)))
     b.append(t(660, 25, "visit", 15.5, 400, SOFT) + t(660, 125, "visit", 15.5, 400, SOFT))
@@ -263,7 +263,7 @@ def deaths():
     b = []
     for i, (y, n) in enumerate(((2020, 1555), (2021, 1481), (2022, 1856), (2023, 2161), (2024, 2385))):
         x, h = 10 + i * 94, n / 2385 * 165
-        b.append(rect(x + 20, 205 - h, 46, h, FOREST) + t(x + 43, 196 - h, f"{n:,}", 18) + t(x + 43, 230, str(y), 17, 400, SOFT))
+        b.append(rect(x + 20, 205 - h, 46, h, NAVY) + t(x + 43, 196 - h, f"{n:,}", 18) + t(x + 43, 230, str(y), 17, 400, SOFT))
     b.append(rule(5, 205, 480, 205, INK, 1.3))
     return svg(485, 238, "".join(b), "People killed in pothole crashes: 1,555 in 2020, 1,481, 1,856, 2,161, and 2,385 in 2024")
 
@@ -299,7 +299,7 @@ def gantt():
     b += [t(x0 + w * cw + cw / 2, 18, f"Week {w + 1}", 15.5, 400, SOFT) for w in range(8)] + [rule(x0 + w * cw, 28, x0 + w * cw, 262) for w in range(9)]
     for i, (n, s, a, d) in enumerate((("Test", "one bike, closed ground", 0, 2), ("Survey", "engineer lists hazards", 2, 1), ("Ride", "30 volunteers, as usual", 3, 3), ("Compare", "open the sealed list", 6, 1), ("Repair", "then measure again", 7, 1))):
         y = 32 + i * 46
-        b.append(t(0, y + 17, n, 17, 700, a="start") + t(0, y + 36, s, 15.5, 400, SOFT, "start") + rect(x0 + a * cw, y + 8, d * cw, 24, FOREST))
+        b.append(t(0, y + 17, n, 17, 700, a="start") + t(0, y + 36, s, 15.5, 400, SOFT, "start") + rect(x0 + a * cw, y + 8, d * cw, 24, NAVY))
     return svg(1000, 264, "".join(b), "Eight-week pilot plan: test, survey, ride, compare, repair")
 
 
@@ -311,34 +311,24 @@ def future():
     for k, (h, *items) in enumerate(cols):
         x = k * 360
         b.append(t(x + 140, 18, h, 17, 400, SOFT))
-        b += [box(x, 34 + i * 74, 280, 60, n, s, dash="" if now else "6 4", sw=1.8 if now else 1.2, fill=MINT if now else "") for i, (n, s, now) in enumerate(items)]
+        b += [box(x, 34 + i * 74, 280, 60, n, s, dash="" if now else "6 4", sw=1.8 if now else 1.2, fill=ICE if now else "") for i, (n, s, now) in enumerate(items)]
     b.append(go((280, 175), (358, 175)) + go((640, 175), (718, 175)))
     return svg(1000, 320, "".join(b), "Solid boxes are built, dashed boxes are planned")
 
 
-def ground(inner):
-    """The page background, in millimetres: riders' lines on a road, bending around a hazard. `inner` is None for
-    the cover, or 0 to 1 for how far through the document the page is."""
-    rng, b = random.Random(4), [rect(0, 0, 210, 297, "#fcfdf9")]
-    def lane(x, y0, push, wide, c, w):
-        am, ph = rng.uniform(.3, .9), rng.uniform(0, 6)
-        return line([(x + am * math.sin(y / 34 + ph) + push * math.exp(-((y - y0) / wide) ** 2), y) for y in range(-6, 304, 3)], c, w)
-    if inner is None:
-        cx, cy = 128, 254
-        for i in range(44):
-            x = i * 4.9 + rng.uniform(-1.4, 1.4)
-            side = 1 if x > cx else -1
-            b.append(lane(x, cy + rng.uniform(-3, 3), side * max(0, 29 - abs(x - cx) * .62), rng.uniform(26, 33), "#cfe4d8" if i % 6 == 2 else "#ffe7a3", rng.uniform(.4, .9)))
-        ring = " ".join(f"{cx + 13 * k * math.cos(a):.1f},{cy + 17 * k * math.sin(a):.1f}" for a, k in [(i * math.tau / 17, rng.uniform(.82, 1.1)) for i in range(17)])
-        b.append(f'<polygon points="{ring}" fill="#cfe4d8"/><polygon points="{ring}" fill="#a9cbb9" transform="translate({cx * .42:.1f} {cy * .42:.1f}) scale(.58)"/>')
-        b.append('<defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcfdf9" stop-opacity=".62"/><stop offset=".9" stop-color="#fcfdf9" stop-opacity=".62"/>'
-                 '<stop offset="1" stop-color="#fcfdf9" stop-opacity="0"/></linearGradient></defs><rect width="210" height="250" fill="url(#fade)"/>')
-    else:
-        y0 = 40 + inner * 215
-        for i, c in enumerate(("#ffe7a3", "#ffe7a3", "#cfe4d8", "#ffe7a3")):
-            b.append(lane(195.5 + i * 3.4, y0, (-3.2, -2.2, 1.6, 2.4)[i], 13, c, .6))
-        b.append(f'<ellipse cx="200.4" cy="{y0:.1f}" rx="1.9" ry="3.4" fill="#cfe4d8"/>')
-    return f'<svg viewBox="0 0 210 297">{"".join(b)}</svg>'
+def ground(page):
+    """The page background, in millimetres: an engineering drawing sheet with a grid, a frame and centring marks.
+    Every page after the cover has its number in the corner box."""
+    def path(d, c, w):
+        return f'<path d="{d}" stroke="{c}" stroke-width="{w}"/>'
+    b = [rect(0, 0, 210, 297, "#fff")]
+    b += [path(f"M{10 + k * 5} 10V287", "#e3ecf5", .13 if k % 5 else .28) for k in range(39)]
+    b += [path(f"M10 {10 + k * 5}H200", "#e3ecf5", .13 if k % 5 else .28) for k in range(56)]
+    b.append(rect(10, 10, 190, 277, "none", NAVY, sw=.5))
+    b += [path(d, NAVY, .5) for d in ("M105 5V13", "M105 284V292", "M5 148.5H13", "M197 148.5H205")]
+    if page > 1:
+        b.append(rect(182, 278, 18, 9, "#fff", NAVY, sw=.35) + t(191, 284.2, str(page), 4, c=NAVY))
+    return f'<svg viewBox="0 0 210 297" font-family="Bahnschrift, sans-serif">{"".join(b)}</svg>'
 
 
 ALL = {f.__name__: f for f in (before_after, hidden_timeline, scene, architecture, signals, noida, circuit, matrix, decision, sequence, states, roads_ab, deaths, found, who, gantt, future)}

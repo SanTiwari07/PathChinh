@@ -59,7 +59,7 @@ def main():
                     pages = {title: n for _, title, n in doc.get_toc() if title in pages}
                     total = len(doc)
             made.write_text("<style>@page{size:A4;margin:0}body{margin:0}svg{display:block;width:210mm;height:297mm;break-after:page}svg:last-child{break-after:auto}</style>"
-                            + "".join(ground(None if i == 0 else (i - 1) / (total - 2)) for i in range(total)), encoding="utf-8")
+                            + "".join(ground(i + 1) for i in range(total)), encoding="utf-8")
             page.goto(made.as_uri())
             under = page.pdf(prefer_css_page_size=True, print_background=True)
             browser.close()

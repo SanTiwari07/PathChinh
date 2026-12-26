@@ -4,14 +4,14 @@
 <title>PathChinh: idea submission</title>
 <!-- build.py replaces each fig- tag with a drawing from figures.py, fills in the contents page and prints the PDF. -->
 <style>
-@page{size:A4;margin:22mm 21mm 22mm;@bottom-center{content:counter(page);font:9pt Cambria,serif;color:#56605b}}
-@page :first{margin:0;@bottom-center{content:none}}
+/* The frame, grid and page number are drawn by ground() in figures.py. */
+@page{size:A4;margin:22mm 21mm 22mm}
+@page :first{margin:0}
 *{box-sizing:border-box}
-body{margin:0;font:11pt/1.5 Cambria,"Nirmala UI",Georgia,serif;color:#141a17;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font:10.2pt/1.5 "Segoe UI","Nirmala UI",sans-serif;color:#141a17;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 a{color:inherit;text-decoration-thickness:.4pt;text-underline-offset:1.5pt}
-h1,h2,h3{font-weight:700;line-height:1.25;margin:0;break-after:avoid}
-h2,h3,.cover h1{color:#0b5d43}
-h2{font-size:17pt;margin:11mm 0 3mm}
+h1,h2,h3{font-family:Bahnschrift,"Nirmala UI",sans-serif;font-weight:600;color:#153e6b;line-height:1.25;margin:0;break-after:avoid}
+h2{font-size:18pt;margin:11mm 0 3mm;border-bottom:.5mm solid #153e6b;padding-bottom:1.4mm}
 sub{line-height:0}
 h3{font-size:12.5pt;margin:5.8mm 0 1.6mm}
 h2+h3{margin-top:0}
@@ -19,15 +19,16 @@ h2+h3{margin-top:0}
 p{margin:0 0 2.8mm;orphans:3;widows:3}
 ul,ol{margin:0 0 3mm;padding-left:6mm}
 li{margin-bottom:.8mm}
-svg{display:block;width:100%;height:auto;font-family:Arial,sans-serif}
+svg{display:block;width:100%;height:auto;font-family:Bahnschrift,sans-serif}
 figure{margin:4mm 0 5mm;break-inside:avoid}
 figcaption{font-size:9.5pt;line-height:1.4;margin-top:2mm;color:#333}
 img{display:block;width:100%}
 .shot{border:.2mm solid #999}
-table{width:100%;border-collapse:collapse;margin:3mm 0 5.5mm;font-size:10pt;line-height:1.38;border-bottom:.35mm solid #0b5d43;break-inside:avoid}
+table{width:100%;border-collapse:collapse;margin:3mm 0 5.5mm;font-size:9.5pt;line-height:1.38;background:#fff;border:.3mm solid #153e6b;break-inside:avoid}
 th,td{text-align:left;vertical-align:top;padding:1mm 2.5mm;font-weight:400}
-tr+tr td{border-top:.15mm solid #d9deda}
-th{font-weight:700;background:#e4f0ea;border-bottom:.35mm solid #0b5d43}
+tr+tr td{border-top:.15mm solid #cfdbe8}
+td+td,th+th{border-left:.15mm solid #cfdbe8}
+th{font-weight:700;background:#e2ecf7;border-bottom:.35mm solid #153e6b}
 .num td:not(:first-child),.num th:not(:first-child){text-align:right}
 .keep{break-after:avoid}
 .eq{break-before:avoid;break-after:avoid;text-align:center;font:italic 13pt/1.5 "Cambria Math",Cambria,serif;margin:3.5mm 0}
@@ -35,17 +36,18 @@ th{font-weight:700;background:#e4f0ea;border-bottom:.35mm solid #0b5d43}
 .two figure{margin-top:0}
 .src{font-size:9.5pt;line-height:1.42}
 .wrap{overflow-wrap:anywhere}
-.cover{height:297mm;padding:26mm 21mm 0;break-after:page;position:relative}
-.cover h1{font-size:40pt;font-weight:400;letter-spacing:-.01em;margin:0 0 2mm}
-.cover .what{font-size:16pt;line-height:1.35;margin:0 0 13mm}
-.cover .credit{font-size:8.5pt;color:#555;margin:1.6mm 0 13mm}
-.cover img{height:97mm;object-fit:cover}
-.cover table{border:0;font-size:11pt;line-height:1.5;margin:0}
-.cover td,.toc td{border:0!important}
-.cover td{padding:.6mm 0}
-.cover td:first-child{width:32mm;color:#555}
-.toc{border:0}
-.toc td{padding:.7mm 0}
+.cover{height:297mm;padding:23mm 21mm 0;break-after:page;position:relative}
+.cover h1{font-size:44pt;font-weight:300;letter-spacing:-.01em;margin:0 0 2mm}
+.cover .what{font:300 16pt/1.35 Bahnschrift,sans-serif;margin:0 0 9mm}
+.cover img{height:134mm;object-fit:cover;border:.4mm solid #153e6b}
+.cover .credit{font-size:8.5pt;color:#555;margin:1.6mm 0 0}
+.cover table{position:absolute;left:21mm;right:10mm;bottom:10mm;width:179mm;margin:0;border:solid #153e6b;border-width:.5mm 0 0 .5mm;font-size:10.2pt;line-height:1.5}
+.cover td{padding:1.7mm 3mm}
+.cover tr+tr td{border-top:.25mm solid #153e6b}
+.cover td+td{border-left:.25mm solid #153e6b}
+.cover td:first-child{width:34mm;color:#153e6b}
+.toc{background:none;border:0}
+.toc td{border:0!important;padding:.7mm 0}
 .toc td:last-child{text-align:right}
 </style>
 
@@ -293,7 +295,7 @@ th{font-weight:700;background:#e4f0ea;border-bottom:.35mm solid #0b5d43}
   <tr><td>After that</td><td>A second city, only if at least half of our flags were real hazards</td></tr>
 </table>
 
-<h2>Links and sources</h2>
+<h2 class="new">Links and sources</h2>
 <p class="src wrap">Demo video: <a href="https://drive.google.com/file/d/1Q6tqXu3xvljrSMaBh_DOL3H36gjYQQhk/view?usp=sharing">https://drive.google.com/file/d/1Q6tqXu3xvljrSMaBh_DOL3H36gjYQQhk/view?usp=sharing</a><br>
 Live demo: <a href="https://path-chinh.vercel.app/">https://path-chinh.vercel.app/</a><br>
 Code: <a href="https://github.com/SanTiwari07/PathChinh">https://github.com/SanTiwari07/PathChinh</a><br>
