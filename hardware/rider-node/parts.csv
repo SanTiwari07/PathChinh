@@ -1,6 +1,6 @@
 part,quantity,price_inr,price_basis
 ESP32 DevKit 38-pin,1,381,Robocraze listing seen 25 Dec 2026
-MPU6050 motion sensor (GY-521),1,235,Probots listing 199 + 18% GST seen 25 Dec 2026
+MPU6050 motion sensor (GY-521),1,199,Probots listing with GST included seen 25 Dec 2026
 NEO-6M GPS module with antenna,1,269,Robocraze listing seen 25 Dec 2026
 "Buzzer, 2 x 4.7k resistors, wire, box",1,150,Our estimate
-Total per bike,,1035,"Without PCB, delivery or labour. Powered from the bike's USB socket or a power bank"
+Total per bike,,999,"Without PCB, delivery or labour. Powered from the bike's USB socket or a power bank"

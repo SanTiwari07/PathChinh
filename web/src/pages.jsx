@@ -353,10 +353,10 @@ export function Device() {
         columns={[text("Part"), num("Price")]}
         rows={[
           row("esp", "ESP32 DevKit, 38 pins", "₹381"),
-          row("imu", "MPU6050 motion sensor", "₹235"),
+          row("imu", "MPU6050 motion sensor", "₹199"),
           row("gps", "NEO-6M GPS with antenna", "₹269"),
           row("misc", "Buzzer, resistors, wire, box", "about ₹150"),
-          row("total", <strong>Total</strong>, <strong>about ₹1,035</strong>),
+          row("total", <strong>Total</strong>, <strong>about ₹999</strong>),
         ]}
       />
       <p className="quiet">

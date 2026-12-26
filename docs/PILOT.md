@@ -18,9 +18,9 @@ Partners we would need: a road authority such as the city's road department, and
 
 | Item | Cost |
 |---|---:|
-| Parts for one node | ₹1,035 ([list](../hardware/rider-node/parts.csv)) |
-| 30 nodes | ₹31,050 |
-| Hub | Any laptop. One 3.4 MB program, no cloud bill |
+| Parts for one node | ₹999 ([list](../hardware/rider-node/parts.csv)) |
+| 30 nodes | ₹29,970 |
+| Hub | Any laptop. One small program, no cloud bill |
 | Camera route | No new hardware if a camera or drone already covers the road |
 
 Not included: delivery, the box and mounting labour, spare units, insurance, engineer time.

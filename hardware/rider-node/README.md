@@ -42,7 +42,7 @@ One swerve means nothing: riders weave for many reasons. The hub compares at lea
 | [`simulation/`](simulation) | Files for Wokwi |
 | [`pcb/`](pcb) | The PathChinh board: KiCad project, gerbers, schematic PDF, parts list |
 | [`photos/`](photos) | An earlier hand-wired rig |
-| [`parts.csv`](parts.csv) | Parts and prices, about ₹1,035 per bike |
+| [`parts.csv`](parts.csv) | Parts and prices, about ₹999 per bike |
 | [`WIRING.md`](WIRING.md) | Pin by pin |
 
 ## Flash it
