@@ -371,13 +371,13 @@ DEL_4, NDA_1 and NDA_2 are by Yawar Ali, K. Ramachandra Rao, Ashish Bhaskar and 
 |---|---|:---:|---:|
 | ESP32 DevKit, 38 pins | Runs the firmware, sends rides over WiFi | 1 | ₹381 |
 | NEO-6M GPS module with antenna | Position and speed | 1 | ₹269 |
-| MPU6050 motion sensor (GY-521) | Turn rate and jolts | 1 | ₹199 |
+| MPU6050 motion sensor (GY-521) | Turn rate and jolts | 1 | ₹235 |
 | Buzzer, two 4.7 kΩ resistors, wire, box | Warning beep, wiring and case | 1 set | ₹150, our estimate |
-| **Total** | | | **₹999** |
+| **Total** | | | **₹1,035** |
 
 Shop prices seen on 25 December 2026. The circuit board and its small parts, delivery and labour are not included. [Price sources](hardware/rider-node/parts.csv) · [full PCB parts list](hardware/rider-node/pcb/fabrication/PathChinh_RiderNode_BOM.csv)
 
-**For a pilot:** 30 nodes cost ₹29,970 in parts. The hub runs on a laptop. The camera route needs no new hardware if a camera already covers the road. [Pilot plan, cost and scale](docs/PILOT.md)
+**For a pilot:** 30 nodes cost ₹31,050 in parts. The hub runs on a laptop. The camera route needs no new hardware if a camera already covers the road. [Pilot plan, cost and scale](docs/PILOT.md)
 
 ### 5.3 Libraries and credits
 
@@ -491,7 +491,7 @@ The next section is often flagged too, because riders are still returning to the
 |---|---|---|
 | **Demo video** | [Google Drive](https://drive.google.com/file/d/1Q6tqXu3xvljrSMaBh_DOL3H36gjYQQhk/view?usp=sharing) · [YouTube copy](https://youtu.be/xvmOzI2lL3U) | 1 min 55 s. We hide a hazard in real Delhi traffic. Try to find it before PathChinh does |
 | **Pitch deck** | [PDF](submission/PathChinh-pitch-deck.pdf) · [PowerPoint](submission/PathChinh-pitch-deck.pptx) | The idea, evidence, pilot and cost |
-| **Idea document** | [PDF](submission/PathChinh-idea-document.pdf) · [slides](submission/PathChinh-idea-submission.pptx) | The written submission: 16 pages with diagrams, covering all eight points |
+| **Idea document** | [PDF](submission/PathChinh-idea-document.pdf) · [slides](submission/PathChinh-idea-submission.pptx) | The written submission: 18 pages with diagrams, covering all eight points |
 | **Live demo** | [path-chinh.vercel.app](https://path-chinh.vercel.app/) | The review page, nothing to install |
 | **Firmware demo** | [Wokwi project](https://wokwi.com/projects/484359004953500673) | The rider node on a simulated ESP32 |
 

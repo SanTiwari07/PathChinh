@@ -6,7 +6,7 @@
 
 - Two-wheeler riders were **46.2%** of people killed on Indian roads in 2024, and pedestrians 20.6%. ([event page](SOURCES.md))
 - Potholes killed **9,438** people from 2020 to 2024. The yearly number rose 53%, from 1,555 to **2,385**. ([Lok Sabha reply](SOURCES.md))
-- An official black spot needs **5 serious crashes or 10 deaths in 3 years** on about 500 m of road. ([MoRTH](SOURCES.md)) People must be hurt before the place is listed.
+- An official black spot needs **5 serious crashes or 10 deaths in 3 years** on about 500 m of road. ([Press Information Bureau](SOURCES.md)) People must be hurt before the place is listed.
 
 Riders already know where the danger is. They steer around it every day. Nobody writes that down.
 

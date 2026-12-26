@@ -4,9 +4,11 @@
 
 ## Pilot: 8 weeks, one road, 30 riders
 
+Before it, in January 2027: make the first boards and test them on the bench. The pilot is planned for February to April.
+
 | Weeks | Work | Go on only if |
 |---|---|---|
-| 1–2 | Bench tests, then one bike on closed ground with a chalk mark to steer around | At least 8 of 10 marked dodges found, position within 15 m |
+| 1–2 | One bike on closed ground, with a chalk mark to steer around | At least 8 of 10 marked dodges found, position within 15 m |
 | 3 | An engineer surveys a 2 km road and keeps the list sealed | Survey done before any ride data is seen |
 | 4–6 | 30 volunteers ride as normal with a node | At least 15 riders in most sections |
 | 7 | Open the sealed list and compare | At least half of flagged sections have a real hazard |
@@ -18,12 +20,12 @@ Partners we would need: a road authority such as the city's road department, and
 
 | Item | Cost |
 |---|---:|
-| Parts for one node | ₹999 ([list](../hardware/rider-node/parts.csv)) |
-| 30 nodes | ₹29,970 |
+| Parts for one node | ₹1,035 ([list](../hardware/rider-node/parts.csv)) |
+| 30 nodes | ₹31,050 |
 | Hub | Any laptop. One small program, no cloud bill |
 | Camera route | No new hardware if a camera or drone already covers the road |
 
-Not included: delivery, the box and mounting labour, spare units, insurance, engineer time.
+Not included: the circuit board and its small parts, delivery, labour, spare units, insurance, engineer time.
 
 ## Scale
 
