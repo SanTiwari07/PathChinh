@@ -317,13 +317,10 @@ def future():
 
 
 def ground(page):
-    """The page background, in millimetres: an engineering drawing sheet with a frame and centring marks.
+    """The page background, in millimetres: a sheet with a thin frame.
     Every page after the cover has the logo, very faint, behind the text and its number in the corner box."""
-    def path(d, c, w):
-        return f'<path d="{d}" stroke="{c}" stroke-width="{w}"/>'
     b = [rect(0, 0, 210, 297, "#fff")]
     b.append(rect(10, 10, 190, 277, "none", NAVY, sw=.5))
-    b += [path(d, NAVY, .5) for d in ("M105 5V13", "M105 284V292", "M5 148.5H13", "M197 148.5H205")]
     if page > 1:
         # The mark from web/src/parts.jsx, 114 mm wide in the middle of the page.
         b.append('<g transform="translate(48 91.5) scale(3)"><rect width="38" height="38" rx="7" fill="#f5f8fc"/>'
